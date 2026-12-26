@@ -16763,7 +16763,9 @@ fn window_title_for(custom_name: Option<&str>, active_folder_title: &str, hide_a
     let label = custom_name.map(str::trim).filter(|n| !n.is_empty()).unwrap_or(active_folder_title);
     // The ending takes taskbar and Alt+Tab space and the icon already says which program it is, so it
     // can be left off entirely (issue 5661).
-    if hide_app_name { label.to_string() } else { format!("{label} - Omar Afandi") }
+    // The name in the caption follows the interface language, so an Arabic window reads عمر أفندي.
+    let app = if crate::i18n::active().code() == "ar" { "\u{0639}\u{0645}\u{0631} \u{0623}\u{0641}\u{0646}\u{062f}\u{064a}" } else { "Omar Afandi" };
+    if hide_app_name { label.to_string() } else { format!("{label} - {app}") }
 }
 
 #[cfg(test)]
