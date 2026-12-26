@@ -13,6 +13,10 @@ pub mod hex;
 pub mod image;
 pub mod info;
 pub mod markdown;
+/// The mpv player (Windows: mpv draws into a child window). Not in `all` yet - the transport row is still being
+/// finished, and until then the program's own video viewer opens films.
+#[cfg(target_os = "windows")]
+pub mod mpv_player;
 pub mod pdf;
 pub mod rd_video;
 pub mod text;

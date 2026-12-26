@@ -12,6 +12,7 @@ license = "MIT"
 publish = false
 
 [workspace.dependencies]
+rf-mpv = { path = "crates/rf-mpv" }
 rf-core = { path = "crates/rf-core" }
 rf-i18n = { path = "crates/rf-i18n" }
 rf-settings = { path = "crates/rf-settings" }
