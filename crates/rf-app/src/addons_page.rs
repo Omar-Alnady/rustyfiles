@@ -1452,7 +1452,7 @@ pub(crate) fn pill(p: &Palette, icon: Option<L>, text: impl Into<SharedString>, 
 /// The maker's badge: "Omar Afandi" (accent) or "Community · author" (neutral).
 pub(crate) fn maker_badge(p: &Palette, maker: addons::Maker, author: Option<&str>) -> AnyElement {
     match maker {
-        addons::Maker::Omar Afandi => pill(p, Some(L::BadgeCheck), "Omar Afandi", true),
+        addons::Maker::OmarAfandi => pill(p, Some(L::BadgeCheck), "Omar Afandi", true),
         addons::Maker::Community => {
             let who = author.map(str::trim).filter(|a| !a.is_empty());
             let text = match who {
@@ -2379,7 +2379,7 @@ mod tests {
         assert_eq!(info.name, "hyperdrive");
         assert_eq!(info.license, "MIT");
         // (Omar Afandi' own add-on: rclone is the program it downloads and runs)
-        assert_eq!(info.maker(), crate::addons::Maker::Omar Afandi);
+        assert_eq!(info.maker(), crate::addons::Maker::OmarAfandi);
         assert!(info.file().is_some());
         // (rclone.org's own zip: 1.3.4-beta.2 reads this list too and knows only that layout, see addons::package_layout)
         for (arch, cpu) in [("x64", "amd64"), ("arm64", "arm64")] {

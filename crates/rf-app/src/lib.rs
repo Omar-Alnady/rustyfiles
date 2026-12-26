@@ -1614,7 +1614,7 @@ pub fn main() {
     // Logs go to stderr and to rustyfiles.log in the settings folder; override the level with
     // RUST_LOG, or with log-filter.txt in the settings folder (`logfile::filter_override`: the shell host the guard starts gets no
     // RUST_LOG of ours). The hybrid renderer (gpui_platform_windows and gpui_renderer_d3d11 in the new fork, gpui_windows before) logs its GPU/CPU switches at info level.
-    let filter = std::env::var("RUST_LOG").ok().filter(|f| !f.trim().is_empty()).or_else(logfile::filter_override).unwrap_or_else(|| "warn,gpui_windows=info,gpui_platform_windows=info,gpui_renderer_d3d11=info,Omar Afandi::start=info".to_string());
+    let filter = std::env::var("RUST_LOG").ok().filter(|f| !f.trim().is_empty()).or_else(logfile::filter_override).unwrap_or_else(|| "warn,gpui_windows=info,gpui_platform_windows=info,gpui_renderer_d3d11=info,OmarAfandi::start=info".to_string());
     env_logger::Builder::new()
         .parse_filters(&filter)
         .target(env_logger::Target::Pipe(Box::new(logfile::Tee::new())))
@@ -1644,7 +1644,7 @@ pub fn main() {
         let started = dock::control::start_early(&settings::Settings::load());
         let after_explorer = rf_win::explorer_age_ms().map(|e| e.saturating_sub(rf_win::process_age_ms()));
         log::info!(
-            target: "Omar Afandi::start",
+            target: "OmarAfandi::start",
             "sign-in start: this process was created {} after Explorer's and reached this line {age} ms later; the dock was {} at {} ms",
             after_explorer.map_or("an unknown time".to_string(), |ms| format!("{ms} ms")),
             if started { "started" } else { "not started here (off, running already, or a side process)" },

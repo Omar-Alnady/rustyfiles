@@ -1541,7 +1541,7 @@ pub struct Settings {
     /// A new shortcut is named after its target alone, "qwe" and not "qwe.exe - Shortcut" (issue 3058). Off: the names Explorer gives.
     pub short_shortcut_names: bool,
     /// Custom shortcuts: keystroke → action, e.g. `"ctrl-k" = "NewFolder"` (names as in the
-    /// command palette's actions; `Omar Afandi::` prefix optional). Applied at startup.
+    /// command palette's actions; `OmarAfandi::` prefix optional). Applied at startup.
     /// Several commands may hold the same keys, written as a list ([`keybindings`]).
     pub keybindings: keybindings::Keybindings,
     /// The folder an app's Open / Save window always starts in, whatever folder the app asks for: the app's program name in lower

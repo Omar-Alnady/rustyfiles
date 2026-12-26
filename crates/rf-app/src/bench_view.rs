@@ -120,20 +120,20 @@ fn test_label(t: OpenTest) -> &'static str {
 
 /// The name of an app's row: Omar Afandi is measured twice, from scratch and while its copy runs in the background.
 fn row_label(k: AppKind, shared: bool) -> String {
-    if k == AppKind::Omar Afandi && shared { t!("Omar Afandi, arka planda").to_string() } else { app_label(k).to_string() }
+    if k == AppKind::OmarAfandi && shared { t!("Omar Afandi, arka planda").to_string() } else { app_label(k).to_string() }
 }
 
 /// Omar Afandi' median on `o`, measured the way `shared` says: started from scratch, or handed to its copy running in the background.
 /// The other apps' time is set beside the Omar Afandi time measured the same way (a card on 2026-12-10 put an Arke that was already
 /// running beside a Omar Afandi started from scratch).
 fn ours_like(o: &OpenResults, shared: bool) -> Option<f64> {
-    let ms = |want: bool| o.apps.iter().filter(|a| a.app == AppKind::Omar Afandi).filter_map(|a| a.median()).find(|m| m.shared == want).map(|m| m.settled_ms);
+    let ms = |want: bool| o.apps.iter().filter(|a| a.app == AppKind::OmarAfandi).filter_map(|a| a.median()).find(|m| m.shared == want).map(|m| m.settled_ms);
     ms(shared).or_else(|| ms(!shared))
 }
 
 fn app_label(k: AppKind) -> &'static str {
     match k {
-        AppKind::Omar Afandi => "Omar Afandi",
+        AppKind::OmarAfandi => "Omar Afandi",
         AppKind::Explorer => t!("Dosya Gezgini"),
         AppKind::Files => "Files",
         AppKind::FilePilot => "File Pilot",
@@ -276,7 +276,7 @@ fn b64url(data: &[u8]) -> String {
 
 fn app_key(k: AppKind) -> &'static str {
     match k {
-        AppKind::Omar Afandi => "rf",
+        AppKind::OmarAfandi => "rf",
         AppKind::Explorer => "ex",
         AppKind::Files => "fi",
         AppKind::FilePilot => "fp",
@@ -295,7 +295,7 @@ fn keyed(apps: &[AppRuns]) -> Vec<(&AppRuns, &'static str)> {
     let mut seen_ours = false;
     apps.iter()
         .map(|a| {
-            let key = if a.app == AppKind::Omar Afandi && std::mem::replace(&mut seen_ours, true) { "rfw" } else { app_key(a.app) };
+            let key = if a.app == AppKind::OmarAfandi && std::mem::replace(&mut seen_ours, true) { "rfw" } else { app_key(a.app) };
             (a, key)
         })
         .collect()
@@ -549,12 +549,12 @@ fn card_svg(r: &Results) -> String {
     rows.sort_by(|a, b| a.1.total_cmp(&b.1));
     // Omar Afandi as it runs for everyone with the default setting, in the background, as Arke and Files are measured; its start
     // from scratch only when the background run was not measured (the user, 2026-12-11: "hepsi öyle çünkü")
-    if rows.iter().any(|x| x.0 == AppKind::Omar Afandi && x.2) {
-        rows.retain(|x| x.0 != AppKind::Omar Afandi || x.2);
+    if rows.iter().any(|x| x.0 == AppKind::OmarAfandi && x.2) {
+        rows.retain(|x| x.0 != AppKind::OmarAfandi || x.2);
     }
     // at most four bars: Omar Afandi and File Explorer always, then the fastest of the others (one very slow app would shrink the
     // others to dots)
-    let mut keep: Vec<(AppKind, f64, bool)> = rows.iter().filter(|x| matches!(x.0, AppKind::Omar Afandi | AppKind::Explorer)).cloned().collect();
+    let mut keep: Vec<(AppKind, f64, bool)> = rows.iter().filter(|x| matches!(x.0, AppKind::OmarAfandi | AppKind::Explorer)).cloned().collect();
     for x in &rows {
         if keep.len() >= 4 {
             break;
@@ -617,7 +617,7 @@ fn card_svg(r: &Results) -> String {
     for (i, (app, v, shared)) in keep.iter().enumerate() {
         let y = 334.0 + i as f64 * 30.0;
         let len = (v / longest * bw).max(8.0);
-        let mine = *app == AppKind::Omar Afandi;
+        let mine = *app == AppKind::OmarAfandi;
         s.push_str(&format!(
             r##"<text x="{lx}" y="{}" {} font-size="18" fill="{}">{}</text><rect x="{bx}" y="{}" width="{bw:.0}" height="12" rx="6" fill="#ffffff" fill-opacity="0.04"/><rect x="{bx}" y="{}" width="{len:.0}" height="12" rx="6" fill="{}"/><text x="{}" y="{}" {HEAD} font-size="18" fill="{}" text-anchor="end">{}{}</text>"##,
             y + 15.0,
@@ -652,7 +652,7 @@ fn card_svg(r: &Results) -> String {
     }
     // the memory with that folder open, when it is less than File Explorer's (Task Manager's figure)
     let memory = |k: AppKind| row.and_then(|o| o.apps.iter().find(|a| a.app == k)).and_then(|a| a.median()).filter(|m| m.private_ws > 0).map(|m| m.private_ws);
-    if let (Some(a), Some(b)) = (memory(AppKind::Omar Afandi), memory(AppKind::Explorer))
+    if let (Some(a), Some(b)) = (memory(AppKind::OmarAfandi), memory(AppKind::Explorer))
         && b as f64 > a as f64 * 1.1
     {
         cells.push(Cell {
@@ -1006,7 +1006,7 @@ fn race_card(p: &Palette, r: &Results, race: OpenTest, elapsed: f64) -> AnyEleme
                 let total_dots = (longest / DOT_MS).ceil().max(1.0);
                 let lit = (shown / DOT_MS).ceil();
                 let frac = (lit / total_dots).clamp(0.0, 1.0) as f32;
-                let color = if app == AppKind::Omar Afandi { p.accent } else { p.text_secondary };
+                let color = if app == AppKind::OmarAfandi { p.accent } else { p.text_secondary };
                 (
                     div().h(px(8.)).w_full().rounded_full().bg(p.divider).child(div().h_full().w(relative(frac.max(0.005))).rounded_full().bg(color)).into_any_element(),
                     if done { format!("{}{}", ms(m.settled_ms), if m.shared { " *" } else { "" }) } else { t!("Listeleniyor…").to_string() },
@@ -1344,7 +1344,7 @@ mod tests {
         use crate::bench::{AppRuns, Engines, OpenResults, OpenTest, Results, Versus};
         use rf_win::bench::{AppKind, Machine, OpenResult};
         let run = |ms: f64, mb: u64| OpenResult { settled_ms: ms, private_ws: mb << 20, ..Default::default() };
-        let apps = [(AppKind::Omar Afandi, 211.0, 62), (AppKind::Explorer, 1148.0, 87), (AppKind::DoubleCommander, 1395.0, 140), (AppKind::Arke, 358.0, 64), (AppKind::ExplorerPlusPlus, 14913.0, 226)]
+        let apps = [(AppKind::OmarAfandi, 211.0, 62), (AppKind::Explorer, 1148.0, 87), (AppKind::DoubleCommander, 1395.0, 140), (AppKind::Arke, 358.0, 64), (AppKind::ExplorerPlusPlus, 14913.0, 226)]
             .into_iter()
             .map(|(app, ms, mb)| AppRuns { app, runs: vec![run(ms, mb)], error: None, version: None })
             .collect();

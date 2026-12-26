@@ -58,7 +58,7 @@ pub fn facts(r: &Results) -> Facts {
     for (test, files) in [(OpenTest::Files100k, 100_000), (OpenTest::Files10k, 10_000), (OpenTest::Files1k, 1_000)] {
         let Some(o) = r.open.iter().find(|o| o.test == test) else { continue };
         let pick = |k: AppKind| o.apps.iter().filter(|a| a.app == k).filter_map(|a| a.median()).filter(|m| !m.timed_out).min_by(|a, b| a.settled_ms.total_cmp(&b.settled_ms));
-        let (Some(ours), Some(ex)) = (pick(AppKind::Omar Afandi), pick(AppKind::Explorer)) else { continue };
+        let (Some(ours), Some(ex)) = (pick(AppKind::OmarAfandi), pick(AppKind::Explorer)) else { continue };
         f.open = ratio(ex.settled_ms, ours.settled_ms).map(|x| (files, x));
         // Explorer's memory only means something when its window had a process of its own
         // (otherwise it is the whole shell: taskbar, desktop…)

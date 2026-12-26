@@ -30,7 +30,7 @@ pub mod bench {
 
     #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
     pub enum AppKind {
-        Omar Afandi,
+        OmarAfandi,
         Explorer,
         Files,
         FilePilot,
@@ -42,7 +42,7 @@ pub mod bench {
     impl AppKind {
         pub fn name(self) -> &'static str {
             match self {
-                AppKind::Omar Afandi => "Omar Afandi",
+                AppKind::OmarAfandi => "Omar Afandi",
                 AppKind::Explorer => "Explorer",
                 AppKind::Files => "Files",
                 AppKind::FilePilot => "File Pilot",

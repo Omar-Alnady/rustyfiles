@@ -151,7 +151,7 @@ mod tests {
                           {"id":"b","name":"B","version":"1","by":"community","author":"chip","colors":["#000000","#ffffff"],"file":{"url":"u","sha256":"s"}}]}"##,
         )
         .unwrap();
-        assert_eq!(list.themes[0].maker(), Maker::Omar Afandi);
+        assert_eq!(list.themes[0].maker(), Maker::OmarAfandi);
         assert_eq!(list.themes[1].maker(), Maker::Community);
         assert_eq!(list.themes[1].author.as_deref(), Some("chip"));
         assert_eq!(list.themes[1].colors.len(), 2);

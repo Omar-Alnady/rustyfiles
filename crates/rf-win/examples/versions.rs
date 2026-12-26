@@ -25,7 +25,7 @@ fn main() {
                 ("RUSTYFILES_MUTE".into(), "1".into()),
                 ("RUSTYFILES_NO_INDEX".into(), "1".into()),
             ];
-            (label.to_string(), App { kind: AppKind::Omar Afandi, exe: PathBuf::from(exe), env })
+            (label.to_string(), App { kind: AppKind::OmarAfandi, exe: PathBuf::from(exe), env })
         })
         .collect();
     let explorer = rf_win::bench::detect().into_iter().find(|x| x.kind == AppKind::Explorer).unwrap();

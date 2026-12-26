@@ -76,7 +76,7 @@ pub struct AddonInfo {
 /// Who made an add-on or a theme, for the badge on its card.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Maker {
-    Omar Afandi,
+    OmarAfandi,
     Community,
 }
 
@@ -86,7 +86,7 @@ impl Maker {
     pub fn parse(by: Option<&str>) -> Maker {
         match by {
             Some(b) if b.trim().eq_ignore_ascii_case("community") => Maker::Community,
-            _ => Maker::Omar Afandi,
+            _ => Maker::OmarAfandi,
         }
     }
 }
@@ -1309,7 +1309,7 @@ mod tests {
         )
         .unwrap();
         let made: Vec<Maker> = m.addons.iter().map(AddonInfo::maker).collect();
-        assert_eq!(made, [Maker::Omar Afandi, Maker::Omar Afandi, Maker::Community, Maker::Omar Afandi]);
+        assert_eq!(made, [Maker::OmarAfandi, Maker::OmarAfandi, Maker::Community, Maker::OmarAfandi]);
         assert_eq!(m.addons[2].author.as_deref(), Some("chip"));
         assert!(m.addons[0].author.is_none());
         // the real list says so for each of ours

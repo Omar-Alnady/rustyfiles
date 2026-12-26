@@ -160,7 +160,7 @@ pub fn rustyfiles_warm_app() -> App {
     let exe = std::env::current_exe().map(|p| p.with_file_name("OmarAfandi.exe")).unwrap_or_default();
     let cfg = bench_dir().join("rustyfiles-warm");
     App {
-        kind: AppKind::Omar Afandi,
+        kind: AppKind::OmarAfandi,
         exe,
         env: vec![
             ("RUSTYFILES_INSTANCE".into(), format!("speedtest{}", std::process::id())),
@@ -172,7 +172,7 @@ pub fn rustyfiles_warm_app() -> App {
 
 /// Whether `app` is [`rustyfiles_warm_app`]'s copy.
 pub fn is_warm_copy(app: &App) -> bool {
-    app.kind == AppKind::Omar Afandi && app.env.iter().any(|(k, _)| k == "RUSTYFILES_INSTANCE")
+    app.kind == AppKind::OmarAfandi && app.env.iter().any(|(k, _)| k == "RUSTYFILES_INSTANCE")
 }
 
 /// The speed test's background copy of Omar Afandi, ended when the open tests are done (or the run stops on an error or a cancel).
@@ -195,7 +195,7 @@ pub fn rustyfiles_app() -> App {
     let exe = std::env::current_exe().map(|p| p.with_file_name("OmarAfandi.exe")).unwrap_or_default();
     let cfg = bench_dir().join("rustyfiles-settings");
     App {
-        kind: AppKind::Omar Afandi,
+        kind: AppKind::OmarAfandi,
         exe,
         env: vec![
             ("RUSTYFILES_MULTI_INSTANCE".into(), "1".into()),
@@ -764,7 +764,7 @@ pub fn run(plan: &Plan, progress: &dyn Fn(Progress), cancel: &AtomicBool) -> any
 /// others' from their program file.
 fn app_version(app: &App) -> Option<String> {
     match app.kind {
-        AppKind::Omar Afandi => Some(crate::installer::version()),
+        AppKind::OmarAfandi => Some(crate::installer::version()),
         AppKind::Explorer => None,
         _ => rf_win::bench::exe_version(&app.exe),
     }
@@ -897,7 +897,7 @@ name_index = false
 directlook_enabled = false
 ").unwrap();
         let warm = App {
-            kind: AppKind::Omar Afandi,
+            kind: AppKind::OmarAfandi,
             exe: fresh.exe.clone(),
             env: vec![("RUSTYFILES_CONFIG_DIR".into(), cfg.to_string_lossy().into_owned()), ("RUSTYFILES_MUTE".into(), "1".into())],
         };
@@ -953,7 +953,7 @@ name_index = false
 directlook_enabled = false
 ").unwrap();
         let warm = App {
-            kind: AppKind::Omar Afandi,
+            kind: AppKind::OmarAfandi,
             exe: ours.exe.clone(),
             env: vec![("RUSTYFILES_CONFIG_DIR".into(), cfg.to_string_lossy().into_owned()), ("RUSTYFILES_MUTE".into(), "1".into())],
         };
@@ -1048,7 +1048,7 @@ mod live_all {
         )
         .unwrap();
         let warm = App {
-            kind: AppKind::Omar Afandi,
+            kind: AppKind::OmarAfandi,
             exe: ours.exe.clone(),
             env: vec![("RUSTYFILES_CONFIG_DIR".into(), cfg.to_string_lossy().into_owned()), ("RUSTYFILES_MUTE".into(), "1".into())],
         };
