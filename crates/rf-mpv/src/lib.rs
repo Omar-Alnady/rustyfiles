@@ -346,3 +346,141 @@ mod tests {
         assert_eq!(Watch::SubtitleTrack.name(), "sid");
     }
 }
+
+/// The speeds the player steps through with its speed button (KMPlayer-like: a fixed ladder, not a slider).
+pub const SPEEDS: &[f64] = &[0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 3.0, 4.0];
+
+/// The next speed up (or down) from `speed`, staying on the ladder and never past its ends.
+pub fn step_speed(speed: f64, up: bool) -> f64 {
+    let nearest = SPEEDS.iter().copied().min_by(|a, b| (a - speed).abs().total_cmp(&(b - speed).abs())).unwrap_or(1.0);
+    let i = SPEEDS.iter().position(|s| *s == nearest).unwrap_or(3);
+    let next = if up { (i + 1).min(SPEEDS.len() - 1) } else { i.saturating_sub(1) };
+    SPEEDS[next]
+}
+
+/// The files a player has open, in order, and where it is in them.
+#[derive(Debug, Default, Clone)]
+pub struct Playlist {
+    items: Vec<PathBuf>,
+    current: Option<usize>,
+}
+
+impl Playlist {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// The list as the player shows it.
+    pub fn items(&self) -> &[PathBuf] {
+        &self.items
+    }
+
+    pub fn current(&self) -> Option<usize> {
+        self.current
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.items.is_empty()
+    }
+
+    /// Add a file at the end; it starts playing when it is the first one.
+    pub fn push(&mut self, path: PathBuf) -> usize {
+        self.items.push(path);
+        let i = self.items.len() - 1;
+        if self.current.is_none() {
+            self.current = Some(i);
+        }
+        i
+    }
+
+    /// The file after the current one, if there is one (repeat is the player's business, not the list's).
+    pub fn next(&mut self) -> Option<&PathBuf> {
+        let i = self.current?;
+        let n = i + 1;
+        if n >= self.items.len() {
+            return None;
+        }
+        self.current = Some(n);
+        self.items.get(n)
+    }
+
+    pub fn prev(&mut self) -> Option<&PathBuf> {
+        let i = self.current?;
+        let n = i.checked_sub(1)?;
+        self.current = Some(n);
+        self.items.get(n)
+    }
+
+    /// Jump to an entry by its place in the list.
+    pub fn jump(&mut self, index: usize) -> Option<&PathBuf> {
+        if index >= self.items.len() {
+            return None;
+        }
+        self.current = Some(index);
+        self.items.get(index)
+    }
+
+    /// Drop an entry; the current one moves to what takes its place, or to the new last entry.
+    pub fn remove(&mut self, index: usize) -> Option<PathBuf> {
+        if index >= self.items.len() {
+            return None;
+        }
+        let gone = self.items.remove(index);
+        self.current = match self.current {
+            None => None,
+            Some(_) if self.items.is_empty() => None,
+            Some(c) if c > index => Some(c - 1),
+            Some(c) if c == index => Some(index.min(self.items.len() - 1)),
+            Some(c) => Some(c),
+        };
+        Some(gone)
+    }
+}
+
+#[cfg(test)]
+mod playlist_tests {
+    use super::*;
+
+    fn p(name: &str) -> PathBuf {
+        PathBuf::from(name)
+    }
+
+    #[test]
+    fn the_first_file_opens_and_the_list_walks_both_ways() {
+        let mut l = Playlist::new();
+        l.push(p("a.mp4"));
+        l.push(p("b.mp4"));
+        l.push(p("c.mp4"));
+        assert_eq!(l.current(), Some(0));
+        assert_eq!(l.next().map(|x| x.to_string_lossy().into_owned()), Some("b.mp4".into()));
+        assert_eq!(l.next().map(|x| x.to_string_lossy().into_owned()), Some("c.mp4".into()));
+        assert!(l.next().is_none(), "the end of the list is the end");
+        assert_eq!(l.prev().map(|x| x.to_string_lossy().into_owned()), Some("b.mp4".into()));
+    }
+
+    #[test]
+    fn removing_the_playing_file_moves_to_the_next_one() {
+        let mut l = Playlist::new();
+        for n in ["a.mp4", "b.mp4", "c.mp4"] {
+            l.push(p(n));
+        }
+        l.jump(1);
+        assert_eq!(l.remove(1).map(|x| x.to_string_lossy().into_owned()), Some("b.mp4".into()));
+        assert_eq!(l.current(), Some(1), "the file after it takes its place");
+        assert_eq!(l.items().len(), 2);
+        l.remove(1);
+        assert_eq!(l.current(), Some(0), "the last one removed: back to what is left");
+        l.remove(0);
+        assert_eq!(l.current(), None);
+        assert!(l.is_empty());
+    }
+
+    #[test]
+    fn a_speed_step_stays_on_the_ladder() {
+        assert_eq!(step_speed(1.0, true), 1.25);
+        assert_eq!(step_speed(1.0, false), 0.75);
+        assert_eq!(step_speed(4.0, true), 4.0, "the top of the ladder holds");
+        assert_eq!(step_speed(0.25, false), 0.25);
+        assert_eq!(step_speed(1.37, true), 1.5, "a speed from elsewhere snaps to the nearest step first");
+    }
+}
