@@ -12601,7 +12601,9 @@ fn window_is_topmost(window: &Window) -> bool {
     #[cfg(target_os = "windows")]
     {
         use raw_window_handle::{HasWindowHandle, RawWindowHandle};
-        if let Ok(h) = window.window_handle() {
+        // (the trait's method by name: `Window` has an inherent `window_handle` that hands back an
+        // `AnyWindowHandle`, not the raw handle this needs)
+        if let Ok(h) = HasWindowHandle::window_handle(window) {
             if let RawWindowHandle::Win32(w) = h.as_raw() {
                 return rf_win::window::is_topmost(w.hwnd.get());
             }
