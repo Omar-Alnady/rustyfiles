@@ -21683,5 +21683,17 @@
   "key": "Yeni bir dosya ya da klasör oluşturulunca adı seçili olarak hemen düzenlemeye açılır. Kapalıyken yeni öğe yalnızca seçilir.",
   "tr": "Yeni bir dosya ya da klasör oluşturulunca adı seçili olarak hemen düzenlemeye açılır. Kapalıyken yeni öğe yalnızca seçilir.",
   "en": "After creating a new file or folder, open its name for editing at once with the name selected. Off: the new item is only selected."
+ },
+ {
+  "id": "4d0c7d1b",
+  "key": "Kırp",
+  "tr": "Kırp",
+  "en": "Crop"
+ },
+ {
+  "id": "7756dcf4",
+  "key": "Kırpmayı uygula",
+  "tr": "Kırpmayı uygula",
+  "en": "Apply crop"
  }
 ]
