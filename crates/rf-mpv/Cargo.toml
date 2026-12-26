@@ -1,0 +1,10 @@
+[package]
+name = "rf-mpv"
+description = "libmpv behind a small, safe wrapper: the player Omar asked for (mpv, not a home-made one). Loaded at run time, so the app builds and starts without the DLL and only the video player needs it."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+libloading = "0.8"

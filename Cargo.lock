@@ -6806,6 +6806,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "rf-mpv"
+version = "1.3.5-beta.1"
+dependencies = [
+ "libloading",
+]
+
+[[package]]
 name = "rf-nearby"
 version = "1.3.5-beta.1"
 dependencies = [
