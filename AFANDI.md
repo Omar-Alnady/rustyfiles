@@ -15,7 +15,7 @@ attribution.
 | 2 | Always on top: pin the window above everything | upstream has the command (`ToggleAlwaysOnTop`, "Her zaman üstte"); this build exposes it where he can reach it |
 | 3 | Batch rename, PowerRename style: find/replace, numbering, regex, preview before applying | upstream has multi-item F2 rename and a bulk rename window; this build adds find/replace + regex + a before/after preview column |
 | 4 | Image viewer: zoom, pan, rotate, crop, basic edit, save (like Windows 11 Photos) | to build |
-| 5 | Video player on mpv (libmpv): seek, subtitles, speed, playlists | upstream ships its own pure-Rust player (`crates/rf-player`); this build integrates libmpv |
+| 5 | Video player on mpv (libmpv): seek, subtitles, speed, playlists | in: films open in mpv when `libmpv-2.dll` sits beside the program (seek strip, space/arrows, speed ladder, CC cycling, next file); music keeps the program's own player |
 
 ## Theming: modes are palettes
 

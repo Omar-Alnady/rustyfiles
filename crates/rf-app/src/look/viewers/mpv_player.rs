@@ -47,8 +47,8 @@ impl Viewer for MpvPlayerViewer {
     fn can_handle(&self, f: &Probe) -> bool {
         // (audio and video both: mpv plays music as well as films)
         const VIDEO: &[&str] = &["mp4", "mkv", "avi", "mov", "webm", "m4v", "wmv", "flv", "ts", "m2ts", "mpg", "mpeg", "ogv", "3gp"];
-        const AUDIO: &[&str] = &["mp3", "flac", "wav", "m4a", "aac", "ogg", "opus", "wma", "alac", "aiff"];
-        (VIDEO.contains(&f.ext.as_str()) || AUDIO.contains(&f.ext.as_str())) && Mpv::available()
+        // (music stays with the program's own player for now: its card, cover and lyrics beat a bare mpv)
+        VIDEO.contains(&f.ext.as_str()) && Mpv::available()
     }
 
     fn prepare(&mut self, f: &Probe, cx: &mut App) -> Prepared {

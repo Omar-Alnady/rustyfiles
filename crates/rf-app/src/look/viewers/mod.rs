@@ -29,6 +29,10 @@ use super::viewer::Viewer;
 pub fn all() -> Vec<Box<dyn Viewer>> {
     vec![
         Box::new(image::ImageViewer::default()),
+        // (the mpv player takes films when libmpv is beside the program; the program's own player keeps music and
+        // stays the fallback, so a machine without the DLL loses nothing)
+        #[cfg(target_os = "windows")]
+        Box::new(mpv_player::MpvPlayerViewer::default()),
         Box::new(video::VideoViewer::default()),
         Box::new(pdf::PdfViewer::default()),
         // (before the archive viewer: a docx is a zip, and equal priorities go in this order)
