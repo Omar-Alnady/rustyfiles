@@ -1,0 +1,57 @@
+name: Omar Afandi build (Windows x64)
+
+# Builds عمر أفندي / Omar Afandi on a windows runner, so nothing depends on a local machine.
+# Manual run, any push to an afandi/* branch, or a tag afandi-v* which also publishes the release.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["afandi/**"]
+    tags: ["afandi-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+
+      - name: Build cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: afandi-x64
+
+      - name: Build
+        run: cargo build --release --locked -p rf-app -p rf-dialog
+
+      - name: Stage
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory out | Out-Null
+          Copy-Item target/release/rustyfiles.exe out/
+          if (Test-Path target/release/rustyfiles_dialog.dll) { Copy-Item target/release/rustyfiles_dialog.dll out/ }
+          Copy-Item LICENSE out/
+          if (Test-Path AFANDI.md) { Copy-Item AFANDI.md out/ }
+          if (Test-Path README.md) { Copy-Item README.md out/ }
+          Compress-Archive -Path out/* -DestinationPath OmarAfandi-win64.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OmarAfandi-win64
+          path: OmarAfandi-win64.zip
+          if-no-files-found: error
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/afandi-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: OmarAfandi-win64.zip
+          prerelease: true
+          body: "عمر أفندي / Omar Afandi - Windows x64 build."

@@ -1,0 +1,70 @@
+# عمر أفندي مود (Omar Afandi mode) - the default.
+# Black and gold: near-black surfaces, warm gold accent, cream text. Shapes and layout are
+# untouched; only the colours change, so the mode is a palette, not a skin.
+
+[dark]
+window_bg = "#0B0A08"
+titlebar_bg = "#0B0A08"
+sidebar_bg = "#0E0C09"
+content_bg = "#12100C"
+address_bar_bg = "#16130E"
+card_bg = "#171410"
+bar_bg = "#0B0A08"
+tile_bg = "#171410"
+tile_hover = "#221D15"
+border = "#C9A22733"
+divider = "#C9A2271F"
+text = "#F2EADC"
+text_secondary = "#C9BFA9"
+text_tertiary = "#8C8371"
+accent = "#D4AF37"
+accent_text = "#14100A"
+hover = "#C9A22714"
+menu_hover_bg = "#C9A22726"
+menu_hover_text = "#FFF4D6"
+pressed = "#C9A22733"
+selection = "#D4AF373D"
+selection_border = "#E3C45C"
+tab_active = "#12100C"
+danger = "#E5533D"
+
+[light]
+window_bg = "#F7F3EA"
+titlebar_bg = "#F7F3EA"
+sidebar_bg = "#F1EBDD"
+content_bg = "#FBF8F1"
+address_bar_bg = "#FFFFFF"
+card_bg = "#FFFFFF"
+bar_bg = "#F7F3EA"
+tile_bg = "#FFFFFF"
+tile_hover = "#EFE6D2"
+border = "#8A6A1F33"
+divider = "#8A6A1F22"
+text = "#241E14"
+text_secondary = "#5B5140"
+text_tertiary = "#7A6F5B"
+accent = "#A67C1A"
+accent_text = "#FFFFFF"
+hover = "#8A6A1F14"
+menu_hover_bg = "#8A6A1F1F"
+menu_hover_text = "#241E14"
+pressed = "#8A6A1F26"
+selection = "#A67C1A26"
+selection_border = "#A67C1A"
+tab_active = "#FBF8F1"
+danger = "#B3261E"
+
+[[file_colors]]
+extensions = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "heic"]
+dark = "#E3C45C"
+light = "#8A6A1F"
+
+[[file_colors]]
+extensions = ["mp4", "mkv", "avi", "mov", "webm", "mp3", "wav", "flac"]
+dark = "#F0B429"
+light = "#9A6209"
+
+[[file_colors]]
+extensions = ["zip", "7z", "rar", "tar", "gz", "iso"]
+dark = "#C9BFA9"
+light = "#5B5140"

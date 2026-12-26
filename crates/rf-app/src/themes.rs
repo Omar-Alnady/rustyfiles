@@ -72,8 +72,38 @@ pub fn dir() -> Option<PathBuf> {
     crate::settings::app_dir().map(|d| d.join("themes"))
 }
 
+/// The modes this build ships. A mode is a palette, not a skin: these are the colours عمر أفندي
+/// opens with, and Settings › Appearance lists them like any other theme folder.
+pub const SHIPPED_MODES: &[(&str, &str)] = &[
+    ("عمر أفندي مود", include_str!("../assets/themes/عمر أفندي مود/theme.toml")),
+    ("مود نيلي", include_str!("../assets/themes/مود نيلي/theme.toml")),
+    ("مود فاتح", include_str!("../assets/themes/مود فاتح/theme.toml")),
+];
+
+/// The mode a fresh install opens in (see `rf-settings`: the `theme_folder` default).
+pub const DEFAULT_MODE: &str = "عمر أفندي مود";
+
+/// Write the shipped modes into the themes folder, once per process. A folder that is already
+/// there is left alone: the user may have edited it.
+pub fn seed_shipped() {
+    static ONCE: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+    ONCE.get_or_init(|| {
+        let Some(d) = dir() else { return };
+        for (name, text) in SHIPPED_MODES {
+            let folder = d.join(name);
+            if folder.exists() {
+                continue;
+            }
+            if std::fs::create_dir_all(&folder).is_ok() {
+                let _ = std::fs::write(folder.join("theme.toml"), text);
+            }
+        }
+    });
+}
+
 /// The theme folders there, by name.
 pub fn list() -> Vec<String> {
+    seed_shipped();
     let Some(d) = dir() else { return Vec::new() };
     let mut v: Vec<String> = std::fs::read_dir(d)
         .into_iter()
@@ -90,6 +120,9 @@ pub fn list() -> Vec<String> {
 
 /// The theme in use (`""`: none). Called when the settings change.
 pub fn set(name: &str) {
+    // (the shipped modes must be on disk before the first lookup: a fresh install has an empty
+    // themes folder, and the default mode is one of them)
+    seed_shipped();
     let now = CURRENT.read().ok().and_then(|c| c.as_ref().map(|t| t.name.clone())).unwrap_or_default();
     if now == name && !name.is_empty() {
         return;
