@@ -7532,6 +7532,34 @@ impl Workspace {
                                 .on_mouse_up(MouseButton::Right, |_, _, cx| cx.stop_propagation()),
                         ),
                     )
+                    .child({
+                        // Always on top, as a pin in the title bar (PowerToys' one feature he asked for). The state is
+                        // read from the window itself, so the command palette's command and this button never disagree,
+                        // and the pin stays lit while the window is held above the others.
+                        let on = window_is_topmost(window);
+                        div()
+                            .id("pin-window")
+                            .role(Role::Button)
+                            .aria_label(t!("Her zaman üstte"))
+                            .ml(px(control_margin))
+                            .mb(px(2.))
+                            .size(px(28.))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .rounded(theme::RADIUS_SM)
+                            .text_color(if on { p.accent } else { p.text_secondary })
+                            .when(on, |d| d.bg(p.hover))
+                            .hover(|s| s.bg(p.hover))
+                            .when(!popups_open, |d| d.tooltip(|_, cx| rf_ui::tooltip::label(t!("Her zaman üstte"), cx)))
+                            .child(Icon::new(L::Pin).size(icon::MD))
+                            .occlude()
+                            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                this.toggle_always_on_top(window);
+                                cx.notify();
+                            }))
+                    })
                     .children(session_label)
                     .children(tabs)
                     .children(new_tab)
@@ -12566,6 +12594,26 @@ const RAIL_ICON: f32 = 18.;
 const RAIL_OUT_MS: u64 = 240;
 const RAIL_BOUNCE: f32 = 0.18;
 const RAIL_IN_MS: u64 = 130;
+
+/// Whether this window is held above the others (Always on top). Asked of the window rather than kept in a field, so
+/// the title bar's pin and the command palette's command cannot drift apart.
+fn window_is_topmost(window: &Window) -> bool {
+    #[cfg(target_os = "windows")]
+    {
+        use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+        if let Ok(h) = window.window_handle() {
+            if let RawWindowHandle::Win32(w) = h.as_raw() {
+                return rf_win::window::is_topmost(w.hwnd.get());
+            }
+        }
+        false
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = window;
+        false
+    }
+}
 
 fn titlebar_content_width(viewport_width: f32, vertical_tabs_width: f32) -> f32 {
     (viewport_width - vertical_tabs_width - TITLEBAR_WINDOW_BUTTONS_W).max(0.)
