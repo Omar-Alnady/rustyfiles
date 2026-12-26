@@ -256,6 +256,16 @@ impl MpvView {
     }
 }
 
+impl Drop for MpvView {
+    fn drop(&mut self) {
+        // mpv is declared before `child`, so it is shut down first; the child window then goes with it. Without
+        // this the preview's child would stay on screen as a black rectangle over the file list.
+        if let Some(child) = self.child.take() {
+            rf_win::window::destroy_child(child);
+        }
+    }
+}
+
 impl Render for MpvView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let p = Palette::dark();
