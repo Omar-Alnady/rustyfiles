@@ -887,3 +887,54 @@ mod tests {
         assert_eq!(no_activate_reply(0), None);
     }
 }
+
+/// A child window of `parent`, at `rect` (client pixels), for a library that draws into its own HWND rather than into
+/// ours: mpv takes a `wid` and makes the picture there. It is a plain STATIC child, so the parent keeps its own drawing
+/// around it and the child is destroyed with the parent.
+pub fn create_child(parent: isize, rect: [i32; 4]) -> Option<isize> {
+    use windows::Win32::UI::WindowsAndMessaging::{CreateWindowExW, WS_CHILD, WS_CLIPCHILDREN, WS_VISIBLE};
+    // SAFETY: a STATIC child window with the parent we were given; nothing outlives the call.
+    let h = unsafe {
+        CreateWindowExW(
+            windows::Win32::UI::WindowsAndMessaging::WINDOW_EX_STYLE(0),
+            windows::core::w!("STATIC"),
+            windows::core::w!(""),
+            WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN,
+            rect[0],
+            rect[1],
+            rect[2].max(1),
+            rect[3].max(1),
+            Some(HWND(parent as *mut _)),
+            None,
+            None,
+            None,
+        )
+    };
+    h.ok().map(|h| h.0 as isize)
+}
+
+/// Move and resize a child made by [`create_child`], without taking focus from the app.
+pub fn place_child(child: isize, rect: [i32; 4]) {
+    use windows::Win32::UI::WindowsAndMessaging::{SWP_NOZORDER, SetWindowPos};
+    // SAFETY: the handle is a window this process made; the flags keep the z-order and the focus as they are.
+    unsafe {
+        let _ = SetWindowPos(
+            HWND(child as *mut _),
+            None,
+            rect[0],
+            rect[1],
+            rect[2].max(1),
+            rect[3].max(1),
+            SWP_NOACTIVATE | SWP_NOZORDER,
+        );
+    }
+}
+
+/// Destroy a child made by [`create_child`] (the parent destroys it too, when the window goes).
+pub fn destroy_child(child: isize) {
+    use windows::Win32::UI::WindowsAndMessaging::DestroyWindow;
+    // SAFETY: the handle is a window this process made, destroyed once.
+    unsafe {
+        let _ = DestroyWindow(HWND(child as *mut _));
+    }
+}
