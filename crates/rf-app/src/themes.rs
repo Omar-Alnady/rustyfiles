@@ -86,19 +86,28 @@ pub const DEFAULT_MODE: &str = "عمر أفندي مود";
 /// Write the shipped modes into the themes folder, once per process. A folder that is already
 /// there is left alone: the user may have edited it.
 pub fn seed_shipped() {
-    static ONCE: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-    ONCE.get_or_init(|| {
-        let Some(d) = dir() else { return };
-        for (name, text) in SHIPPED_MODES {
-            let folder = d.join(name);
-            if folder.exists() {
-                continue;
-            }
-            if std::fs::create_dir_all(&folder).is_ok() {
-                let _ = std::fs::write(folder.join("theme.toml"), text);
-            }
+    // (no once-only flag: a run whose settings folder was not ready yet must still write the modes on the next
+    // call, and three `exists` checks are nothing)
+    let Some(d) = dir() else { return };
+    for (name, text) in SHIPPED_MODES {
+        let folder = d.join(name);
+        if folder.join("theme.toml").is_file() {
+            continue;
         }
-    });
+        if std::fs::create_dir_all(&folder).is_ok() {
+            let _ = std::fs::write(folder.join("theme.toml"), text);
+        }
+    }
+}
+
+/// A shipped mode's colours from the copy compiled into the program, for when its folder is not on disk (a
+/// settings folder that could not be written, a first run before it exists). Without this a fresh install fell
+/// back to the stock palette: the folder was missing, `load` returned a theme with no colours, and nothing said so.
+fn shipped_theme(name: &str) -> Option<Theme> {
+    let (_, text) = SHIPPED_MODES.iter().find(|(n, _)| *n == name)?;
+    let mut t = parse(text).ok()?;
+    t.name = name.to_string();
+    Some(t)
 }
 
 /// The theme folders there, by name.
@@ -130,7 +139,17 @@ pub fn set(name: &str) {
     // a theme is a folder IN the themes folder: one name, no way out of it or onto another drive or server (a private security report:
     // an imported settings file named "\\host\share" and the theme was read from there)
     let one_name = !name.is_empty() && !name.contains(['/', '\\', ':']) && name != "." && name != "..";
-    let theme = one_name.then(|| dir().map(|d| load(&d.join(name), name))).flatten().map(Arc::new);
+    let theme = one_name
+        .then(|| {
+            let folder = dir().map(|d| d.join(name));
+            match folder {
+                Some(f) if f.join("theme.toml").is_file() => Some(load(&f, name)),
+                // the folder is missing or empty: a shipped mode still has its colours, compiled in
+                _ => shipped_theme(name),
+            }
+        })
+        .flatten()
+        .map(Arc::new);
     if let Ok(mut c) = CURRENT.write() {
         *c = theme;
     }
