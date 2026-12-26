@@ -70,6 +70,8 @@ pub const EN: &[(&str, &str)] = &[
     ("Önek", "Prefix"),
     ("Sonek", "Suffix"),
     ("Toplu yeniden adlandır", "Bulk rename"),
+    ("Kırp", "Crop"),
+    ("Kırpmayı uygula", "Apply crop"),
     ("Bul ve değiştir", "Find and replace"),
     ("Desen", "Pattern"),
     ("Büyük/küçük harf", "Letter case"),

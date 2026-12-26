@@ -89,6 +89,14 @@ impl Viewer for ImageViewer {
             item(t!("Sola döndür"), |v, _, cx| v.turn(3, cx)),
             item(t!("Sağa döndür"), |v, _, cx| v.turn(1, cx)),
             item(t!("Renkleri ters çevir"), |v, _, cx| v.toggle_invert(cx)),
+            item(t!("Kırp"), |v, _, cx| {
+                v.cropping = !v.cropping;
+                if !v.cropping {
+                    v.crop_rect = None;
+                }
+                cx.notify();
+            }),
+            item(t!("Kırpmayı uygula"), |v, window, cx| v.apply_crop(window, cx)),
             item(t!("EXIF bilgisi"), |v, _, cx| {
                 v.show_exif = !v.show_exif;
                 cx.notify();
@@ -204,6 +212,10 @@ pub struct ImageView {
     redraw_task: Option<Task<()>>,
     redraw_generation: u64,
     show_exif: bool,
+    /// Crop mode: dragging picks the part of the picture to keep (his ask: a viewer, not a preview).
+    cropping: bool,
+    /// The picked rectangle while cropping, in window pixels: (where the drag began, where it is now).
+    crop_rect: Option<((f32, f32), (f32, f32))>,
     raw_detail: Option<Task<()>>,
     pending_actions: PendingActions,
     _tasks: Vec<Task<()>>,
@@ -278,6 +290,21 @@ fn turn_pixels(b: Bgra, quarters: u8) -> Bgra {
     let Some(img) = image::RgbaImage::from_raw(b.width, b.height, b.data) else { return Bgra { width: 0, height: 0, data: Vec::new() } };
     let img = turn(&img);
     Bgra { width: img.width(), height: img.height(), data: img.into_raw() }
+}
+
+/// The part of the picture inside `rect` (x, y, width, height, in picture pixels).
+fn crop_pixels(b: Bgra, (x, y, w, h): (u32, u32, u32, u32)) -> Bgra {
+    let w = w.min(b.width.saturating_sub(x));
+    let h = h.min(b.height.saturating_sub(y));
+    if w == 0 || h == 0 {
+        return Bgra { width: 0, height: 0, data: Vec::new() };
+    }
+    let mut data = Vec::with_capacity((w * h * 4) as usize);
+    for row in 0..h {
+        let start = (((y + row) * b.width + x) * 4) as usize;
+        data.extend_from_slice(&b.data[start..start + (w * 4) as usize]);
+    }
+    Bgra { width: w, height: h, data }
 }
 
 /// A size after this many quarter turns.
@@ -370,6 +397,8 @@ impl ImageView {
             redraw_task: None,
             redraw_generation: 0,
             show_exif: false,
+            cropping: false,
+            crop_rect: None,
             raw_detail: None,
             pending_actions: PendingActions::default(),
             _tasks: Vec::new(),
@@ -601,6 +630,39 @@ impl ImageView {
         cx.notify();
     }
 
+    /// Keep only the rectangle picked in crop mode. The file on disk stays as it is: what is shown changes, and
+    /// "PNG olarak kaydet…" writes the cropped picture where he asks.
+    fn apply_crop(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let (Some(((sx, sy), (ex, ey))), Some((z, _, _)), Some((pw, ph))) =
+            (self.crop_rect, self.layout(area_of(window)), self.dims)
+        else {
+            return;
+        };
+        let (ox, oy) = self.offset;
+        let to_px = |x: f32, y: f32| (((x - ox) / z).clamp(0., pw), ((y - oy) / z).clamp(0., ph));
+        let ((x0, y0), (x1, y1)) = (to_px(sx, sy), to_px(ex, ey));
+        let (x, y) = (x0.min(x1), y0.min(y1));
+        let (w, h) = ((x0 - x1).abs(), (y0 - y1).abs());
+        if w < 2.0 || h < 2.0 {
+            return;
+        }
+        let rect = (x as u32, y as u32, w as u32, h as u32);
+        let frames: Vec<Arc<RenderImage>> =
+            self.frames.iter().filter_map(|f| pixels_of(f)).map(|b| crop_pixels(b, rect)).filter_map(render_image_owned).collect();
+        if frames.is_empty() {
+            return;
+        }
+        self.frames = frames;
+        self.thumb = None;
+        self.dims = Some((rect.2 as f32, rect.3 as f32));
+        self.zoom = None;
+        self.offset = (0.0, 0.0);
+        self.cropping = false;
+        self.crop_rect = None;
+        self.show_label(cx);
+        cx.notify();
+    }
+
     fn turn(&mut self, quarters: u8, cx: &mut Context<Self>) {
         self.turned = (self.turned + quarters) % 4;
         if self.frames.is_empty() {
@@ -769,7 +831,13 @@ impl Render for ImageView {
                     cx.notify();
                     return;
                 }
-                v.drag = Some(((f32::from(ev.position.x), f32::from(ev.position.y)), v.offset));
+                let at = (f32::from(ev.position.x), f32::from(ev.position.y));
+                if v.cropping {
+                    v.crop_rect = Some((at, at));
+                    cx.notify();
+                    return;
+                }
+                v.drag = Some((at, v.offset));
             }))
             .on_mouse_up(MouseButton::Left, cx.listener(|v, _: &MouseUpEvent, _, _| v.drag = None))
             .on_mouse_move(cx.listener(|v, ev: &MouseMoveEvent, _, cx| {
@@ -780,6 +848,11 @@ impl Render for ImageView {
                     }
                     v.offset = (from.0 + f32::from(ev.position.x) - start.0, from.1 + f32::from(ev.position.y) - start.1);
                     cx.notify();
+                } else if v.cropping {
+                    if let (Some((start, _)), Some(MouseButton::Left)) = (v.crop_rect, ev.pressed_button) {
+                        v.crop_rect = Some((start, (f32::from(ev.position.x), f32::from(ev.position.y))));
+                        cx.notify();
+                    }
                 }
             }));
 
@@ -834,6 +907,21 @@ impl Render for ImageView {
                     .text_color(white())
                     .text_xs()
                     .children(self.exif.iter().map(|(k, v)| h_flex().gap_2().child(div().opacity(0.7).child(k.clone())).child(v.clone()))),
+            );
+        }
+        if let (true, Some(((sx, sy), (ex, ey)))) = (self.cropping, self.crop_rect) {
+            let (x0, y0) = (sx.min(ex), sy.min(ey));
+            let (w, h) = ((sx - ex).abs(), (sy - ey).abs());
+            root = root.child(
+                div()
+                    .absolute()
+                    .left(px(x0))
+                    .top(px(y0))
+                    .w(px(w))
+                    .h(px(h))
+                    .border_1()
+                    .border_color(rgb(0xd4af37))
+                    .bg(hsla(0.13, 0.65, 0.55, 0.12)),
             );
         }
         root.when(matches!(self.state, State::Loading) && self.thumb.is_none(), |d| {
