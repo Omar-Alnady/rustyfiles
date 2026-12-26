@@ -32,6 +32,8 @@ jobs:
         run: cargo build --release --locked -p rf-app -p rf-dialog
 
       - name: mpv (the video player's engine)
+        # the player is not wired in yet: a failure here must not cost him an exe
+        continue-on-error: true
         shell: pwsh
         run: |
           # mpv is GPL-2.0-or-later and ships as its own library beside the program, which stays MIT.
@@ -41,7 +43,7 @@ jobs:
           $asset = $rel.assets | Where-Object { $_.name -like "mpv-dev-x86_64-*" } | Select-Object -First 1
           if (-not $asset) { throw "no mpv-dev-x86_64 asset in $tag" }
           Invoke-WebRequest $asset.browser_download_url -OutFile mpv-dev.7z
-          & "C:\Program Files\7-Zip\7z.exe" e mpv-dev.7z "libmpv-2.dll" -y -o.
+          & "C:\Program Files\7-Zip\7z.exe" e mpv-dev.7z "libmpv-2.dll" -y "-o$PWD"
           if (-not (Test-Path libmpv-2.dll)) { throw "libmpv-2.dll not in the mpv package" }
           Invoke-WebRequest "https://raw.githubusercontent.com/mpv-player/mpv/master/Copyright" -OutFile mpv-Copyright.txt
 
@@ -54,7 +56,7 @@ jobs:
           Copy-Item LICENSE out/
           if (Test-Path AFANDI.md) { Copy-Item AFANDI.md out/ }
           if (Test-Path README.md) { Copy-Item README.md out/ }
-          Copy-Item libmpv-2.dll out/
+          if (Test-Path libmpv-2.dll) { Copy-Item libmpv-2.dll out/ }
           if (Test-Path mpv-Copyright.txt) { Copy-Item mpv-Copyright.txt out/ }
           Compress-Archive -Path out/* -DestinationPath OmarAfandi-win64.zip -Force
 
