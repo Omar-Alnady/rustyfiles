@@ -51,8 +51,8 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory out | Out-Null
-          Copy-Item target/release/rustyfiles.exe out/
-          if (Test-Path target/release/rustyfiles_dialog.dll) { Copy-Item target/release/rustyfiles_dialog.dll out/ }
+          Copy-Item target/release/OmarAfandi.exe out/
+          if (Test-Path target/release/OmarAfandi_dialog.dll) { Copy-Item target/release/OmarAfandi_dialog.dll out/ }
           Copy-Item LICENSE out/
           if (Test-Path AFANDI.md) { Copy-Item AFANDI.md out/ }
           if (Test-Path README.md) { Copy-Item README.md out/ }
@@ -61,14 +61,14 @@ jobs:
           Compress-Archive -Path out/* -DestinationPath OmarAfandi-win64.zip -Force
 
       - name: Installer (a normal Windows setup, not a zip)
-        # Velopack is what rustyfiles itself uses: Setup.exe, a Start Menu entry, an uninstaller and the update
+        # Velopack is what the upstream project uses: Setup.exe, a Start Menu entry, an uninstaller and the update
         # channel. Unsigned, so Windows may ask "are you sure" the first time; signing needs his certificate.
         continue-on-error: true
         shell: pwsh
         run: |
           dotnet tool install -g vpk --version 1.2.161
           $env:PATH = "$env:USERPROFILE\.dotnet\tools;$env:PATH"
-          vpk pack -u OmarAfandi -v 0.4.0 -p out -e rustyfiles.exe --packTitle "Omar Afandi" --packAuthors "Omar Al-Nady" -i crates/rf-app/assets/rustyfiles.ico -o Releases
+          vpk pack -u OmarAfandi -v 0.4.0 -p out -e OmarAfandi.exe --packTitle "Omar Afandi" --packAuthors "Omar Al-Nady" -i crates/rf-app/assets/rustyfiles.ico -o Releases
           # (vpk names the setup <packId>-win-Setup.exe, not Setup.exe)
           if (-not (Get-ChildItem Releases -Filter *Setup.exe)) { throw "vpk produced no Setup.exe" }
 
