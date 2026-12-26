@@ -58,6 +58,15 @@ It crops head and shoulders, grades toward the black-and-gold mode (deep blacks,
 skin left natural), and writes the .ico at 16, 24, 32, 48, 64, 128 and 256. Replacing the photo
 means dropping a new file in and running it again.
 
+## The video player's engine (mpv)
+
+The player is mpv, not a home-made one: `crates/rf-mpv` is a small wrapper over libmpv's C API (loaded at run
+time, so the app starts without it and only the player says it is missing), and the build fetches
+`libmpv-2.dll` from one pinned mpv Windows build and ships it beside the program with mpv's own licence.
+
+mpv is GPL-2.0-or-later. The DLL is a separate library, unmodified, in the same folder; the program itself stays
+MIT. If this build is ever given to someone else, that folder is what carries mpv's licence.
+
 ## Build
 
 Windows x64, on GitHub Actions (`.github/workflows/afandi-windows.yml`):
