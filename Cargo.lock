@@ -6620,6 +6620,7 @@ dependencies = [
  "rf-elevate",
  "rf-i18n",
  "rf-linux",
+ "rf-mpv",
  "rf-nearby",
  "rf-player",
  "rf-settings",
