@@ -462,7 +462,7 @@ const NEEDS_ADMIN: &str = "the program asks for administrator rights; not starte
 /// Whether a program that asks for administrator rights may be started as Explorer starts it, through the shell: only when Windows
 /// would raise it with no question, so that a sign-in never shows a UAC prompt. That is an administrator's limited token
 /// (`limited_admin`) with "Elevate without prompting" (`ConsentPromptBehaviorAdmin` = 0). Explorer starts such a program silently
-/// there, and rustyfiles as the shell skipped it (Discord 2026-12-20: SteelSeries GG did not start at sign-in in shell mode). Pure.
+/// there, and Omar Afandi as the shell skipped it (Discord 2026-12-20: SteelSeries GG did not start at sign-in in shell mode). Pure.
 fn elevates_silently(consent_admin: Option<u32>, limited_admin: bool) -> bool {
     limited_admin && consent_admin == Some(0)
 }

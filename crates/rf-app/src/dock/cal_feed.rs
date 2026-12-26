@@ -1,5 +1,5 @@
 //! The events of published calendars for the clock's panel (`cal_view.rs`): `Settings::dock_calendar_url`, one address per line (a
-//! Discord request, 2026-12-05: "Rustyfiles calendar sync with Google calendar"; discussion 3124: several feeds in the same panel:
+//! Discord request, 2026-12-05: "Omar Afandi calendar sync with Google calendar"; discussion 3124: several feeds in the same panel:
 //! personal events, holidays and shared calendars each come as their own address). The text of each feed is fetched on a thread of
 //! its own at the start and every half hour, read with `rf_core::ical`, and kept in memory; a copy of the last good text of each feed
 //! stays beside the settings (`calendar.ics` for the first, `calendar-<hash>.ics` for the others) so the panel has the events from the

@@ -635,7 +635,7 @@ impl HintTimer {
     /// The read finished at `finished`; `changed`: it found another count/list than before; `wrote_self`: the notification database
     /// files changed while the read itself was running.
     ///
-    /// WHY (issue 824: with rustyfiles' panel on and notifications in the list, Windows' notification service wrote ~8 MB per listed
+    /// WHY (issue 824: with Omar Afandi' panel on and notifications in the list, Windows' notification service wrote ~8 MB per listed
     /// toast on every `GetNotificationsAsync(Toast)` call on affected builds, e.g. 26200 / 26300, modifying `wpndatabase.db` and
     /// `wpndatabase.db-wal` synchronously before returning). Slowing down to once a minute only reduced the loop to ~60 writes/hour
     /// forever. Dropping folder-change echoes that arrive within [`HintTimer::echo_window`] after a self-writing read breaks the

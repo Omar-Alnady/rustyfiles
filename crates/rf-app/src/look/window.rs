@@ -563,7 +563,7 @@ impl LookWindow {
         }));
     }
 
-    /// Delete in the preview: one file shown, opened from rustyfiles' list (not two compared, nor a file of Explorer's: the
+    /// Delete in the preview: one file shown, opened from Omar Afandi' list (not two compared, nor a file of Explorer's: the
     /// system-wide preview has no list of ours to delete from).
     fn delete_shown(&self, permanently: bool, cx: &mut App) {
         if self.other.is_some() || !super::system::from_app(cx) {

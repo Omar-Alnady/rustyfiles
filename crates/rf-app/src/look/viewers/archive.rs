@@ -1,5 +1,5 @@
 //! Arşiv görüntüleyici: içeriği ağaç olarak (klasörler açılır/kapanır), özet satırı
-//! ("ZIP arşivi, N klasör ve M dosya"), sıkıştırılmış/açılmış boyut; "rustyfiles'ta aç" Diğer'de.
+//! ("ZIP arşivi, N klasör ve M dosya"), sıkıştırılmış/açılmış boyut; "Omar Afandi'ta aç" Diğer'de.
 
 use std::collections::{BTreeMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -43,10 +43,10 @@ impl Viewer for ArchiveViewer {
         self.view.as_ref().map_or_else(|| div().into_any_element(), |v| v.clone().into_any_element())
     }
     fn more_menu(&self) -> Vec<MoreItem> {
-        // DirectLook ayrı süreç: çıkarma rustyfiles'ın işlem merkezinde yapılır, arşiv oraya gönderilir.
+        // DirectLook ayrı süreç: çıkarma Omar Afandi'ın işlem merkezinde yapılır, arşiv oraya gönderilir.
         let path = self.path.clone();
         vec![MoreItem {
-            label: t!("rustyfiles'ta aç").into(),
+            label: t!("Omar Afandi'ta aç").into(),
             action: Rc::new(move |_, cx: &mut App| {
                 crate::look::LookManager::close(cx);
                 open_in_rustyfiles(path.clone());
@@ -58,7 +58,7 @@ impl Viewer for ArchiveViewer {
     }
 }
 
-/// rustyfiles'a gidecek ileti ve (çalışmıyorsa) başlatma argümanı: klasör gibi gezilebilen arşiv
+/// Omar Afandi'a gidecek ileti ve (çalışmıyorsa) başlatma argümanı: klasör gibi gezilebilen arşiv
 /// kendisi açılır, ötekiler (.gz gibi) klasöründe seçili gösterilir.
 pub fn rustyfiles_launch(path: &Path) -> (String, String) {
     let p = path.display().to_string();
@@ -76,11 +76,11 @@ fn open_in_rustyfiles(path: PathBuf) {
         if rf_win::single_instance::send_to(&rf_win::single_instance::instance_name(), &msg) {
             return;
         }
-        let exe = std::env::current_exe().map(|e| e.with_file_name("rustyfiles.exe"));
+        let exe = std::env::current_exe().map(|e| e.with_file_name("OmarAfandi.exe"));
         match exe {
             Ok(exe) if exe.exists() => {
                 if let Err(e) = std::process::Command::new(exe).arg(arg).spawn() {
-                    log::warn!("rustyfiles başlatılamadı: {e}");
+                    log::warn!("Omar Afandi başlatılamadı: {e}");
                 }
             }
             _ => log::warn!("rustyfiles.exe bulunamadı"),
@@ -394,7 +394,7 @@ mod tests {
         let (msg, arg) = rustyfiles_launch(gz);
         assert_eq!(msg, format!("{}C:\\a\\log.gz", crate::workspace::SELECT_PREFIX));
         assert_eq!(arg, r"/select,C:\a\log.gz");
-        // ileti rustyfiles tarafında doğru çözülür
+        // ileti Omar Afandi tarafında doğru çözülür
         assert_eq!(crate::workspace::parse_launch(&msg).1.as_deref(), Some("log.gz"));
     }
 

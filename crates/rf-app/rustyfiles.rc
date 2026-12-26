@@ -20,8 +20,8 @@ BEGIN
       VALUE "ProductName", "Omar Afandi"
       VALUE "FileVersion", "0.1.0"
       VALUE "ProductVersion", "0.1.0"
-      VALUE "OriginalFilename", "rustyfiles.exe"
-      VALUE "InternalName", "rustyfiles"
+      VALUE "OriginalFilename", "OmarAfandi.exe"
+      VALUE "InternalName", "OmarAfandi"
     END
   END
   BLOCK "VarFileInfo"

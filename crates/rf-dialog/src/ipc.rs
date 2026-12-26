@@ -1,4 +1,4 @@
-//! Inside the calling app: hand the request to rustyfiles and wait for the answer without
+//! Inside the calling app: hand the request to Omar Afandi and wait for the answer without
 //! freezing the app (its messages keep being pumped while the user picks).
 
 use std::ffi::c_void;
@@ -20,7 +20,7 @@ use windows::core::{HSTRING, PCWSTR};
 
 use crate::proto::{Request, Response};
 
-/// How long rustyfiles may take to pick up the request (a cold start is well under a second).
+/// How long Omar Afandi may take to pick up the request (a cold start is well under a second).
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(15);
 
 /// The folder this DLL was loaded from (rustyfiles.exe sits next to it).
@@ -162,7 +162,7 @@ fn client_image(pipe: HANDLE) -> Option<PathBuf> {
 }
 
 /// Whether two paths name one file. Each is resolved first: Windows gives the client's image with every junction resolved, while the
-/// sidecar file keeps the path rustyfiles was started from, and a Scoop install starts it through `scoop\apps\rustyfiles\current`, a
+/// sidecar file keeps the path Omar Afandi was started from, and a Scoop install starts it through `scoop\apps\Omar Afandi\current`, a
 /// junction to the version's folder, so the two spellings never matched and every app got Windows' own dialog (issue 2173).
 fn same_file(a: &std::path::Path, b: &std::path::Path) -> bool {
     let plain = |p: &std::path::Path| std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf()).to_string_lossy().trim_start_matches(r"\\?\").to_string();
@@ -200,13 +200,13 @@ mod tests {
         let root = std::env::temp_dir().join(format!("rf-dialog-junction-{}", std::process::id()));
         let real = root.join("1.2.1");
         std::fs::create_dir_all(&real).unwrap();
-        std::fs::write(real.join("rustyfiles.exe"), b"x").unwrap();
+        std::fs::write(real.join("OmarAfandi.exe"), b"x").unwrap();
         std::fs::write(real.join("other.exe"), b"y").unwrap();
         let link = root.join("current");
         let made = std::process::Command::new("cmd").args(["/C", "mklink", "/J"]).arg(&link).arg(&real).output().is_ok_and(|o| o.status.success());
         if made {
-            assert!(super::same_file(&real.join("rustyfiles.exe"), &link.join("rustyfiles.exe")));
-            assert!(!super::same_file(&real.join("other.exe"), &link.join("rustyfiles.exe")));
+            assert!(super::same_file(&real.join("OmarAfandi.exe"), &link.join("OmarAfandi.exe")));
+            assert!(!super::same_file(&real.join("other.exe"), &link.join("OmarAfandi.exe")));
         }
         let _ = std::fs::remove_dir(&link);
         let _ = std::fs::remove_dir_all(&root);
@@ -214,14 +214,14 @@ mod tests {
     }
 }
 
-/// Asks rustyfiles. `None`: it couldn't be reached or broke off (the caller shows Windows'
+/// Asks Omar Afandi. `None`: it couldn't be reached or broke off (the caller shows Windows'
 /// own dialog instead).
 pub fn pick(req: &Request, owner: HWND) -> Option<Response> {
     static N: AtomicU32 = AtomicU32::new(0);
     let name = format!(r"\\.\pipe\rustyfiles-pick-{}-{}-{}", unsafe { GetCurrentProcessId() }, N.fetch_add(1, Ordering::Relaxed), unguessable());
     // next to the DLL (a dev build), or where the sidecar file says (the registered copy)
     let dir = own_dir()?;
-    let exe = Some(dir.join("rustyfiles.exe"))
+    let exe = Some(dir.join("OmarAfandi.exe"))
         .filter(|p| p.exists())
         .or_else(|| std::fs::read_to_string(dir.join("rustyfiles-exe.txt")).ok().map(|s| PathBuf::from(s.trim())).filter(|p| p.exists()));
     let Some(exe) = exe else {
@@ -246,7 +246,7 @@ pub fn pick(req: &Request, owner: HWND) -> Option<Response> {
             return None;
         }
         let event = Handle(CreateEventW(None, true, false, None).ok()?);
-        // rustyfiles' window has to come to the front over this app
+        // Omar Afandi' window has to come to the front over this app
         let _ = AllowSetForegroundWindow(ASFW_ANY);
         if let Err(e) = std::process::Command::new(&exe).args(["--pick", &name]).spawn() {
             crate::log(&format!("pick: can't start {}: {e}", exe.display()));
@@ -259,7 +259,7 @@ pub fn pick(req: &Request, owner: HWND) -> Option<Response> {
             Err(e) if e.code() == ERROR_PIPE_CONNECTED.to_hresult() => {}
             Err(e) if e.code() == ERROR_IO_PENDING.to_hresult() => {
                 if !pump_until(event.0, Some(CONNECT_TIMEOUT)) {
-                    crate::log("pick: rustyfiles didn't connect");
+                    crate::log("pick: Omar Afandi didn't connect");
                     // (the connect still holds `ov` on this stack, see `abandon`)
                     abandon(pipe.0, &ov);
                     return None;
@@ -268,12 +268,12 @@ pub fn pick(req: &Request, owner: HWND) -> Option<Response> {
             Err(_) => return None,
         }
         let _ = owner;
-        // only rustyfiles itself may answer (a private security report: another program that connected first could hand the app a
+        // only Omar Afandi itself may answer (a private security report: another program that connected first could hand the app a
         // forged answer)
         match client_image(pipe.0) {
             Some(img) if same_file(&img, &exe) || store_package_exe(&img) => {}
             other => {
-                crate::log(&format!("pick: the pipe's other end is not rustyfiles ({:?}); Windows' dialog instead", other));
+                crate::log(&format!("pick: the pipe's other end is not Omar Afandi ({:?}); Windows' dialog instead", other));
                 return None;
             }
         }

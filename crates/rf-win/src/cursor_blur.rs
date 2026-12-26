@@ -682,7 +682,7 @@ mod win {
     //
     // While the mouse is very fast the system's pointers are swapped for an invisible one, and put back (Windows' own scheme reloaded)
     // as soon as it slows or stops. A pointer left invisible would be the worst thing this effect could do, so the swap is guarded three
-    // ways: a marker file says it is in place (a later start of the helper, or rustyfiles when the helper ends however it ends, puts the
+    // ways: a marker file says it is in place (a later start of the helper, or Omar Afandi when the helper ends however it ends, puts the
     // pointers back if it finds one); every way out of the helper puts them back; and nothing is swapped before the blur has the current
     // shape's picture (from the invisible one it could not be taken).
 
@@ -699,7 +699,7 @@ mod win {
     }
 
     /// Puts the user's pointers back if a swap was left in place (the helper was killed or crashed while hiding). Called when the
-    /// helper starts and by rustyfiles each time a helper ends. Leaves the scheme alone otherwise: a reload would also undo pointers
+    /// helper starts and by Omar Afandi each time a helper ends. Leaves the scheme alone otherwise: a reload would also undo pointers
     /// another program swapped in.
     pub fn restore_if_hidden() {
         if marker().exists() {
@@ -849,7 +849,7 @@ mod win {
         fn new() -> Option<Helper> {
             unsafe {
                 let hinst = GetModuleHandleW(None).ok()?;
-                let class = w!("rustyfiles.CursorBlur");
+                let class = w!("Omar Afandi.CursorBlur");
                 let wc = WNDCLASSEXW {
                     cbSize: size_of::<WNDCLASSEXW>() as u32,
                     lpfnWndProc: Some(window_proc),

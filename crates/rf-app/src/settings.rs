@@ -1336,7 +1336,7 @@ theme = \"dark\"
 /// so it never competes with opening the window.
 fn sync_name_index(on: bool, excluded: &[String], let_in: &[String], hard_drives: bool, drives: &[String], clouds: &[String]) {
     use std::sync::atomic::{AtomicU8, AtomicU64, Ordering};
-    // DirectLook reads these settings too: the index is rustyfiles' (a second indexer would walk
+    // DirectLook reads these settings too: the index is Omar Afandi' (a second indexer would walk
     // every drive again and write the same index files)
     if crate::background::side_process() {
         return;
@@ -1429,7 +1429,7 @@ fn sync_name_index(on: bool, excluded: &[String], let_in: &[String], hard_drives
         // a copy with its own settings folder (tests, portable) keeps its index there too
         let dir = match std::env::var_os("RUSTYFILES_CONFIG_DIR").map(std::path::PathBuf::from).or_else(rf_win::portable::data_dir) {
             Some(cfg) => cfg.join("index"),
-            None => std::env::var_os("LOCALAPPDATA").map_or_else(std::env::temp_dir, std::path::PathBuf::from).join("rustyfiles").join("index"),
+            None => std::env::var_os("LOCALAPPDATA").map_or_else(std::env::temp_dir, std::path::PathBuf::from).join("OmarAfandi").join("index"),
         };
         rf_win::indexer::forget_made_otherwise(&dir, &choices);
         // RUSTYFILES_INDEX_ROOTS="E:\;F:\" picks the roots (testing)

@@ -297,7 +297,7 @@ fn hover_media_cache() -> &'static parking_lot::Mutex<HoverMediaMap> {
 /// WHY (issue 3413, 1.2.2: five PNGs of 16 to 512 px exported again from Illustrator under the same names showed each other's
 /// sizes in the hover card, with the right names). The details were kept by the path alone and never read again, so a file
 /// replaced under its name showed the picture size, the duration or the page count of the file that had been there before,
-/// until rustyfiles was restarted.
+/// until Omar Afandi was restarted.
 fn hover_media_kept(map: &HoverMediaMap, path: &Path, stamp: HoverStamp) -> Option<Arc<HoverMedia>> {
     map.get(path).filter(|(read_for, _)| *read_for == stamp).map(|(_, media)| media.clone())
 }
@@ -1764,7 +1764,7 @@ enum Msg {
 /// The step a search is on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum SearchStage {
-    /// rustyfiles' own name index.
+    /// Omar Afandi' own name index.
     Index,
     /// Windows Search (names and contents) is asked.
     Windows,
@@ -2229,7 +2229,7 @@ pub struct FolderView {
     /// Tagged paths → (order, name) of their first tag, as of the last grouping by tag.
     tag_snap: Arc<std::collections::HashMap<PathBuf, (u32, String)>>,
     /// The folders of this listing that have Windows tags (from their `desktop.ini`), with the first of them: what Group by Tag uses
-    /// for a folder without a tag of rustyfiles' own (issue 655). Read off the UI thread when grouping by tag.
+    /// for a folder without a tag of Omar Afandi' own (issue 655). Read off the UI thread when grouping by tag.
     win_tags: Arc<std::collections::HashMap<PathBuf, String>>,
     /// Details rows (headers + items) when grouping; empty = identity with `visible`.
     rows: Vec<Row>,
@@ -3204,7 +3204,7 @@ impl FolderView {
             self.recycle = None; // fresh listing each visit
             self._bin_sub = None;
         }
-        // an archive browsed here: Windows' default app for archives can be rustyfiles too (a tip, once; suggest.rs)
+        // an archive browsed here: Windows' default app for archives can be Omar Afandi too (a tip, once; suggest.rs)
         if let Location::Path(path) = &to {
             if !rf_core::hyperdrive::is_cloud(path) && crate::archive_view::may_be_archive_name(path) {
                 crate::suggest::wanted(crate::suggest::Tip::Archives, cx);
@@ -4226,7 +4226,7 @@ impl FolderView {
             return None;
         }
         let e = self.entries.get(ei as usize)?;
-        // links are left out: rustyfiles draws their arrow itself
+        // links are left out: Omar Afandi draws their arrow itself
         if !e.link && !self.overlay_asked.contains(&e.name) {
             let name = e.name.clone();
             self.overlay_again.asking(e, Instant::now(), now_ms());
@@ -4582,7 +4582,7 @@ impl FolderView {
     }
 
     pub(crate) fn selected_is_single_dir(&self) -> bool {
-        // (Home's recent item, with rustyfiles' menu on it; and a selection left over where the rows are gone is read with `get`,
+        // (Home's recent item, with Omar Afandi' menu on it; and a selection left over where the rows are gone is read with `get`,
         // not by index)
         if let Some(p) = self.home_target() {
             return p.is_dir();
@@ -4590,7 +4590,7 @@ impl FolderView {
         self.selected.len() == 1 && self.selected.iter().all(|&i| self.entries.get(i as usize).is_some_and(|e| e.is_dir()))
     }
 
-    /// Settings › "rustyfiles' menu on Recent items" (issue 594): on Home, the recent item a click or a right click selected stands
+    /// Settings › "Omar Afandi' menu on Recent items" (issue 594): on Home, the recent item a click or a right click selected stands
     /// for the selection, so that the menu's commands (open, delete, copy, cut, properties, Windows' own) act on it. (Not "only with
     /// nothing selected": Home has no rows of its own, so a selection there is one left over from the folder before.)
     pub(crate) fn home_target(&self) -> Option<PathBuf> {
@@ -10895,7 +10895,7 @@ impl FolderView {
     pub fn open_selected(&mut self, cx: &mut Context<Self>) {
         // (Enter: the file may be the one that plays under the pointer)
         crate::sound_tiles::stop(cx);
-        // Home's recent item, from rustyfiles' menu on it
+        // Home's recent item, from Omar Afandi' menu on it
         if let Some(path) = self.home_target() {
             if path.is_dir() {
                 self.navigate(Location::Path(path), cx);
@@ -13703,7 +13703,7 @@ impl FolderView {
                             this.home_selected = Some(target.clone());
                             this.home_tile = None;
                             cx.notify();
-                            // Settings › "rustyfiles' menu on Recent items" (issue 594): its own menu, as on any item of a folder
+                            // Settings › "Omar Afandi' menu on Recent items" (issue 594): its own menu, as on any item of a folder
                             if crate::settings::home_recent_own_menu() {
                                 this.show_context_menu(false, window, cx);
                                 return;
@@ -13924,7 +13924,7 @@ impl FolderView {
                     .p_6()
                     .gap_4()
                     .when(!self.picking, |d| d.children(crate::suggest::invitation(p, now_ms, cx)))
-                    // what makes the most of rustyfiles, until closed (suggest.rs)
+                    // what makes the most of Omar Afandi, until closed (suggest.rs)
                     .when(crate::suggest::quick_setup_shown(cx), |d| d.child(crate::suggest::quick_setup(p, avail, cx)).child(div().h_2()))
                     .when(shown("quick"), |d| d.child(section(t!("Hızlı Erişim"))).child(pinned_grid).child(div().h_2()))
                     .children(drive_sections)
@@ -15702,7 +15702,7 @@ fn shortcut_navigation(link: &Path) -> Option<Location> {
 }
 
 /// [`open_in_background`] for a file that may be a saved search or shortcut to a folder: that place is handed to `folder`
-/// (to open it in rustyfiles, as a folder would be), anything else goes to the shell as before. The link is read off the UI thread.
+/// (to open it in Omar Afandi, as a folder would be), anything else goes to the shell as before. The link is read off the UI thread.
 pub(crate) fn open_file_or_link(path: PathBuf, cx: &mut App, folder: impl FnOnce(Location, &mut App) + 'static) {
     if let Some(loc) = Location::from_saved_search_file(&path) {
         return folder(loc, cx);

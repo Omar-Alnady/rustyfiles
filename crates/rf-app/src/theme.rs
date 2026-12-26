@@ -1,4 +1,4 @@
-//! rustyfiles palette: Windows 11 Fluent surfaces + SwiftUI-like softness
+//! Omar Afandi palette: Windows 11 Fluent surfaces + SwiftUI-like softness
 //! (rounded corners, gentle fills, calm secondary text).
 
 use gpui::*;
@@ -76,7 +76,7 @@ fn hexa(c: u32, a: f32) -> Hsla {
 /// Windows' accent palette as last read (`None`: not read yet). Read again when Windows says it changed ([`follow_system_accent`]).
 static WINDOWS_ACCENT: std::sync::Mutex<Option<Option<rf_win::accent::AccentPalette>>> = std::sync::Mutex::new(None);
 
-/// The accent palette the app wears: the colour the user chose for rustyfiles (Settings > Appearance), else the user's Windows
+/// The accent palette the app wears: the colour the user chose for Omar Afandi (Settings > Appearance), else the user's Windows
 /// accent palette.
 fn system_accent() -> Option<rf_win::accent::AccentPalette> {
     match rf_win::accent::override_color() {
@@ -218,42 +218,39 @@ impl Palette {
     }
 
     pub fn dark() -> Self {
-        let accent = system_accent().map(|a| a.light2()).unwrap_or(0x60CDFF);
+        // Omar Afandi's default mode, "عمر أفندي مود": black and gold, compiled in so it is what the
+        // window shows at startup even with no theme folder on disk. A mode in the theme list can
+        // replace it; nothing here needs to be read from disk to apply.
         Self {
             dark: true,
-            // a neutral wash over Mica: keeps its depth but tames a strongly colored wallpaper
-            // (a red desktop made the whole window look red)
-            window_bg: hexa(0x202020, 0.40),
-            titlebar_bg: hexa(0x1C1C1C, 0.0),
-            sidebar_bg: hexa(0x000000, 0.0),
-            // darker than Fluent's LayerFill (#3A3A3A 30%), close to Explorer's content pane
-            // (~#1B1B1B over Mica): calmer, less desktop tint behind the files
-            content_bg: hexa(0x141414, 0.45),
-            address_bar_bg: None,
-            menu_hover_bg: None,
-            menu_hover_text: None,
-            address_bg: hexa(0x000000, 0.0),
-            toolbar_bg: hexa(0x000000, 0.0),
+            window_bg: hex(0x0B0A08),
+            titlebar_bg: hex(0x0B0A08),
+            sidebar_bg: hex(0x0E0C09),
+            content_bg: hex(0x12100C),
+            address_bar_bg: Some(hex(0x16130E)),
+            menu_hover_bg: Some(hexa(0xC9A227, 0.149)),
+            menu_hover_text: Some(hex(0xFFF4D6)),
+            address_bg: hex(0x000000, 0.0),
+            toolbar_bg: hex(0x000000, 0.0),
             card_bg: popup_colours::DARK,
             custom_card: false,
-            black: false,
-            bar_bg: hexa(0x2C2C2C, 0.0),
-            tile_bg: hexa(0xFFFFFF, 0.0512),
-            tile_hover: hexa(0xFFFFFF, 0.0837),
-            border: hexa(0xFFFFFF, 0.08),
-            divider: hexa(0xFFFFFF, 0.07),
-            text: hexa(0xFFFFFF, 0.94),
-            text_secondary: hexa(0xFFFFFF, 0.70),
-            text_tertiary: hexa(0xFFFFFF, 0.46),
-            accent: hex(accent),
-            // Fluent: text on a light accent fill is dark
-            accent_text: hexa(0x000000, 0.90),
-            hover: hexa(0xFFFFFF, 0.06),
-            pressed: hexa(0xFFFFFF, 0.10),
-            selection: hexa(0xFFFFFF, 0.085),
-            selection_border: hexa(accent, 0.55),
-            tab_active: hexa(0xFFFFFF, 0.06),
-            danger: hex(0xFF99A4),
+            black: true,
+            bar_bg: hex(0x0B0A08),
+            tile_bg: hex(0x171410),
+            tile_hover: hex(0x221D15),
+            border: hexa(0xC9A227, 0.20),
+            divider: hexa(0xC9A227, 0.12),
+            text: hex(0xF2EADC),
+            text_secondary: hex(0xC9BFA9),
+            text_tertiary: hex(0x8C8371),
+            accent: hex(0xD4AF37),
+            accent_text: hex(0x14100A),
+            hover: hexa(0xC9A227, 0.08),
+            pressed: hexa(0xC9A227, 0.20),
+            selection: hexa(0xD4AF37, 0.24),
+            selection_border: hexa(0xE3C45C, 1.0),
+            tab_active: hex(0x12100C),
+            danger: hex(0xE5533D),
             liquid: false,
         }
     }

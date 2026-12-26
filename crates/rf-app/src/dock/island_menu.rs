@@ -118,7 +118,7 @@ pub enum Row {
     /// How much the icons grow under the pointer: the one chosen is ticked.
     Magnify(DockMagnify),
     DockSettings,
-    /// rustyfiles ends: the main app, the dock, DirectLook (issue 410). Only while Explorer runs: without it the dock is the taskbar.
+    /// Omar Afandi ends: the main app, the dock, DirectLook (issue 410). Only while Explorer runs: without it the dock is the taskbar.
     Quit,
     Page(Page),
     Hide(Status),

@@ -578,7 +578,7 @@ fn shell_image(path: &Path, size: u32, kind: Kind) -> anyhow::Result<Bgra> {
 /// Whether a picture the shell gave when asked for a folder's preview is one: the folder drawn large, on a see-through ground.
 /// Two answers are not. One has no see-through pixel at all (the black square of the comment in `get_image`). The other is a
 /// small icon in the middle of a big empty picture: measured on a folder that holds only folders (2026-12-18), whose row in Details
-/// showed a yellow dot a few pixels wide next to its neighbours' folders; rustyfiles' kept picture of it was 32 x 32 with 91 % of
+/// showed a yellow dot a few pixels wide next to its neighbours' folders; Omar Afandi' kept picture of it was 32 x 32 with 91 % of
 /// it see-through, the shrunk copy of such an answer (asked again later, the shell gave the black square for the same folder).
 /// A real preview fills 224 of its 256 pixels; anything drawn in less than half of the picture's longer side is not one. Pure.
 fn is_folder_preview(b: &Bgra) -> bool {
@@ -976,7 +976,7 @@ fn urgent_image(path: &Path, size: u32, kind: Kind) -> Option<Bgra> {
 /// accepts (a file or a folder, not too big); anything wrong with the cache ends in making the picture the old way. A folder's
 /// own picture is kept too (issue 1342).
 ///
-/// A per-file icon (`keep_icon`) is kept too. WHY (the user's PC, 2026-12-11, rustyfiles as the shell): at every sign-in the desktop
+/// A per-file icon (`keep_icon`) is kept too. WHY (the user's PC, 2026-12-11, Omar Afandi as the shell): at every sign-in the desktop
 /// asked the shell for all of its 124 shortcuts' icons again, while everything else was starting, and 109 of them still had none
 /// 1.5 s after the shell host had started. Read back from a file, an icon costs well under a millisecond. A shortcut's icon can
 /// change while the shortcut file does not (its program was updated), so an icon served from the file is made again once the
@@ -1378,7 +1378,7 @@ impl ThumbPool {
         Self::with_priority(workers, false, on_done)
     }
 
-    /// `new` with workers at normal priority when `foreground`. For the desktop of rustyfiles as the shell: at sign-in everything
+    /// `new` with workers at normal priority when `foreground`. For the desktop of Omar Afandi as the shell: at sign-in everything
     /// starts at once, and workers in background mode (lowest CPU and I/O priority) left the desktop, which is all the user looks at
     /// then, without its icons for seconds (the user's PC, 2026-12-11).
     pub fn with_priority(workers: usize, foreground: bool, on_done: impl Fn(Response) + Send + Sync + 'static) -> Self {

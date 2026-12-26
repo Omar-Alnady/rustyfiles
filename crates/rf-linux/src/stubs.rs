@@ -30,7 +30,7 @@ pub mod bench {
 
     #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
     pub enum AppKind {
-        Rustyfiles,
+        Omar Afandi,
         Explorer,
         Files,
         FilePilot,
@@ -42,7 +42,7 @@ pub mod bench {
     impl AppKind {
         pub fn name(self) -> &'static str {
             match self {
-                AppKind::Rustyfiles => "rustyfiles",
+                AppKind::Omar Afandi => "Omar Afandi",
                 AppKind::Explorer => "Explorer",
                 AppKind::Files => "Files",
                 AppKind::FilePilot => "File Pilot",
@@ -274,7 +274,7 @@ pub mod ctxmenu {
 pub mod default_fm {
     use std::path::PathBuf;
 
-    pub const APP_NAME: &str = "rustyfiles";
+    pub const APP_NAME: &str = "Omar Afandi";
     pub const CLASSES: &str = "";
 
     #[derive(Debug, Clone)]
@@ -303,7 +303,7 @@ pub mod default_fm {
     /// The desktop entry, written for this user when no package installed one (a build run from its folder).
     pub fn entry_text(exe: &str) -> String {
         format!(
-            "[Desktop Entry]\nType=Application\nName=RustyFiles\nGenericName=File Manager\nExec=\"{exe}\" %U\nIcon=rustyfiles\nTerminal=false\nCategories=System;FileTools;FileManager;Utility;Core;\nMimeType=inode/directory;\nStartupWMClass=com.rustyfiles.linux\n"
+            "[Desktop Entry]\nType=Application\nName=Omar Afandi\nGenericName=File Manager\nExec=\"{exe}\" %U\nIcon=Omar Afandi\nTerminal=false\nCategories=System;FileTools;FileManager;Utility;Core;\nMimeType=inode/directory;\nStartupWMClass=com.rustyfiles.linux\n"
         )
     }
 
@@ -1005,7 +1005,7 @@ pub mod preview_host {
 }
 
 pub mod recycle_settings {
-    // (Linux's trash asks nothing of its own: rustyfiles' setting decides)
+    // (Linux's trash asks nothing of its own: Omar Afandi' setting decides)
     pub fn windows_asks_before_recycling() -> bool { false }
     pub struct SystemBinSettings;
     impl rf_core::recycle_bin::BinSettingsStore for SystemBinSettings {
@@ -1462,7 +1462,7 @@ pub mod tray {
     pub fn set_icon_file(_file: Option<&str>) {}
     pub fn set_icon_resource(_id: u16) {}
     pub fn notify(title: &str, body: &str) {
-        let _ = std::process::Command::new("notify-send").args(["--app-name=RustyFiles", title, body]).spawn();
+        let _ = std::process::Command::new("notify-send").args(["--app-name=Omar Afandi", title, body]).spawn();
     }
 }
 

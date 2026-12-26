@@ -1,5 +1,5 @@
 //! The gate in front of the parts that act. Starting the user's start-up programs and deleting RunOnce values is the job of the shell
-//! (when rustyfiles replaces Explorer, nobody else does it). Beside Explorer, Explorer has already done both, and doing it again
+//! (when Omar Afandi replaces Explorer, nobody else does it). Beside Explorer, Explorer has already done both, and doing it again
 //! would start every program twice and consume RunOnce jobs. So the real launcher and the real RunOnce store cannot be built
 //! without a [`ShellModeToken`], and the only way to get one is [`ShellModeToken::detect`], which says no while a real Explorer
 //! runs in this session.

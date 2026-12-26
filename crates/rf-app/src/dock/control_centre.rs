@@ -2410,7 +2410,7 @@ impl CcView {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let (state, quick) = (self.quick_state(), self.quick_now(cx));
-        // (where rustyfiles is the shell there is no Explorer, and nothing that would answer Win+A)
+        // (where Omar Afandi is the shell there is no Explorer, and nothing that would answer Win+A)
         let windows = self.windows_shell && cx.try_global::<crate::settings::Settings>().is_some_and(|s| s.dock_cc_windows_button);
         let (size, gap) = cc_model::bottom_buttons(quick.len() + 3 + usize::from(windows), (panel_width - 2.0 * cc_model::PAD).max(0.0));
         let mut left = h_flex().gap(px(gap)).items_center();

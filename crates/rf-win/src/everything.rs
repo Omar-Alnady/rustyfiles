@@ -279,7 +279,7 @@ fn parse(b: &[u8]) -> anyhow::Result<Vec<Found>> {
     Ok(out)
 }
 
-/// The sizes Everything knows of `dirs`, in bytes (the sum of the files' sizes, as rustyfiles counts them). A folder Everything
+/// The sizes Everything knows of `dirs`, in bytes (the sum of the files' sizes, as Omar Afandi counts them). A folder Everything
 /// does not index or has no size for is left out. Blocks for a few milliseconds per parent folder: call off the UI thread.
 pub fn folder_sizes(dirs: &[PathBuf]) -> HashMap<PathBuf, u64> {
     let t0 = std::time::Instant::now();
@@ -335,8 +335,8 @@ pub fn folder_sizes(dirs: &[PathBuf]) -> HashMap<PathBuf, u64> {
 }
 
 /// Builds an Everything search expression and flags for `pattern` (pure).
-/// For multi-word queries (`"ai rustyfiles"`), earlier words match anywhere in the path (`path:ai`)
-/// while the last word matches the item's own name (`rustyfiles`), avoiding descendant floods like `.git\objects\*`.
+/// For multi-word queries (`"ai Omar Afandi"`), earlier words match anywhere in the path (`path:ai`)
+/// while the last word matches the item's own name (`Omar Afandi`), avoiding descendant floods like `.git\objects\*`.
 fn build_search_expr(pattern: &str, dirs_only: bool) -> (String, u32) {
     let trimmed = pattern.trim();
     let has_path_sep = trimmed.contains(['\\', '/']);
@@ -436,9 +436,9 @@ mod tests {
 
     #[test]
     fn build_search_expr_scopes_parent_words_to_path_and_last_word_to_name() {
-        assert_eq!(build_search_expr("ai rustyfiles", false), ("path:ai rustyfiles".into(), MATCHDIACRITICS));
-        assert_eq!(build_search_expr("ai rustyfiles", true), ("folder: path:ai rustyfiles".into(), MATCHDIACRITICS));
-        assert_eq!(build_search_expr("rustyfiles", false), ("rustyfiles".into(), MATCHDIACRITICS));
-        assert_eq!(build_search_expr(r"ai\rustyfiles", false), (r"ai\rustyfiles".into(), MATCHDIACRITICS | MATCHPATH));
+        assert_eq!(build_search_expr("ai Omar Afandi", false), ("path:ai Omar Afandi".into(), MATCHDIACRITICS));
+        assert_eq!(build_search_expr("ai Omar Afandi", true), ("folder: path:ai Omar Afandi".into(), MATCHDIACRITICS));
+        assert_eq!(build_search_expr("Omar Afandi", false), ("Omar Afandi".into(), MATCHDIACRITICS));
+        assert_eq!(build_search_expr(r"ai\Omar Afandi", false), (r"ai\Omar Afandi".into(), MATCHDIACRITICS | MATCHPATH));
     }
 }

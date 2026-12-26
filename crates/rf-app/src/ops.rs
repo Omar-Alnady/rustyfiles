@@ -1158,7 +1158,7 @@ impl FolderView {
             let items = self.cloud_selection();
             if items.is_empty() { return }
             let what = if items.len() == 1 { format!("“{}”", items[0].0) } else { crate::i18n::items(items.len()) };
-            let mut message = format!("{what} — {}\n\n{}", target.1.address().display(), t!("Silinen öğeler Windows Geri Dönüşüm Kutusu'na taşınmaz. Bu işlem rustyfiles içinde geri alınamaz."));
+            let mut message = format!("{what} — {}\n\n{}", target.1.address().display(), t!("Silinen öğeler Windows Geri Dönüşüm Kutusu'na taşınmaz. Bu işlem Omar Afandi içinde geri alınamaz."));
             if items.iter().any(|(_, dir)| *dir) {
                 message.push(' ');
                 message.push_str(t!("Seçili klasörlerin tüm içeriği de silinecek."));
@@ -2510,7 +2510,7 @@ pub(crate) fn delete_asks(tc_question: bool, device: bool, permanent: bool, pref
         || match pref {
             DeletePref::Always => true,
             // Explorer's way: a permanent delete is asked, and one to the Recycle Bin too when the bin's "Display delete confirmation
-            // dialog" is on (issue 4356: ticked in the bin's settings, and rustyfiles deleted without a question)
+            // dialog" is on (issue 4356: ticked in the bin's settings, and Omar Afandi deleted without a question)
             DeletePref::PermanentOnly => permanent || bin_asks(),
             DeletePref::Never => false,
         }

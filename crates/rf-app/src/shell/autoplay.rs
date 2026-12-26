@@ -1,6 +1,6 @@
-//! AutoPlay with rustyfiles as the Windows shell (issue 1285): Explorer's prompt for a removable drive does not come without Explorer,
+//! AutoPlay with Omar Afandi as the Windows shell (issue 1285): Explorer's prompt for a removable drive does not come without Explorer,
 //! so the user's own AutoPlay choice is followed here (`rf_win::autoplay`): nothing when it is off or "Take no action", else the drive
-//! opens in a rustyfiles window.
+//! opens in a Omar Afandi window.
 //!
 //! Called by the dock for a removable drive that came while it ran (`dock::right`'s look at the drives, every few seconds). Acts only
 //! in a host the guard started as the shell, while no Explorer owns the shell window: beside Explorer, Explorer prompts itself.

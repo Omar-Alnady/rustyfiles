@@ -1,4 +1,4 @@
-//! `rustyfiles --shell-probe`: a windowless, read-only report of what the shell host finds. It starts no window, sends no message,
+//! `Omar Afandi --shell-probe`: a windowless, read-only report of what the shell host finds. It starts no window, sends no message,
 //! writes nothing, and names programs, never windows' titles or anybody's files. The report is JSON so that a person and a test can
 //! both read it.
 //!
@@ -245,7 +245,7 @@ mod tests {
     #[test]
     fn a_shell_value_is_printed_as_its_program_name() {
         assert_eq!(file_name_of("explorer.exe"), "explorer.exe");
-        assert_eq!(file_name_of(r"C:\Users\Ada\AppData\Local\rustyfiles\shell\guard.exe"), "guard.exe");
+        assert_eq!(file_name_of(r"C:\Users\Ada\AppData\Local\Omar Afandi\shell\guard.exe"), "guard.exe");
         assert_eq!(file_name_of(r#""C:\Program Files\x\guard.exe" --flag"#), "guard.exe");
         assert_eq!(file_name_of(r"C:\Users\Ada\guard.exe --flag"), "guard.exe");
         assert_eq!(file_name_of(""), "");

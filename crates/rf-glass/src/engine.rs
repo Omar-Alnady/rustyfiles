@@ -1672,7 +1672,7 @@ impl Engine {
         };
         match tried {
             Some(Ok(m)) => {
-                log::info!("glass: a capture session could be made again; going back to it, rustyfiles windows are visible to screenshots and recordings again");
+                log::info!("glass: a capture session could be made again; going back to it, Omar Afandi windows are visible to screenshots and recordings again");
                 self.switch_to_session(hmon, m);
             }
             Some(Err(why)) => {
@@ -1795,7 +1795,7 @@ impl Engine {
                 // The registry is read AFTER the mode is published: a popup that registered before this read is in the snapshot, one that
                 // registers later sees `Session` and sends ExtrasChanged. Read before, one in between would be in neither.
                 self.excl.set_extras(super::extras_snapshot());
-                log::info!("glass: screen capture through a Windows.Graphics.Capture session; rustyfiles windows stay visible to screenshots and recordings");
+                log::info!("glass: screen capture through a Windows.Graphics.Capture session; Omar Afandi windows stay visible to screenshots and recordings");
                 // no window carries the flag any more (an earlier mode of this process may have set it)
                 let mut all: Vec<isize> = self.wins.keys().copied().collect();
                 all.extend(self.excl.extras().iter().copied());
@@ -1812,9 +1812,9 @@ impl Engine {
     fn use_affinity(&mut self, why: &str, fell_back: bool, failure: bool) {
         // at warn: it is the only trace in a normal rustyfiles.log of why the windows are missing from screenshots (#5901)
         if fell_back {
-            log::warn!("glass: the capture session failed ({why}); falling back to Desktop Duplication, rustyfiles windows are hidden from screenshots and recordings");
+            log::warn!("glass: the capture session failed ({why}); falling back to Desktop Duplication, Omar Afandi windows are hidden from screenshots and recordings");
         } else {
-            log::warn!("glass: screen capture through Desktop Duplication, rustyfiles windows are hidden from screenshots and recordings ({why})");
+            log::warn!("glass: screen capture through Desktop Duplication, Omar Afandi windows are hidden from screenshots and recordings ({why})");
         }
         self.mode = CaptureMode::Affinity;
         set_mode(CaptureMode::Affinity);
@@ -1837,7 +1837,7 @@ impl Engine {
         }
     }
 
-    /// Freezes glass drawing on the last presented frame and lifts `WDA_EXCLUDEFROMCAPTURE` while Rustyfiles's snip grabs the screen.
+    /// Freezes glass drawing on the last presented frame and lifts `WDA_EXCLUDEFROMCAPTURE` while Omar Afandi's snip grabs the screen.
     fn begin_reveal(&mut self) {
         if self.mode != CaptureMode::Affinity || self.reveal_until.is_some() {
             return;

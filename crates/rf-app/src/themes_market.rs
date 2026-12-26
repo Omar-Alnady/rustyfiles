@@ -1,4 +1,4 @@
-//! The themes of the Add-ons store: `themes.json` in rustyfiles' own repository lists themes (a `theme.toml` each, see `themes.rs` and
+//! The themes of the Add-ons store: `themes.json` in Omar Afandi' own repository lists themes (a `theme.toml` each, see `themes.rs` and
 //! `docs/themes.md`), and one click brings one into the themes folder. Like the add-ons' list, nothing is downloaded until the user
 //! clicks, and a file whose SHA-256 is not the listed one is not written.
 //!
@@ -30,7 +30,7 @@ pub struct ThemeInfo {
     pub name: String,
     #[serde(default)]
     pub author: Option<String>,
-    /// "rustyfiles" or "community" (missing: rustyfiles).
+    /// "Omar Afandi" or "community" (missing: Omar Afandi).
     #[serde(default)]
     pub by: Option<String>,
     /// "dark" or "light": the side the theme leads with, for the store's Dark / Light filter (missing: both).
@@ -151,7 +151,7 @@ mod tests {
                           {"id":"b","name":"B","version":"1","by":"community","author":"chip","colors":["#000000","#ffffff"],"file":{"url":"u","sha256":"s"}}]}"##,
         )
         .unwrap();
-        assert_eq!(list.themes[0].maker(), Maker::Rustyfiles);
+        assert_eq!(list.themes[0].maker(), Maker::Omar Afandi);
         assert_eq!(list.themes[1].maker(), Maker::Community);
         assert_eq!(list.themes[1].author.as_deref(), Some("chip"));
         assert_eq!(list.themes[1].colors.len(), 2);

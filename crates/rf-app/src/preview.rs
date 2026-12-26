@@ -139,7 +139,7 @@ pub struct Preview {
     diff: Option<((PathBuf, PathBuf), Entity<crate::look::viewers::compare::CompareView>)>,
 }
 
-/// A PDF drawn by rustyfiles itself, with the pages of DirectLook (`look::viewers::pdf`).
+/// A PDF drawn by Omar Afandi itself, with the pages of DirectLook (`look::viewers::pdf`).
 enum OwnPdf {
     Opening { _task: Task<()> },
     Shown(Entity<crate::look::viewers::pdf::PdfView>),
@@ -865,7 +865,7 @@ impl Preview {
 
     /// The file on disk for the target `path`: itself, or for an item inside an archive its extracted copy (None until it is there).
     ///
-    /// WHY (rustyfiles Discord, 2026-11-24: "MP3 & MP4 files inside archives" showed in DirectLook and not in the pane): a Windows
+    /// WHY (Omar Afandi Discord, 2026-11-24: "MP3 & MP4 files inside archives" showed in DirectLook and not in the pane): a Windows
     /// preview handler and our player were both handed the path inside the archive, which no program can open.
     fn real_of(&self, path: &Path) -> Option<PathBuf> {
         if !self.in_archive {
@@ -1241,7 +1241,7 @@ impl Preview {
             .into_any_element()
     }
 
-    /// The box a PDF is drawn in by rustyfiles itself: its pages, or nothing yet while it is opened (off the interface thread).
+    /// The box a PDF is drawn in by Omar Afandi itself: its pages, or nothing yet while it is opened (off the interface thread).
     /// None when it is not ours to draw. `real`: the file on disk.
     fn own_pdf(&mut self, real: Option<&PathBuf>, e: &Entry, bg: Hsla, cx: &mut Context<Self>) -> Option<AnyElement> {
         let real = real.filter(|_| own_pdf_for(cx.global::<crate::settings::Settings>().preview_pdf_own, e))?;
@@ -1970,7 +1970,7 @@ impl Preview {
         self.maybe_autoplay(&path, cat, playable, real.as_ref(), window, cx);
         let video_on = playable && video && !self.is_hidden() && self.player.as_ref().is_some_and(|pl| pl.path == path && pl.started);
         // Without the file details under it the picture takes the pane's whole height, as Explorer's preview pane does (asked on the
-        // rustyfiles Discord: "full half of the screen view would make it work like Windows"); a text or an archive's list below
+        // Omar Afandi Discord: "full half of the screen view would make it work like Windows"); a text or an archive's list below
         // keeps the fixed sizes.
         let fill = !cx.global::<crate::settings::Settings>().preview_details
             && !self.text.as_ref().is_some_and(|(tp, _)| *tp == path)

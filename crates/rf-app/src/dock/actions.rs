@@ -1,18 +1,18 @@
 //! What the dock's clicks start. Each runs on a thread of its own: starting a program or asking the shell can take a moment and
 //! the dock must not stall while it does.
 //!
-//! Opening rustyfiles things goes through the program itself (`rustyfiles.exe <argument>`): the running rustyfiles takes the
+//! Opening Omar Afandi things goes through the program itself (`rustyfiles.exe <argument>`): the running Omar Afandi takes the
 //! argument over its single-instance pipe (a new tab, the quick search), and when none runs this starts one, exactly as a shortcut
 //! or the hotkey would.
 
 use rf_win::dock::{ClickAction, DockApp, Launch, Place};
 
-/// The command line that opens the quick search in rustyfiles.
+/// The command line that opens the quick search in Omar Afandi.
 pub fn quick_search_args() -> Vec<String> {
     vec![crate::quick_search::LAUNCH_ARG.to_string()]
 }
 
-/// The command line that opens a place in rustyfiles: the argument rustyfiles takes on its own command line.
+/// The command line that opens a place in Omar Afandi: the argument Omar Afandi takes on its own command line.
 pub fn place_args(place: Place) -> Vec<String> {
     vec![place.open_argument()]
 }
@@ -27,7 +27,7 @@ pub(crate) fn run_rustyfiles(args: Vec<String>) {
             }
         };
         if let Err(e) = std::process::Command::new(exe).args(&args).spawn() {
-            log::warn!("dock: cannot start rustyfiles {args:?}: {e}");
+            log::warn!("dock: cannot start Omar Afandi {args:?}: {e}");
         }
     });
 }
@@ -36,23 +36,23 @@ pub fn open_quick_search() {
     run_rustyfiles(quick_search_args());
 }
 
-/// The command line that starts the main rustyfiles without a window (for the file index the dock's search asks it for).
+/// The command line that starts the main Omar Afandi without a window (for the file index the dock's search asks it for).
 pub fn background_main_args() -> Vec<String> {
     vec![crate::search_pipe::START_ARG.to_string()]
 }
 
-/// The user chose "start rustyfiles in the background" in the search results.
+/// The user chose "start Omar Afandi in the background" in the search results.
 pub fn start_main_in_background() {
     run_rustyfiles(background_main_args());
 }
 
-/// The command line that opens rustyfiles' settings (the same one the main app's own tray menu leads to). `overview` is the new
+/// The command line that opens Omar Afandi' settings (the same one the main app's own tray menu leads to). `overview` is the new
 /// layout's name for what `general` opened (design 4.13); the old name still works.
 pub fn settings_args() -> Vec<String> {
     vec!["--settings=overview".to_string()]
 }
 
-/// The command line that opens a folder with `path` selected in it: Explorer's own `/select,` form, which rustyfiles takes.
+/// The command line that opens a folder with `path` selected in it: Explorer's own `/select,` form, which Omar Afandi takes.
 pub fn show_in_folder_args(path: &std::path::Path) -> Vec<String> {
     vec![format!("/select,{}", path.display())]
 }
@@ -109,7 +109,7 @@ fn gate_ms() -> u64 {
 /// same job when the call returns, so it stays shut for as long as the call is held (an elevation prompt waiting for an answer).
 ///
 /// With Settings › Dock › "Open HyperTask" on and the HyperTask add-on installed, HyperTask is started instead (issue 1096), with
-/// rustyfiles' language and theme; a second start brings its window forward, as with Windows' one. If it cannot be started, Windows'
+/// Omar Afandi' language and theme; a second start brings its window forward, as with Windows' one. If it cannot be started, Windows'
 /// Task Manager is, so the click is never lost. A program chosen in Settings › Dock comes before both, with the same way out (issue
 /// 4043).
 pub fn open_task_manager() {
@@ -173,7 +173,7 @@ pub fn task_manager_file_name() -> String {
     }
 }
 
-/// How HyperTask is started: its program, with the language rustyfiles shows and its light/dark/black choice, so the
+/// How HyperTask is started: its program, with the language Omar Afandi shows and its light/dark/black choice, so the
 /// add-on's window matches from its first frame. Both are plain codes ("ru-RU", "dark"), never with a space or a quote.
 fn addon_launch(path: std::path::PathBuf, lang: &str, theme: crate::settings::ThemePref) -> Launch {
     Launch::Exe { path, args: format!("--lang {lang} --theme {}", theme.code()) }
@@ -210,7 +210,7 @@ pub fn middle_click_app(app: &DockApp, here: Option<super::open_here::Wish>) {
 
 /// A middle click on an app with `dock_middle_click_end_task` on: the app's task ends without being asked, as the app menu's "End
 /// task" row ends it (issue 4209). Off the interface thread, and the windows are checked again there, so a handle that went to
-/// another program meanwhile ends nothing; Explorer, the dock and rustyfiles itself are never ended (`winops::end_targets`).
+/// another program meanwhile ends nothing; Explorer, the dock and Omar Afandi itself are never ended (`winops::end_targets`).
 pub fn end_task_app(windows: Vec<rf_win::dock::winops::WinRef>, name: String) {
     std::thread::spawn(move || {
         let (ended, refused) = rf_win::dock::winops::end_task(&windows);

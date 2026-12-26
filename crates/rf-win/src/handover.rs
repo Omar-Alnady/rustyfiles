@@ -1,4 +1,4 @@
-//! The hand-over of a launch to the rustyfiles that is already running (GitHub issue 15: "a folder only flickers and does not open on
+//! The hand-over of a launch to the Omar Afandi that is already running (GitHub issue 15: "a folder only flickers and does not open on
 //! the first try, the second try works").
 //!
 //! THE CAUSE. A second launch used to write its folder into the first instance's pipe and exit at once: it never learned whether
@@ -26,7 +26,7 @@
 //! whoever has the foreground (Explorer, the taskbar), the first instance was not, and without the grant the first instance's
 //! window comes up behind the others with only its taskbar button flashing.
 //!
-//! An older rustyfiles (from before this) has a pipe that only takes writes: opening it for reading is refused, which is how a
+//! An older Omar Afandi (from before this) has a pipe that only takes writes: opening it for reading is refused, which is how a
 //! newer second launch knows it can get no answer and falls back to the old fire-and-forget write. A newer first instance takes
 //! the old fire-and-forget writes too (they just never see an answer).
 //!

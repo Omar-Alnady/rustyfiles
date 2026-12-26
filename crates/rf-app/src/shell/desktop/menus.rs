@@ -147,7 +147,7 @@ struct LayoutNow {
 
 /// "View" and "Sort by" for Windows' own menu, the same rows and marks as in ours, and what each row does (its id is
 /// `DESKTOP_MENU_LAYOUT` and its place in the list). WHY: on Windows' desktop those two are Explorer's, so with "Always the classic
-/// Windows menu" on, rustyfiles' desktop had no way to change the icon size or the order (a Discord report, 2026-12-26).
+/// Windows menu" on, Omar Afandi' desktop had no way to change the icon size or the order (a Discord report, 2026-12-26).
 fn classic_subs(ctx: &BgCtx, now: &LayoutNow) -> (Vec<ExtraSub>, Vec<LayoutCmd>) {
     let mut does = Vec::new();
     let mut row = |label: String, cmd: LayoutCmd, enabled: bool, mark: SubMark| {
@@ -344,7 +344,7 @@ impl DesktopView {
                     ExtraItem { id: DESKTOP_MENU_PASTE, label: t!("Yapıştır\tCtrl+V").into(), enabled: ctx.clipboard_files },
                     ExtraItem { id: DESKTOP_MENU_DISPLAY, label: t!("Görüntü ayarları").into(), enabled: true },
                     ExtraItem { id: DESKTOP_MENU_PERSONALIZE, label: t!("Kişiselleştir").into(), enabled: true },
-                    ExtraItem { id: DESKTOP_MENU_OPEN_IN_RF, label: t!("rustyfiles'ta aç").into(), enabled: true },
+                    ExtraItem { id: DESKTOP_MENU_OPEN_IN_RF, label: t!("Omar Afandi'ta aç").into(), enabled: true },
                 ];
                 let (subs, does) = classic_subs(&ctx, &LayoutNow { size, room, sort: sort.key, descending: sort.descending, align, auto, shown });
                 let (tx, rx) = oneshot::channel();
@@ -521,7 +521,7 @@ fn sort_label(k: SortName) -> &'static str {
 /// A command of ours that lives inside "more options" (not at the top level of the empty desktop's menu).
 fn own_more_item(me: &Me, cmd: BgCmd) -> Item {
     match cmd {
-        BgCmd::OpenInRustyfiles => Item::action(t!("rustyfiles'ta aç"), icon(L::FolderOpen), act(me, |v, _, cx| v.open_desktop_folder(cx))),
+        BgCmd::OpenInRustyfiles => Item::action(t!("Omar Afandi'ta aç"), icon(L::FolderOpen), act(me, |v, _, cx| v.open_desktop_folder(cx))),
         // (only the command above is ever put there: `menu_plan::more_prefix`)
         _ => Item::action("", MenuIcon::None, |_, _| {}).enabled(false),
     }
@@ -643,7 +643,7 @@ fn invoke_shell(me: &Me, session: u64, id: u32, cx: &mut App) {
             Ok(Some(MenuOutcome::Rename)) => v.rename_from_menu(cx),
             // what the shell did (a deletion, a new item) is seen by the folder watcher; a list again does no harm
             Ok(Some(MenuOutcome::Invoked(_))) => v.refresh(cx),
-            // a shortcut's "Open file location": its target in a rustyfiles window, selected (Windows' own opened File Explorer first)
+            // a shortcut's "Open file location": its target in a Omar Afandi window, selected (Windows' own opened File Explorer first)
             Ok(Some(MenuOutcome::OpenLocation(target))) => {
                 crate::dock::actions::run_rustyfiles(crate::dock::actions::show_in_folder_args(&target));
             }

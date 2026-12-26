@@ -18,7 +18,7 @@ use crate::wide::wide;
 /// named PIPE lives in one namespace for the whole machine: two sessions of one user name (the console and a remote one, fast user
 /// switching) would find each other's pipe, and a second `--dock` or `--shell` in session 2 would greet (and a `stop` would end) the
 /// first one in session 1. The shell host is the one group that must be right here, because it can be somebody's whole desktop; the
-/// others keep their names so that a copy of rustyfiles from before this change is still found by a newer one.
+/// others keep their names so that a copy of Omar Afandi from before this change is still found by a newer one.
 ///
 /// The FIRST interactive session (0 and 1: the console of a single-user PC) keeps the name it always had, with no session in it, for
 /// the same reason: after an update the old main app that is still running sends `stop`, `reload` and `ping` to the name it knows, and
@@ -37,7 +37,7 @@ pub fn session_id() -> u32 {
     if unsafe { ProcessIdToSessionId(GetCurrentProcessId(), &mut id) }.is_ok() { id } else { 0 }
 }
 
-/// (kilit adı, boru adı) bir uygulama için: rustyfiles ve DirectLook ayrı örnek gruplarıdır.
+/// (kilit adı, boru adı) bir uygulama için: Omar Afandi ve DirectLook ayrı örnek gruplarıdır.
 pub(crate) fn names_for(app: &str) -> (String, String) {
     names_in_session(app, session_id())
 }
@@ -47,7 +47,7 @@ fn names_in_session(app: &str, session: u32) -> (String, String) {
     let user = std::env::var("USERNAME").unwrap_or_else(|_| "user".into());
     // A separate settings folder (tests, portable copies) is a separate instance group:
     // its second launch must not land in the user's everyday window. A portable copy has its own folder without the variable
-    // (discussion 1208: started while the installed rustyfiles ran, it opened in the installed one's window).
+    // (discussion 1208: started while the installed Omar Afandi ran, it opened in the installed one's window).
     let dir = std::env::var_os("RUSTYFILES_CONFIG_DIR").or_else(|| crate::portable::data_dir().map(|d| d.into_os_string()));
     let suffix = match dir {
         Some(dir) => {
@@ -204,7 +204,7 @@ fn elevation_of(pid: Option<u32>) -> Option<bool> {
 /// Whether the process serving the pipe `h` runs as this account. Pipe names are one namespace for the whole PC, so another account
 /// signed in at the same time could take one of these names first and receive what is sent to it: the folders and arguments of a
 /// start, the Dock's search answers (a private security report, 2026-12-15). The server's token names its account. An elevated
-/// rustyfiles' token may not be readable from a normal process (see [`same_program_runs_elevated`]); then the server must run a
+/// Omar Afandi' token may not be readable from a normal process (see [`same_program_runs_elevated`]); then the server must run a
 /// program file from this program's own folder, in this session. What cannot be told is no.
 pub(crate) fn server_is_this_user(h: HANDLE) -> bool {
     use windows::Win32::System::Pipes::GetNamedPipeServerProcessId;
@@ -252,7 +252,7 @@ pub(crate) fn server_is_this_user(h: HANDLE) -> bool {
         };
         let _ = CloseHandle(process);
         if !answer {
-            log::warn!("pipe: the process {pid} serving a rustyfiles pipe is not this account's; nothing was sent to it");
+            log::warn!("pipe: the process {pid} serving a Omar Afandi pipe is not this account's; nothing was sent to it");
         }
         answer
     }
@@ -340,13 +340,13 @@ pub fn acquire(message: &str) -> Role {
     acquire_app(&instance_name(), message)
 }
 
-/// "rustyfiles", or "rustyfiles-NAME" with `RUSTYFILES_INSTANCE=NAME`: a copy that is a single
+/// "Omar Afandi", or "rustyfiles-NAME" with `RUSTYFILES_INSTANCE=NAME`: a copy that is a single
 /// instance of its own (the speed test's "already running" copy) and never forwards to, or
 /// receives from, the user's.
 pub fn instance_name() -> String {
     match std::env::var("RUSTYFILES_INSTANCE") {
         Ok(n) if !n.is_empty() => format!("rustyfiles-{n}"),
-        _ => "rustyfiles".to_string(),
+        _ => "Omar Afandi".to_string(),
     }
 }
 
@@ -504,7 +504,7 @@ mod app_tests {
 
     #[test]
     fn apps_have_separate_names() {
-        let (m1, p1) = names_for("rustyfiles");
+        let (m1, p1) = names_for("Omar Afandi");
         let (m2, p2) = names_for("directlook");
         assert_ne!(m1, m2);
         assert_ne!(p1, p2);
@@ -527,7 +527,7 @@ mod app_tests {
         // the same session, the same name: a second --dock or --shell finds the first
         assert_eq!(names_in_session("rustyfiles-dock", 1), (m1, p1));
         // the main app and DirectLook keep the names older copies know
-        assert_eq!(names_in_session("rustyfiles", 1), names_in_session("rustyfiles", 2));
+        assert_eq!(names_in_session("Omar Afandi", 1), names_in_session("Omar Afandi", 2));
         assert_eq!(names_in_session("directlook", 1), names_in_session("directlook", 5));
         assert!(session_id() < 1_000_000);
     }

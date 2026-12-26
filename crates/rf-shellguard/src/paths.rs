@@ -5,10 +5,10 @@ use std::path::{Path, PathBuf};
 
 use crate::statefile::ShellStateFile;
 
-pub const HOST_FILE: &str = "rustyfiles.exe";
+pub const HOST_FILE: &str = "OmarAfandi.exe";
 
 /// The folder holding `shell-state.json`: `--state-dir`, else `RUSTYFILES_CONFIG_DIR` (tests, portable use),
-/// else `%APPDATA%\rustyfiles`, the same place the app keeps its settings.
+/// else `%APPDATA%\Omar Afandi`, the same place the app keeps its settings.
 pub fn state_dir(arg: Option<&Path>, env: &dyn Fn(&str) -> Option<OsString>) -> PathBuf {
     if let Some(d) = arg.filter(|d| !d.as_os_str().is_empty()) {
         return d.to_path_buf();
@@ -17,13 +17,13 @@ pub fn state_dir(arg: Option<&Path>, env: &dyn Fn(&str) -> Option<OsString>) -> 
         return PathBuf::from(d);
     }
     match env("APPDATA").filter(|d| !d.is_empty()) {
-        Some(d) => PathBuf::from(d).join("rustyfiles"),
+        Some(d) => PathBuf::from(d).join("OmarAfandi"),
         // No APPDATA (it should always be set at sign-in): next to the guard.
         None => PathBuf::from("."),
     }
 }
 
-/// A `--test-shell` run never touches the user's real state folder (`%APPDATA%\rustyfiles` holds the crash log and
+/// A `--test-shell` run never touches the user's real state folder (`%APPDATA%\Omar Afandi` holds the crash log and
 /// the fall-back record of the real switch): without an explicit `--state-dir` it gets a folder of its own under the
 /// temp folder. `RUSTYFILES_CONFIG_DIR` is not consulted either, because that points at a copy of the real settings.
 pub fn choose_state_dir(arg: Option<&Path>, test_mode: bool, env: &dyn Fn(&str) -> Option<OsString>, temp: &Path, pid: u32) -> PathBuf {
@@ -62,9 +62,9 @@ mod tests {
         assert_eq!(state_dir(Some(Path::new("D:\\x")), &env), PathBuf::from("D:\\x"));
         assert_eq!(state_dir(None, &env), PathBuf::from("C:\\cfg"));
         let env = env_of(&[("APPDATA", "C:\\roaming")]);
-        assert_eq!(state_dir(None, &env), PathBuf::from("C:\\roaming").join("rustyfiles"));
+        assert_eq!(state_dir(None, &env), PathBuf::from("C:\\roaming").join("OmarAfandi"));
         let env = env_of(&[("RUSTYFILES_CONFIG_DIR", ""), ("APPDATA", "C:\\roaming")]);
-        assert_eq!(state_dir(Some(Path::new("")), &env), PathBuf::from("C:\\roaming").join("rustyfiles"));
+        assert_eq!(state_dir(Some(Path::new("")), &env), PathBuf::from("C:\\roaming").join("OmarAfandi"));
         assert_eq!(state_dir(None, &env_of(&[])), PathBuf::from("."));
     }
 

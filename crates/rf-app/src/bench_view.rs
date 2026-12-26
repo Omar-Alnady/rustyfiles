@@ -118,22 +118,22 @@ fn test_label(t: OpenTest) -> &'static str {
     }
 }
 
-/// The name of an app's row: rustyfiles is measured twice, from scratch and while its copy runs in the background.
+/// The name of an app's row: Omar Afandi is measured twice, from scratch and while its copy runs in the background.
 fn row_label(k: AppKind, shared: bool) -> String {
-    if k == AppKind::Rustyfiles && shared { t!("rustyfiles, arka planda").to_string() } else { app_label(k).to_string() }
+    if k == AppKind::Omar Afandi && shared { t!("Omar Afandi, arka planda").to_string() } else { app_label(k).to_string() }
 }
 
-/// rustyfiles' median on `o`, measured the way `shared` says: started from scratch, or handed to its copy running in the background.
-/// The other apps' time is set beside the rustyfiles time measured the same way (a card on 2026-12-10 put an Arke that was already
-/// running beside a rustyfiles started from scratch).
+/// Omar Afandi' median on `o`, measured the way `shared` says: started from scratch, or handed to its copy running in the background.
+/// The other apps' time is set beside the Omar Afandi time measured the same way (a card on 2026-12-10 put an Arke that was already
+/// running beside a Omar Afandi started from scratch).
 fn ours_like(o: &OpenResults, shared: bool) -> Option<f64> {
-    let ms = |want: bool| o.apps.iter().filter(|a| a.app == AppKind::Rustyfiles).filter_map(|a| a.median()).find(|m| m.shared == want).map(|m| m.settled_ms);
+    let ms = |want: bool| o.apps.iter().filter(|a| a.app == AppKind::Omar Afandi).filter_map(|a| a.median()).find(|m| m.shared == want).map(|m| m.settled_ms);
     ms(shared).or_else(|| ms(!shared))
 }
 
 fn app_label(k: AppKind) -> &'static str {
     match k {
-        AppKind::Rustyfiles => "rustyfiles",
+        AppKind::Omar Afandi => "Omar Afandi",
         AppKind::Explorer => t!("Dosya Gezgini"),
         AppKind::Files => "Files",
         AppKind::FilePilot => "File Pilot",
@@ -156,7 +156,7 @@ fn machine_line(m: &Machine) -> String {
     parts.join(" · ")
 }
 
-/// rustyfiles' median and the slowest other app's on `test`, for the headline.
+/// Omar Afandi' median and the slowest other app's on `test`, for the headline.
 fn speedup(r: &Results, test: OpenTest, other: AppKind) -> Option<(f64, f64)> {
     let o = r.open.iter().find(|o| o.test == test)?;
     let theirs = o.apps.iter().find(|a| a.app == other)?.median()?;
@@ -276,7 +276,7 @@ fn b64url(data: &[u8]) -> String {
 
 fn app_key(k: AppKind) -> &'static str {
     match k {
-        AppKind::Rustyfiles => "rf",
+        AppKind::Omar Afandi => "rf",
         AppKind::Explorer => "ex",
         AppKind::Files => "fi",
         AppKind::FilePilot => "fp",
@@ -289,13 +289,13 @@ fn app_key(k: AppKind) -> &'static str {
 
 /// The results as the site reads them (link format v1, agreed with the site): a small JSON,
 /// base64url, in the path of rustyfiles.com/r/…. Measurements and the PC model only.
-/// Each app's runs with its key in the share link: the second rustyfiles (its background copy) is "rfw", so it does not overwrite the
+/// Each app's runs with its key in the share link: the second Omar Afandi (its background copy) is "rfw", so it does not overwrite the
 /// first.
 fn keyed(apps: &[AppRuns]) -> Vec<(&AppRuns, &'static str)> {
     let mut seen_ours = false;
     apps.iter()
         .map(|a| {
-            let key = if a.app == AppKind::Rustyfiles && std::mem::replace(&mut seen_ours, true) { "rfw" } else { app_key(a.app) };
+            let key = if a.app == AppKind::Omar Afandi && std::mem::replace(&mut seen_ours, true) { "rfw" } else { app_key(a.app) };
             (a, key)
         })
         .collect()
@@ -449,7 +449,7 @@ fn with_link(cx: &mut App, f: impl FnOnce(&Results, &str, &mut App) + 'static) {
 }
 
 fn summary_text(r: &Results, link: &str) -> String {
-    let mut lines = vec![format!("rustyfiles · {}", machine_line(&r.machine))];
+    let mut lines = vec![format!("Omar Afandi · {}", machine_line(&r.machine))];
     for o in &r.open {
         if !matches!(o.test, OpenTest::Files100k | OpenTest::Start) {
             continue;
@@ -468,7 +468,7 @@ fn summary_text(r: &Results, link: &str) -> String {
     let any_shared = r.open.iter().filter(|o| matches!(o.test, OpenTest::Files100k | OpenTest::Start)).any(|o| o.apps.iter().any(|a| a.median().is_some_and(|m| m.shared)));
     if let Some(v) = &r.engines.copy_small {
         if let (Some(a), Some(b)) = (v.ours_ms, v.windows_ms) {
-            lines.push(format!("{}: rustyfiles {} · Windows {}", t!("10.000 küçük dosya kopyalama"), ms(a), ms(b)));
+            lines.push(format!("{}: Omar Afandi {} · Windows {}", t!("10.000 küçük dosya kopyalama"), ms(a), ms(b)));
         }
     }
     if any_shared {
@@ -482,10 +482,10 @@ fn summary_text(r: &Results, link: &str) -> String {
 /// The short line for X / WhatsApp / Reddit titles.
 fn headline(r: &Results) -> String {
     match speedup(r, OpenTest::Files100k, AppKind::Explorer) {
-        Some((ours, theirs)) => t!("rustyfiles bilgisayarımda 100.000 dosyalık klasörü {ours} sürede açtı, Dosya Gezgini {theirs}.")
+        Some((ours, theirs)) => t!("Omar Afandi bilgisayarımda 100.000 dosyalık klasörü {ours} sürede açtı, Dosya Gezgini {theirs}.")
             .replace("{ours}", &ms(ours))
             .replace("{theirs}", &ms(theirs)),
-        None => t!("rustyfiles: Windows için hızlı, ücretsiz ve açık kaynak dosya yöneticisi.").to_string(),
+        None => t!("Omar Afandi: Windows için hızlı, ücretsiz ve açık kaynak dosya yöneticisi.").to_string(),
     }
 }
 
@@ -529,7 +529,7 @@ fn with_accent(text: &str, x: &str, accent: &str) -> String {
     }
 }
 
-/// The result card as SVG (1200 × 675, the size social sites show whole), in the look of rustyfiles' posts: the near-black
+/// The result card as SVG (1200 × 675, the size social sites show whole), in the look of Omar Afandi' posts: the near-black
 /// background with its dot grid and ember glow, the wordmark, a headline in Bricolage Grotesque that says in words what was
 /// measured, the bars, and the big numbers in Doto, each with what it counts and both times under it.
 fn card_svg(r: &Results) -> String {
@@ -547,14 +547,14 @@ fn card_svg(r: &Results) -> String {
     let mut rows: Vec<(AppKind, f64, bool)> = row.map(|o| o.apps.iter().filter_map(|a| a.median().map(|m| (a.app, m.settled_ms, m.shared))).collect()).unwrap_or_default();
     let version = |k: AppKind| row.and_then(|o| o.apps.iter().find(|a| a.app == k)).and_then(|a| a.version.clone());
     rows.sort_by(|a, b| a.1.total_cmp(&b.1));
-    // rustyfiles as it runs for everyone with the default setting, in the background, as Arke and Files are measured; its start
+    // Omar Afandi as it runs for everyone with the default setting, in the background, as Arke and Files are measured; its start
     // from scratch only when the background run was not measured (the user, 2026-12-11: "hepsi öyle çünkü")
-    if rows.iter().any(|x| x.0 == AppKind::Rustyfiles && x.2) {
-        rows.retain(|x| x.0 != AppKind::Rustyfiles || x.2);
+    if rows.iter().any(|x| x.0 == AppKind::Omar Afandi && x.2) {
+        rows.retain(|x| x.0 != AppKind::Omar Afandi || x.2);
     }
-    // at most four bars: rustyfiles and File Explorer always, then the fastest of the others (one very slow app would shrink the
+    // at most four bars: Omar Afandi and File Explorer always, then the fastest of the others (one very slow app would shrink the
     // others to dots)
-    let mut keep: Vec<(AppKind, f64, bool)> = rows.iter().filter(|x| matches!(x.0, AppKind::Rustyfiles | AppKind::Explorer)).cloned().collect();
+    let mut keep: Vec<(AppKind, f64, bool)> = rows.iter().filter(|x| matches!(x.0, AppKind::Omar Afandi | AppKind::Explorer)).cloned().collect();
     for x in &rows {
         if keep.len() >= 4 {
             break;
@@ -566,7 +566,7 @@ fn card_svg(r: &Results) -> String {
     keep.sort_by(|a, b| a.1.total_cmp(&b.1));
     let explorer_row = rows.iter().find(|x| x.0 == AppKind::Explorer);
     let explorer = explorer_row.map(|x| x.1);
-    // (File Explorer's process is the shell, always running: it is set beside rustyfiles in the background too)
+    // (File Explorer's process is the shell, always running: it is set beside Omar Afandi in the background too)
     let ours = row.and_then(|o| ours_like(o, true));
 
     // the background, the wordmark, who measured it where
@@ -617,7 +617,7 @@ fn card_svg(r: &Results) -> String {
     for (i, (app, v, shared)) in keep.iter().enumerate() {
         let y = 334.0 + i as f64 * 30.0;
         let len = (v / longest * bw).max(8.0);
-        let mine = *app == AppKind::Rustyfiles;
+        let mine = *app == AppKind::Omar Afandi;
         s.push_str(&format!(
             r##"<text x="{lx}" y="{}" {} font-size="18" fill="{}">{}</text><rect x="{bx}" y="{}" width="{bw:.0}" height="12" rx="6" fill="#ffffff" fill-opacity="0.04"/><rect x="{bx}" y="{}" width="{len:.0}" height="12" rx="6" fill="{}"/><text x="{}" y="{}" {HEAD} font-size="18" fill="{}" text-anchor="end">{}{}</text>"##,
             y + 15.0,
@@ -647,12 +647,12 @@ fn card_svg(r: &Results) -> String {
         if let Some(v) = v
             && let (Some(a), Some(b)) = (v.ours_ms, v.windows_ms)
         {
-            cells.push(Cell { big: times(b, a), word: t!("daha hızlı"), what: what.to_string(), times: format!("rustyfiles {} · Windows {}", ms(a), ms(b)) });
+            cells.push(Cell { big: times(b, a), word: t!("daha hızlı"), what: what.to_string(), times: format!("Omar Afandi {} · Windows {}", ms(a), ms(b)) });
         }
     }
     // the memory with that folder open, when it is less than File Explorer's (Task Manager's figure)
     let memory = |k: AppKind| row.and_then(|o| o.apps.iter().find(|a| a.app == k)).and_then(|a| a.median()).filter(|m| m.private_ws > 0).map(|m| m.private_ws);
-    if let (Some(a), Some(b)) = (memory(AppKind::Rustyfiles), memory(AppKind::Explorer))
+    if let (Some(a), Some(b)) = (memory(AppKind::Omar Afandi), memory(AppKind::Explorer))
         && b as f64 > a as f64 * 1.1
     {
         cells.push(Cell {
@@ -776,7 +776,7 @@ fn save_picture(cx: &mut App) {
     std::thread::spawn(move || {
         let Ok(pic) = rf_win::bench::render_card(&svg, 1.0, crate::brand::FONTS) else { return };
         let dir = rf_win::known::KnownFolder::Downloads.path().unwrap_or_else(std::env::temp_dir);
-        let path = rf_win::fileops::unique_name(&dir, "rustyfiles speed test", ".png");
+        let path = rf_win::fileops::unique_name(&dir, "Omar Afandi speed test", ".png");
         if std::fs::write(&path, &pic.png).is_ok() {
             let _ = rf_win::shell::open(&path);
         }
@@ -823,7 +823,7 @@ pub fn page(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
 
     // intro: what it does, on which machine, with which apps
     let machine = st.machine.as_ref().map(machine_line).unwrap_or_default();
-    let mut chips = h_flex().gap_2().flex_wrap().child(chip(p, "bench-app-rf", "rustyfiles", true, true, |_| {}));
+    let mut chips = h_flex().gap_2().flex_wrap().child(chip(p, "bench-app-rf", "Omar Afandi", true, true, |_| {}));
     let installed: Vec<AppKind> = st.detected.iter().map(|a| a.kind).collect();
     for kind in [AppKind::Explorer, AppKind::Files, AppKind::FilePilot, AppKind::Arke, AppKind::ExplorerPlusPlus, AppKind::DoubleCommander, AppKind::Sigma] {
         let here = installed.contains(&kind);
@@ -904,7 +904,7 @@ pub fn page(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
                 .bg(p.hover)
                 .child(Icon::new(L::Zap).size(icon::MD).text_color(p.accent))
                 .child(div().flex_1().min_w_0().text_sm().text_color(p.text).child(t!(
-                    "Arka planda çalışma sizde kapalı, bu yüzden rustyfiles'ınız klasörleri bu testteki \"rustyfiles, arka planda\" satırından yavaş açıyor. Açarsanız o hızda açar."
+                    "Arka planda çalışma sizde kapalı, bu yüzden Omar Afandi'ınız klasörleri bu testteki \"Omar Afandi, arka planda\" satırından yavaş açıyor. Açarsanız o hızda açar."
                 )))
                 .child(crate::settings_view::button("bench-background-on", p, t!("Aç"), |_, cx| {
                     crate::settings::update(cx, |s| s.run_in_background = true)
@@ -1006,7 +1006,7 @@ fn race_card(p: &Palette, r: &Results, race: OpenTest, elapsed: f64) -> AnyEleme
                 let total_dots = (longest / DOT_MS).ceil().max(1.0);
                 let lit = (shown / DOT_MS).ceil();
                 let frac = (lit / total_dots).clamp(0.0, 1.0) as f32;
-                let color = if app == AppKind::Rustyfiles { p.accent } else { p.text_secondary };
+                let color = if app == AppKind::Omar Afandi { p.accent } else { p.text_secondary };
                 (
                     div().h(px(8.)).w_full().rounded_full().bg(p.divider).child(div().h_full().w(relative(frac.max(0.005))).rounded_full().bg(color)).into_any_element(),
                     if done { format!("{}{}", ms(m.settled_ms), if m.shared { " *" } else { "" }) } else { t!("Listeleniyor…").to_string() },
@@ -1099,12 +1099,12 @@ fn table_card(p: &Palette, r: &Results) -> AnyElement {
 fn engines_card(p: &Palette, r: &Results) -> Option<AnyElement> {
     let e = &r.engines;
     let mut rows: Vec<(String, String, String, String)> = Vec::new();
-    // "işlemci süresi: rustyfiles 1.20 s · Windows 3.40 s · bellek: +12 MB · +40 MB"
+    // "işlemci süresi: Omar Afandi 1.20 s · Windows 3.40 s · bellek: +12 MB · +40 MB"
     let cost = |ours: (Option<f64>, Option<f64>), theirs: Option<(Option<f64>, Option<f64>, &str)>| -> String {
         let mb = |m: f64| format!("+{m:.0} MB");
         let mut parts = Vec::new();
         if let Some(c) = ours.0 {
-            let mut s = format!("{}: rustyfiles {}", t!("işlemci süresi"), ms(c));
+            let mut s = format!("{}: Omar Afandi {}", t!("işlemci süresi"), ms(c));
             if let Some((Some(tc), _, name)) = theirs {
                 s.push_str(&format!(" · {name} {}", ms(tc)));
             }
@@ -1124,7 +1124,7 @@ fn engines_card(p: &Palette, r: &Results) -> Option<AnyElement> {
         let usage = cost((v.ours_cpu_ms, v.ours_mb), Some((v.windows_cpu_ms, v.windows_mb, windows_name)));
         let (Some(a), Some(b)) = (v.ours_ms, v.windows_ms) else {
             if let Some(a) = v.ours_ms {
-                rows.push((label.to_string(), format!("rustyfiles {}", ms(a)), String::new(), usage));
+                rows.push((label.to_string(), format!("Omar Afandi {}", ms(a)), String::new(), usage));
             }
             return;
         };
@@ -1136,7 +1136,7 @@ fn engines_card(p: &Palette, r: &Results) -> Option<AnyElement> {
         } else {
             t!("{x} daha yavaş").replace("{x}", &times(a, b))
         };
-        rows.push((label.to_string(), format!("rustyfiles {} · {windows_name} {}", ms(a), ms(b)), verdict, usage));
+        rows.push((label.to_string(), format!("Omar Afandi {} · {windows_name} {}", ms(a), ms(b)), verdict, usage));
     };
     versus(t!("Kopyalama: 10.000 küçük dosya"), &e.copy_small, "Windows");
     versus(t!("Kopyalama: 1 GB'lık tek dosya"), &e.copy_big, "Windows");
@@ -1177,7 +1177,7 @@ fn engines_card(p: &Palette, r: &Results) -> Option<AnyElement> {
     }
     Some(
         shell(p)
-            .child(h_flex().px_4().pt_4().pb_1().child(div().font_weight(FontWeight::SEMIBOLD).child(t!("rustyfiles motorları ve Windows"))))
+            .child(h_flex().px_4().pt_4().pb_1().child(div().font_weight(FontWeight::SEMIBOLD).child(t!("Omar Afandi motorları ve Windows"))))
             .child(list)
             .into_any_element(),
     )
@@ -1186,7 +1186,7 @@ fn engines_card(p: &Palette, r: &Results) -> Option<AnyElement> {
 fn star_card(p: &Palette, r: &Results) -> AnyElement {
     let line = match speedup(r, OpenTest::Files100k, AppKind::Explorer) {
         Some((ours, theirs)) if theirs > ours => {
-            t!("rustyfiles bu bilgisayarda büyük klasörü Dosya Gezgini'nden {x} hızlı açtı.").replace("{x}", &times(theirs, ours))
+            t!("Omar Afandi bu bilgisayarda büyük klasörü Dosya Gezgini'nden {x} hızlı açtı.").replace("{x}", &times(theirs, ours))
         }
         _ => t!("Test bitti.").to_string(),
     };
@@ -1204,7 +1204,7 @@ fn star_card(p: &Palette, r: &Results) -> AnyElement {
                         .min_w_0()
                         .child(div().font_weight(FontWeight::SEMIBOLD).child(line))
                         .child(div().text_sm().text_color(p.text_secondary).child(t!(
-                            "rustyfiles ücretsiz ve tek kişinin emeği. Beğendiysen GitHub'da bir yıldız ver: başkalarının da bulmasına yardım eder."
+                            "Omar Afandi ücretsiz ve tek kişinin emeği. Beğendiysen GitHub'da bir yıldız ver: başkalarının da bulmasına yardım eder."
                         ))),
                 ),
         )
@@ -1266,9 +1266,9 @@ fn share_card(p: &Palette, note_text: Option<String>) -> AnyElement {
 
 #[cfg(test)]
 mod tests {
-    /// rustyfiles from scratch and with its background copy, as Settings › Speed test now runs them, on the 10 000-file folder;
+    /// Omar Afandi from scratch and with its background copy, as Settings › Speed test now runs them, on the 10 000-file folder;
     /// the card goes to %TEMP%\rf-bench-card-background.png. The background row must be a handed-over ("already running") one and
-    /// its copy must be gone afterwards; the user's running rustyfiles is never touched (its own instance group). Opens windows:
+    /// its copy must be gone afterwards; the user's running Omar Afandi is never touched (its own instance group). Opens windows:
     /// run by hand (`cargo test -p rf-app --lib background_row -- --ignored --nocapture`). The last results of Settings › Speed
     /// test are kept and put back.
     #[test]
@@ -1294,12 +1294,12 @@ mod tests {
         assert!(hot.runs.iter().all(|m| m.shared) && !hot.runs.is_empty(), "every background run handed over to the copy");
         let pid = hot.runs[0].pid;
         std::thread::sleep(std::time::Duration::from_millis(500));
-        assert!(std::process::Command::new("tasklist").args(["/FI", &format!("PID eq {pid}"), "/NH"]).output().map(|o| !String::from_utf8_lossy(&o.stdout).contains("rustyfiles")).unwrap(), "the background copy was ended");
+        assert!(std::process::Command::new("tasklist").args(["/FI", &format!("PID eq {pid}"), "/NH"]).output().map(|o| !String::from_utf8_lossy(&o.stdout).contains("Omar Afandi")).unwrap(), "the background copy was ended");
         let pic = rf_win::bench::render_card(&super::card_svg(&r), 1.0, crate::brand::FONTS).unwrap();
         std::fs::write(std::env::temp_dir().join("rf-bench-card-background.png"), &pic.png).unwrap();
     }
 
-    /// A short look against the others: the 100 000-file folder only, rustyfiles from scratch and in the background, File Explorer
+    /// A short look against the others: the 100 000-file folder only, Omar Afandi from scratch and in the background, File Explorer
     /// and Arke when installed; the card goes to %TEMP%\rf-bench-card-quick.png. Put the RELEASE rustyfiles.exe beside the test
     /// runner first (`rustyfiles_app` starts the one beside it). Opens windows and needs the mouse left alone for a minute or two:
     /// run by hand (`cargo test -p rf-app --lib quick_versus -- --ignored --nocapture`). The last results of Settings › Speed test
@@ -1344,7 +1344,7 @@ mod tests {
         use crate::bench::{AppRuns, Engines, OpenResults, OpenTest, Results, Versus};
         use rf_win::bench::{AppKind, Machine, OpenResult};
         let run = |ms: f64, mb: u64| OpenResult { settled_ms: ms, private_ws: mb << 20, ..Default::default() };
-        let apps = [(AppKind::Rustyfiles, 211.0, 62), (AppKind::Explorer, 1148.0, 87), (AppKind::DoubleCommander, 1395.0, 140), (AppKind::Arke, 358.0, 64), (AppKind::ExplorerPlusPlus, 14913.0, 226)]
+        let apps = [(AppKind::Omar Afandi, 211.0, 62), (AppKind::Explorer, 1148.0, 87), (AppKind::DoubleCommander, 1395.0, 140), (AppKind::Arke, 358.0, 64), (AppKind::ExplorerPlusPlus, 14913.0, 226)]
             .into_iter()
             .map(|(app, ms, mb)| AppRuns { app, runs: vec![run(ms, mb)], error: None, version: None })
             .collect();

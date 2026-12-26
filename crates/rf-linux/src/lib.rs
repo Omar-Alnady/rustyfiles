@@ -1,4 +1,4 @@
-//! Linux platform layer for rustyfiles.
+//! Linux platform layer for Omar Afandi.
 //!
 //! This crate is compiled as an empty stub on non-Linux targets so that
 //! `cargo test --workspace` on Windows and macOS pays zero cost and pulls no

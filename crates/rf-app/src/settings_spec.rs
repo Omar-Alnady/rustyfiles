@@ -181,7 +181,7 @@ impl Page {
 #[cfg_attr(not(test), allow(dead_code))]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Role {
-    /// The page's one master switch at the top (Use the rustyfiles Dock, DirectLook, HyperSearch, Alt+Tab, the desktop, Ferry):
+    /// The page's one master switch at the top (Use the Omar Afandi Dock, DirectLook, HyperSearch, Alt+Tab, the desktop, Ferry):
     /// the other rows need it through `Needs`, it is nobody's parent.
     Hero,
     /// A row of its own on the page (with or without children under it).
@@ -895,7 +895,7 @@ pub(crate) enum Needs {
     /// space between the two is a setting only then; with Start at the left and the apps in the middle the screen decides it, and
     /// the row looked broken (issue 3158).
     StartBeside,
-    /// rustyfiles is the Windows shell: the two keys left to another program (issue 4296) are Windows' own otherwise.
+    /// Omar Afandi is the Windows shell: the two keys left to another program (issue 4296) are Windows' own otherwise.
     AsShell,
     /// The same, and our clipboard history (which takes Win+V while it is on) off.
     AsShellNoHistory,
@@ -903,7 +903,7 @@ pub(crate) enum Needs {
     SeparateIslands,
 }
 
-/// Whether rustyfiles is the Windows shell (never on Linux, which has no Dock).
+/// Whether Omar Afandi is the Windows shell (never on Linux, which has no Dock).
 fn as_shell() -> bool {
     #[cfg(windows)]
     {
@@ -963,11 +963,11 @@ impl Needs {
             Needs::Glass => t!("Dock düz ya da performans kipindeyken cam yoktur: bu ayar yalnızca Dock'un adaları camken işe yarar."),
             Needs::Taskbar => t!("Windows görev çubuğu gizlenmiyor: bu ayar yalnızca “Dock çalışırken Windows görev çubuğunu gizle” açıkken işe yarar."),
             Needs::StartBeside => t!("Görev çubuğu düzeni “Başlat solda, uygulamalar ortada”: bu ayar yalnızca Başlat ile uygulamalar yan yana dururken işe yarar."),
-            Needs::AsShell => t!("Yalnızca rustyfiles Windows kabuğuyken işe yarar."),
-            Needs::AsShellNoHistory => t!("rustyfiles pano geçmişi açıkken Win+V onundur."),
-            Needs::OwnStart => t!("Windows'un Başlat menüsü seçili: bu ayar yalnızca “rustyfiles Başlat menüsünü kullan” açıkken işe yarar."),
-            Needs::WinKey => t!("Windows tuşu rustyfiles Başlat'ını açmıyor: bu ayar yalnızca “rustyfiles Başlat menüsünü kullan” ve “Windows tuşu rustyfiles Başlat'ını açsın” açıkken işe yarar."),
-            Needs::Switcher => t!("Alt+Tab Windows'unkini açıyor: bu ayar yalnızca “Alt+Tab rustyfiles'ın pencere değiştiricisini açsın” açıkken işe yarar."),
+            Needs::AsShell => t!("Yalnızca Omar Afandi Windows kabuğuyken işe yarar."),
+            Needs::AsShellNoHistory => t!("Omar Afandi pano geçmişi açıkken Win+V onundur."),
+            Needs::OwnStart => t!("Windows'un Başlat menüsü seçili: bu ayar yalnızca “Omar Afandi Başlat menüsünü kullan” açıkken işe yarar."),
+            Needs::WinKey => t!("Windows tuşu Omar Afandi Başlat'ını açmıyor: bu ayar yalnızca “Omar Afandi Başlat menüsünü kullan” ve “Windows tuşu Omar Afandi Başlat'ını açsın” açıkken işe yarar."),
+            Needs::Switcher => t!("Alt+Tab Windows'unkini açıyor: bu ayar yalnızca “Alt+Tab Omar Afandi'ın pencere değiştiricisini açsın” açıkken işe yarar."),
             Needs::TrayHost => t!("Programların tepsi simgeleri Dock'ta değil: bu ayar yalnızca “Programların tepsi simgeleri Dock'ta” açıkken işe yarar."),
             Needs::SeparateIslands => t!("Bu ayar yalnızca ayrı adalar düzeninde geçerlidir; Tek ada veya Her zaman tek çubuk seçiliyken kullanılamaz."),
         }
@@ -1070,7 +1070,7 @@ pub(crate) struct RowMenu {
     pub default: Option<String>,
     /// Puts the row back to its default. Through the control's own setter where it has one, so what a setter keeps together (the
     /// Dock's style and its backdrop) stays together. `None`: the row cannot be reset from here (it is held, as the Dock switch is
-    /// while rustyfiles is the shell).
+    /// while Omar Afandi is the shell).
     pub reset: Option<std::rc::Rc<dyn Fn(&mut Settings)>>,
 }
 
@@ -1280,7 +1280,7 @@ pub(crate) const LABELS: &[(&str, &str, Shown)] = &[
     ("scrollbar_always", "Kaydırma çubuğu hep görünsün", Shown::Switch),
     ("show_scrollbar", "Kaydırma çubuğunu göster", Shown::Switch),
     ("show_statusbar", "Durum çubuğunu göster", Shown::Switch),
-    ("hide_app_name_in_title", "Pencere başlığında \" - rustyfiles\" gizle", Shown::Switch),
+    ("hide_app_name_in_title", "Pencere başlığında \" - Omar Afandi\" gizle", Shown::Switch),
     ("statusbar_media_duration", "Durum çubuğunda toplam medya süresi", Shown::Switch),
     ("windows_file_explorer_theme", "Windows Dosya Gezgini gibi görünsün", Shown::Switch),
     ("bookmarks_bar", "Yer imleri çubuğu", Shown::Switch),
@@ -1321,11 +1321,11 @@ pub(crate) const LABELS: &[(&str, &str, Shown)] = &[
     ("last_tab_close", "Son sekme kapatılınca", Shown::Name),
     ("close_unused_tabs_hours", "Kullanılmayan sekmeleri kapat", Shown::Name),
     ("launch_in_new_window", "Başka programlardan açılan klasörler şurada açılsın", Shown::Name),
-    ("reuse_window_on_launch", "rustyfiles'ı yeniden başlatmak açık pencereyi öne getirsin", Shown::Switch),
+    ("reuse_window_on_launch", "Omar Afandi'ı yeniden başlatmak açık pencereyi öne getirsin", Shown::Switch),
     ("new_tab_address", "Yeni sekmede adres çubuğuna yaz", Shown::Switch),
     ("new_tab_folder", "Yeni sekmenin klasörü", Shown::Name),
     ("new_tab_opens", "Yeni sekme şunu açar", Shown::Name),
-    ("startup", "rustyfiles açılınca", Shown::Name),
+    ("startup", "Omar Afandi açılınca", Shown::Name),
     ("startup_pages", "Belirli sayfalar", Shown::Name),
     ("pages_in_new_tab", "Ayarlar ve Geri Dönüşüm Kutusu yeni sekmede açılsın", Shown::Switch),
     ("reuse_existing_tab", "Klasör zaten bir sekmede açıksa yenisini açmak yerine o sekmeye geç", Shown::Switch),
@@ -1462,8 +1462,8 @@ pub(crate) const LABELS: &[(&str, &str, Shown)] = &[
     ("menu_side_buttons", "Benzer komutlar satırın yanında düğme olarak", Shown::Switch),
     ("menu_windows_icons", "Windows'un simgeleri: menülerde", Shown::Switch),
     ("show_flatten", "Düzleştirme seçeneğini göster", Shown::Switch),
-    ("shell_clip_panel", "Win+V ile rustyfiles pano geçmişini aç", Shown::Switch),
-    ("emoji_panel", "Win+. ile rustyfiles emoji panelini aç", Shown::Switch),
+    ("shell_clip_panel", "Win+V ile Omar Afandi pano geçmişini aç", Shown::Switch),
+    ("emoji_panel", "Win+. ile Omar Afandi emoji panelini aç", Shown::Switch),
     ("emoji_panel_stay_open", "Emoji ekledikten sonra paneli açık tut", Shown::Switch),
     ("palette_folder_history", "Komut paletinde geçmiş klasörleri göster", Shown::Switch),
     ("tab_focus_cycle", "Tab ile sekmeler, kenar çubuğu ve paneller arasında dolaş", Shown::Switch),
@@ -1483,13 +1483,13 @@ pub(crate) const LABELS: &[(&str, &str, Shown)] = &[
     ("quick_search_recent", "Boşken son kullanılanları göster", Shown::Switch),
     ("web_search", "Web araması", Shown::Name),
     ("index_hard_drives", "Sabit diskleri de dizinle", Shown::Switch),
-    ("name_index", "rustyfiles'ın ad dizini (hızlı)", Shown::Switch),
+    ("name_index", "Omar Afandi'ın ad dizini (hızlı)", Shown::Switch),
     ("search_index", "Windows Arama dizini (dosya içerikleri, kind:, size:)", Shown::Switch),
-    ("catch_explorer_windows", "Explorer pencereleri rustyfiles'a taşınsın", Shown::Switch),
+    ("catch_explorer_windows", "Explorer pencereleri Omar Afandi'a taşınsın", Shown::Switch),
     ("picker_see_through", "Aç / Kaydet penceresinde de HyperGlass", Shown::Switch),
     ("picker_sidebar_rail", "Aç / Kaydet penceresinde kenar çubuğu açık", Shown::Flipped),
     ("dialog_placement", "Aç / Kaydet penceresi nerede açılsın", Shown::Name),
-    ("dialog_auto_jump", "Aç / Kaydet penceresi açık rustyfiles klasöründe başlasın", Shown::Switch),
+    ("dialog_auto_jump", "Aç / Kaydet penceresi açık Omar Afandi klasöründe başlasın", Shown::Switch),
     ("dialog_windows_apps", "Windows'un Aç / Kaydet penceresini alan programlar", Shown::Name),
     ("directlook_enabled", "DirectLook: Boşlukla önizleme", Shown::Switch),
     ("quicklook_path", "QuickLook program yolu", Shown::Name),
@@ -1498,7 +1498,7 @@ pub(crate) const LABELS: &[(&str, &str, Shown)] = &[
     ("addons_in_start", "Eklentiler Başlat menüsünde", Shown::Switch),
     ("hd_downloads", "İndirme klasörü", Shown::Name),
     ("hd_own_window", "İndirilenler ayrı pencerede açılsın", Shown::Switch),
-    ("hd_downloads_in_tab", "İndirilenler rustyfiles sekmesinde açılsın", Shown::Switch),
+    ("hd_downloads_in_tab", "İndirilenler Omar Afandi sekmesinde açılsın", Shown::Switch),
     ("hd_torrent_notices", "Torrent başlayınca ve bitince bildir", Shown::Switch),
     ("hypertask_key", "Ctrl+Shift+Esc HyperTask'i açsın", Shown::Switch),
     ("hypersnip_snip", "Ekran alıntısını hypersnip alsın", Shown::Switch),
@@ -1532,7 +1532,7 @@ pub(crate) const LABELS: &[(&str, &str, Shown)] = &[
     ("extract_on_open", "Arşivleri çift tıklayınca çıkar", Shown::Switch),
     ("recycle_after_extract", "Çıkardıktan sonra arşivi Geri Dönüşüm Kutusu'na taşı", Shown::Switch),
     ("folder_sizes_button", "Tüm klasör boyutları için düğme", Shown::Switch),
-    ("preview_pdf_own", "PDF dosyalarını rustyfiles gösterir", Shown::Switch),
+    ("preview_pdf_own", "PDF dosyalarını Omar Afandi gösterir", Shown::Switch),
     ("swipe_history", "İki parmakla kaydırarak geri veya ileri git", Shown::Switch),
     ("docx_template", "DOCX şablonu", Shown::Name),
     ("middle_click_up", "Orta tuşa tıklayınca üst klasöre çık", Shown::Switch),

@@ -566,7 +566,7 @@ pub mod clipboard {
         Text(String),
     }
 
-    // The files copied or cut are kept in this process, so Copy, Cut and Paste work between rustyfiles' own folders, tabs and
+    // The files copied or cut are kept in this process, so Copy, Cut and Paste work between Omar Afandi' own folders, tabs and
     // windows. They are not on the desktop's clipboard yet: rf-gpui's Linux clipboard holds text and pictures only (no
     // text/uri-list), so another program does not see them, nor do they see its files.
     static FILES: std::sync::Mutex<Option<(Vec<PathBuf>, Transfer)>> = std::sync::Mutex::new(None);
@@ -961,7 +961,7 @@ pub mod dialogs {
     fn autostart_entry(exe: &Path) -> anyhow::Result<String> {
         let exec = exec_arg(exe).ok_or_else(|| anyhow::anyhow!("the program's path cannot go in an autostart entry: {}", exe.display()))?;
         Ok(format!(
-            "[Desktop Entry]\nType=Application\nName=rustyfiles\nExec={exec}\nIcon=rustyfiles\nTerminal=false\nX-GNOME-Autostart-enabled=true\n"
+            "[Desktop Entry]\nType=Application\nName=Omar Afandi\nExec={exec}\nIcon=Omar Afandi\nTerminal=false\nX-GNOME-Autostart-enabled=true\n"
         ))
     }
 
@@ -2968,7 +2968,7 @@ pub mod git {
             CheckoutMode::Stash => {
                 let dirty = !git_text(root, &["status", "--porcelain"], "git status failed")?.trim().is_empty();
                 if dirty {
-                    git_text(root, &["stash", "push", "--include-untracked", "-m", "rustyfiles checkout"], "changes could not be stashed")?;
+                    git_text(root, &["stash", "push", "--include-untracked", "-m", "Omar Afandi checkout"], "changes could not be stashed")?;
                 }
                 if let Err(e) = switch_to(root, &target, false) {
                     if dirty {
@@ -3690,7 +3690,7 @@ pub mod handover {
         }
     }
 
-    // One running rustyfiles per user: a second launch hands its folder to the first through a Unix socket in
+    // One running Omar Afandi per user: a second launch hands its folder to the first through a Unix socket in
     // $XDG_RUNTIME_DIR and ends (the Windows side does this with a named pipe). A line goes over, a line ("ok" or
     // "no") comes back. Issue 2: without it every folder opened from another program was a new process.
     use std::io::{BufRead, BufReader, Write};
@@ -3746,7 +3746,7 @@ pub mod handover {
         fn drop(&mut self) { let _ = self.answer("ok\n"); }
     }
 
-    pub fn serve(on_message: impl Fn(String, Ack) + Send + Sync + 'static) { serve_with("rustyfiles", &GATE, on_message) }
+    pub fn serve(on_message: impl Fn(String, Ack) + Send + Sync + 'static) { serve_with("Omar Afandi", &GATE, on_message) }
     pub fn serve_with(app: &str, gate: &'static Gate, on_message: impl Fn(String, Ack) + Send + Sync + 'static) {
         // (a program that took no socket in `acquire_in`, such as the dock's search, makes it here)
         let Some(listener) = take_listener(app).or_else(|| listen(app)) else { return };
@@ -3785,11 +3785,11 @@ pub mod handover {
         }
     }
 
-    pub fn acquire(message: &str) -> Role { acquire_in("rustyfiles", message, &LIMITS) }
-    pub fn send_followup(message: &str) -> bool { send("rustyfiles", message, &LIMITS).unwrap_or(false) }
+    pub fn acquire(message: &str) -> Role { acquire_in("Omar Afandi", message, &LIMITS) }
+    pub fn send_followup(message: &str) -> bool { send("Omar Afandi", message, &LIMITS).unwrap_or(false) }
     pub fn acquire_in(app: &str, message: &str, lim: &Limits) -> Role {
         // A "no" is asked again for a moment: the running one may be between two states (a window closing, one being made). Going on
-        // at once made a second rustyfiles with a window of its own, which then lived on in the background (issue 2).
+        // at once made a second Omar Afandi with a window of its own, which then lived on in the background (issue 2).
         let mut answer = send(app, message, lim);
         let mut tries = 0;
         while answer == Some(false) && tries < 6 {
@@ -4163,7 +4163,7 @@ pub mod listing {
             let name = de.file_name().to_string_lossy().into_owned();
             let link = de.file_type().map_or(false, |ft| ft.is_symlink());
             // On Unix `DirEntry::metadata()` calls `lstat` and never follows symlinks, so a symlink to a folder
-            // had `is_dir() == false` and opened via `xdg-open` instead of navigating inside rustyfiles. Follow
+            // had `is_dir() == false` and opened via `xdg-open` instead of navigating inside Omar Afandi. Follow
             // symlinks via `fs::metadata` (matching `stat_entry`) and fall back to `de.metadata()` for broken links.
             let Ok(meta) = (if link { std::fs::metadata(de.path()).or_else(|_| de.metadata()) } else { de.metadata() }) else { continue };
             batch.push(entry_from(&name, &meta, link));
@@ -5389,7 +5389,7 @@ pub mod shell {
     }
 
     /// Starts `program` with `args` and answers at once. The child gets a process group of its own, so a Ctrl+C in the terminal
-    /// rustyfiles was started from does not close what it opened, and no handle to our terminal; a thread waits for it, so an
+    /// Omar Afandi was started from does not close what it opened, and no handle to our terminal; a thread waits for it, so an
     /// ended program is no zombie, and logs an exit that says it failed.
     pub(crate) fn spawn_detached<I, S>(program: &Path, args: I, dir: Option<&Path>) -> anyhow::Result<()>
     where
@@ -5614,13 +5614,13 @@ pub mod single_instance {
     pub struct Presence;
 
     pub fn session_id() -> u32 { 0 }
-    pub fn instance_name() -> String { "rustyfiles".into() }
+    pub fn instance_name() -> String { "Omar Afandi".into() }
     pub fn announce(_what: &str) -> Option<Presence> { Some(Presence) }
     pub fn is_announced(_what: &str) -> bool { false }
     pub fn wait_until_gone(_what: &str) -> bool { true }
     pub fn acquire(_message: &str) -> Role { Role::Primary(InstanceGuard) }
     // The other programs (DirectLook, the dock's search) talk over the same kind of socket as the file manager's own launches
-    // (`handover`): one per program and user in $XDG_RUNTIME_DIR, a line over and "ok" back. Issue 2: as stubs, Space in rustyfiles
+    // (`handover`): one per program and user in $XDG_RUNTIME_DIR, a line over and "ok" back. Issue 2: as stubs, Space in Omar Afandi
     // never reached DirectLook, and a second DirectLook started for every file.
 
     /// The first copy of `app` takes its socket; a later one hands `message` to it and is told to end.
@@ -5680,9 +5680,9 @@ pub mod single_instance {
     }
 
     /// Blocks until the process `pid` has ended. `false` at once when it cannot be watched (already gone, or not ours to wait for).
-    /// DirectLook waits here for the rustyfiles that started it (`look::app::watch_parent`). As a stub that returned `false` at
-    /// once, DirectLook took every start as "rustyfiles has ended": the one started in the background left right away, so the
-    /// first Space never found it ready, and it stayed behind as a zombie of rustyfiles.
+    /// DirectLook waits here for the Omar Afandi that started it (`look::app::watch_parent`). As a stub that returned `false` at
+    /// once, DirectLook took every start as "Omar Afandi has ended": the one started in the background left right away, so the
+    /// first Space never found it ready, and it stayed behind as a zombie of Omar Afandi.
     pub fn wait_for_process(pid: u32) -> bool {
         let Ok(pid) = libc::pid_t::try_from(pid) else { return false };
         // A pidfd (Linux 5.3) becomes readable when the process ends, with no polling and no risk of a reused pid.
@@ -5938,7 +5938,7 @@ pub mod toast_post {
 
     pub fn show(_app_id: &str, toast: &Toast<'_>, on_activate: impl Fn(String) + Send + Sync + 'static) -> anyhow::Result<()> {
         let mut cmd = Command::new("notify-send");
-        cmd.args(["--app-name=rustyfiles", "--icon=rustyfiles", "--print-id"]);
+        cmd.args(["--app-name=Omar Afandi", "--icon=Omar Afandi", "--print-id"]);
         // (one that asks stays until answered, as the Windows toast with scenario "reminder" does)
         cmd.arg(if toast.stays { "--expire-time=0" } else { "--expire-time=8000" });
         if let Some(id) = id_of(toast.tag) {

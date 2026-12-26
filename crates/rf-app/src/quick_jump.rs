@@ -1,9 +1,9 @@
-//! Quick jump overlay (Ctrl+G): switch directly to open rustyfiles / File Explorer folders,
+//! Quick jump overlay (Ctrl+G): switch directly to open Omar Afandi / File Explorer folders,
 //! bookmarks, recent folders, or fuzzy-search folders and files across every indexed drive
-//! (with Everything as a fallback when running and rustyfiles' index has no ready drive).
+//! (with Everything as a fallback when running and Omar Afandi' index has no ready drive).
 //!
 //! Designed especially for the Open/Save file dialog (Listary-style Ctrl+G quick switch and
-//! whole-disk folder/file locator), and equally usable in main rustyfiles windows.
+//! whole-disk folder/file locator), and equally usable in main Omar Afandi windows.
 //! All index queries and IShellWindows reads run off the UI thread.
 
 use std::collections::HashSet;
@@ -272,7 +272,7 @@ pub(crate) fn merge_rows(
     (typed, scored.into_iter().map(|(_, _, _, e)| e).collect())
 }
 
-/// Queries rustyfiles' whole-disk name index (falling back to Everything when running and no built-in root is ready).
+/// Queries Omar Afandi' whole-disk name index (falling back to Everything when running and no built-in root is ready).
 /// Blocking: must run off the UI thread.
 fn search_disk(query: &str, mode: JumpMode, index_on: bool, include_hidden: bool) -> (Vec<Entry>, IndexHint) {
     let trimmed = query.trim();
@@ -326,7 +326,7 @@ fn search_disk(query: &str, mode: JumpMode, index_on: bool, include_hidden: bool
         return (entries, IndexHint::Ready);
     }
 
-    // Fallback: if rustyfiles' index is off or still building, Everything answers in milliseconds when running.
+    // Fallback: if Omar Afandi' index is off or still building, Everything answers in milliseconds when running.
     if rf_win::everything::available() {
         let ev_hits = rf_win::everything::search(trimmed, dirs_only, 150);
         let out = ev_hits.into_iter().map(|(p, is_dir)| Entry::from_disk(p, is_dir)).collect();
@@ -343,7 +343,7 @@ pub struct QuickJump {
     current_dir: Option<PathBuf>,
     index_on: bool,
     include_hidden: bool,
-    /// Open rustyfiles windows, open Explorer windows (loaded async), bookmarks, recent folders.
+    /// Open Omar Afandi windows, open Explorer windows (loaded async), bookmarks, recent folders.
     locals: Vec<Entry>,
     /// Whole-disk index / Everything hits for the current query.
     indexed: Vec<Entry>,
@@ -399,7 +399,7 @@ impl QuickJump {
                 return;
             }
             let _ = this.update(cx, |this, cx| {
-                // Insert Explorer open folders right after rustyfiles' own open folders.
+                // Insert Explorer open folders right after Omar Afandi' own open folders.
                 let insert_at = this.locals.iter().take_while(|e| e.origin == Origin::OpenRustyFiles).count();
                 let explorer_entries = folders.into_iter().map(|p| Entry::folder(p, Origin::OpenExplorer));
                 this.locals.splice(insert_at..insert_at, explorer_entries);
@@ -713,13 +713,13 @@ mod tests {
     #[test]
     fn multi_word_query_matches_across_parent_path_and_name() {
         let indexed = vec![
-            file(r"C:\AI\rustyfiles\crates\rf-app\src\picker.rs"),
+            file(r"C:\AI\Omar Afandi\crates\rf-app\src\picker.rs"),
             file(r"C:\Other\picker.rs"),
-            dir(r"C:\AI\rustyfiles\outputs", Origin::Indexed),
+            dir(r"C:\AI\Omar Afandi\outputs", Origin::Indexed),
         ];
         let (_, rows) = merge_rows(JumpMode::PickerOpen, None, "rusty picker", &[], &indexed);
         assert_eq!(rows.len(), 1);
-        assert_eq!(rows[0].path, PathBuf::from(r"C:\AI\rustyfiles\crates\rf-app\src\picker.rs"));
+        assert_eq!(rows[0].path, PathBuf::from(r"C:\AI\Omar Afandi\crates\rf-app\src\picker.rs"));
     }
 
     #[test]
@@ -741,7 +741,7 @@ mod tests {
     fn index_token_picks_longest_word_and_prefers_leaf_on_tie() {
         assert_eq!(index_search_token("ai picker").as_deref(), Some("picker"));
         assert_eq!(index_search_token("work docs").as_deref(), Some("docs"));
-        assert_eq!(index_search_token("  rustyfiles  ").as_deref(), Some("rustyfiles"));
+        assert_eq!(index_search_token("  Omar Afandi  ").as_deref(), Some("Omar Afandi"));
         assert_eq!(index_search_token("   "), None);
     }
 
@@ -764,11 +764,11 @@ mod tests {
     #[test]
     fn exact_name_and_shallower_path_rank_first() {
         let indexed = vec![
-            file(r"C:\AI\rustyfiles\target\debug\rustyfiles_dialog.dll"),
-            dir(r"C:\AI\rustyfiles", Origin::Indexed),
+            file(r"C:\AI\Omar Afandi\target\debug\rustyfiles_dialog.dll"),
+            dir(r"C:\AI\Omar Afandi", Origin::Indexed),
         ];
-        let (_, rows) = merge_rows(JumpMode::PickerOpen, None, "rustyfiles", &[], &indexed);
-        assert_eq!(rows[0].path, PathBuf::from(r"C:\AI\rustyfiles"));
+        let (_, rows) = merge_rows(JumpMode::PickerOpen, None, "Omar Afandi", &[], &indexed);
+        assert_eq!(rows[0].path, PathBuf::from(r"C:\AI\Omar Afandi"));
     }
 
     #[cfg(target_os = "linux")]

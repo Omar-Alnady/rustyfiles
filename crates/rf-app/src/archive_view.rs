@@ -941,11 +941,11 @@ pub fn clean_temp() {
 }
 
 /// A file beside the temp copies of a cut that waits for its paste (`shell_view::delete_once_moved`). The size limit leaves such a
-/// folder alone, whichever running rustyfiles cleans. The age limit does not: a mark left by a crash must not keep it for ever.
+/// folder alone, whichever running Omar Afandi cleans. The age limit does not: a mark left by a crash must not keep it for ever.
 pub(crate) const CUT_WAITS: &str = ".rustyfiles-cut-waits";
 
 /// A file beside the temp copies that were put on the clipboard, holding the clipboard's sequence number at that moment. While the
-/// number is still the same they can be pasted, and the size limit leaves them alone, whichever running rustyfiles cleans.
+/// number is still the same they can be pasted, and the size limit leaves them alone, whichever running Omar Afandi cleans.
 ///
 /// WHY (issue 5138): with more than the limit copied out of an archive, the next extraction (the preview pane showing another member
 /// is one) deleted the copies before they were pasted.
@@ -1232,7 +1232,7 @@ pub enum PaneCopy {
 
 /// The rule for a member of `size` bytes.
 ///
-/// WHY (rustyfiles Discord, 2026-11-24: "large image files (>64MB) inside archives" showed in DirectLook and not in the pane): the
+/// WHY (Omar Afandi Discord, 2026-11-24: "large image files (>64MB) inside archives" showed in DirectLook and not in the pane): the
 /// pane took nothing over 64 MB, so that arrow-keying through an archive did not decode every big member on the way. Resting on
 /// one is not passing over it. A very big one is still left alone: its copy would fill the temp folder for a glance.
 pub fn pane_copy(size: u64) -> PaneCopy {

@@ -4,7 +4,7 @@
 //! on Desktop 1, and press CTRL+V (or Paste) on Desktop 2 ... it is automatically being transferred via LAN ... This feature on Input
 //! Director seems to so far only work when using Windows Explorer"). A program whose files are not files on THIS disk (a remote
 //! desktop session, a tool that carries the clipboard between PCs, a mail program's attachments, an archive opened in Explorer)
-//! cannot put paths on the clipboard (`CF_HDROP`), and paths were the only thing rustyfiles pasted. Such a program offers the
+//! cannot put paths on the clipboard (`CF_HDROP`), and paths were the only thing Omar Afandi pasted. Such a program offers the
 //! shell's two formats instead: "FileGroupDescriptorW" (older tools send the same list in ANSI as "FileGroupDescriptor"), a list of
 //! names with sizes and times, and "FileContents", the bytes of the
 //! i-th of them, usually as a stream that is read while the source fetches. Explorer pastes them; this module does the same.

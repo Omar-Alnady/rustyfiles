@@ -185,7 +185,7 @@ impl Workspace {
     /// Called by the Enter handler of the address field only.
     pub(super) fn enter_address_text(&mut self, text: String, from_completion: bool, window: &mut Window, cx: &mut Context<Self>) {
         // Linux: a network address (smb://server/share, dav://host/) is connected through GVfs first, off the UI thread, and
-        // the folder GVfs shows it at is opened (sftp:// is rustyfiles' own, as on Windows)
+        // the folder GVfs shows it at is opened (sftp:// is Omar Afandi' own, as on Windows)
         #[cfg(target_os = "linux")]
         if rf_win::gvfs::is_uri(&text) {
             self.focus_active(window, cx);

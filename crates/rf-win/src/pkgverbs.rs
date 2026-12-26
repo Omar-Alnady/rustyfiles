@@ -1,6 +1,6 @@
 //! The commands packaged apps add to Windows 11's new right-click menu (`IExplorerCommand`): "Open in Terminal", "Edit in Notepad",
 //! "Edit with Notepad++", NanaZip, PowerToys, VS Code, WhatsApp's "Send with", ... Explorer shows them; the classic menu that
-//! rustyfiles reads (`ctxmenu`) never had them.
+//! Omar Afandi reads (`ctxmenu`) never had them.
 //!
 //! WHY (issue 107: "Edit with Notepad++ ... is one of the commands that newer apps add only to Windows 11's new right-click menu";
 //! PR 123 added one such app by hand). An app declares them in its package manifest, `AppxManifest.xml`:
@@ -544,7 +544,7 @@ pub fn invoke(id: usize) -> anyhow::Result<()> {
     let cmd = cmd.ok_or_else(|| anyhow::anyhow!("the menu's commands are gone"))?;
     let array = item_array(&items)?;
     // The program the command starts may come to the front. WHY (issue 1104: "Edit in Notepad" from the menu opened Notepad
-    // behind rustyfiles every time, while "Open" and "Open with" brought it to the front). ShellExecute, which those two go
+    // behind Omar Afandi every time, while "Open" and "Open with" brought it to the front). ShellExecute, which those two go
     // through, hands our right to the foreground to what it starts; a packaged command is activated by Windows' broker
     // instead, which gets no such right, so the window it opened stayed behind ours.
     // SAFETY: a plain call; it only widens who may take the foreground until the next input.

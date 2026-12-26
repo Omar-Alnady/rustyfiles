@@ -448,7 +448,7 @@ impl MenuView {
             None if on_disk => rf_win::dock::winmove::targets(&rf_win::dock::winmove::screens(), None),
             None => Vec::new(),
         };
-        // rustyfiles' Start: the app's pin there too, when Start is ours and the app is in its "All apps" (issue 174)
+        // Omar Afandi' Start: the app's pin there too, when Start is ours and the app is in its "All apps" (issue 174)
         let fixed = model::with_start_row(fixed, super::start::dock_pin_state(&app, cx));
         // with a dock on every monitor: the pin can be this screen's only (the dock that was clicked is the active one by now)
         let mon = host::active(cx);

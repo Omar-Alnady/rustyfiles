@@ -164,7 +164,7 @@ pub struct Prefs {
     pub weather_colors: bool,
     /// App font family, so changing it refreshes dock islands, clock width, and panels.
     pub font: Option<String>,
-    /// rustyfiles' chosen app icon (Settings › Appearance › App icon; issue #4891).
+    /// Omar Afandi' chosen app icon (Settings › Appearance › App icon; issue #4891).
     pub app_icon: Option<String>,
 }
 
@@ -302,7 +302,7 @@ pub struct Changes {
     /// (they are placed from their cached monitor and the bands they were told at the old edge; a layout that runs first
     /// puts them back where they were until the next system look).
     pub position: bool,
-    /// rustyfiles' own app icon changed: update the linkicon override, rebuild the Start menu cache, and refresh app icons.
+    /// Omar Afandi' own app icon changed: update the linkicon override, rebuild the Start menu cache, and refresh app icons.
     pub app_icon: bool,
     /// The three islands are drawn as one Dock or back: their windows stand in other places.
     pub unified: bool,
@@ -1101,7 +1101,7 @@ pub fn frame_palette(glass: &RefCell<IslandGlass>, window: &mut Window) -> (Pale
     (pal, fallback)
 }
 
-/// Effective font family for the dock islands and panels (follows rustyfiles' `font`).
+/// Effective font family for the dock islands and panels (follows Omar Afandi' `font`).
 pub(super) fn dock_font(cx: &App) -> Option<String> {
     cx.try_global::<Settings>().and_then(crate::settings::effective_dock_font)
 }
@@ -3254,7 +3254,7 @@ fn apply_reloaded(fresh: Option<Settings>, stamp: Option<SystemTime>, cx: &mut A
     if super::parts::runs(cx.global::<Settings>(), super::parts::Part::Desktop) {
         crate::settings::refresh_interface_font(cx);
     }
-    // the accent the user chose for rustyfiles is the dock's too: its colours are read again when it changed
+    // the accent the user chose for Omar Afandi is the dock's too: its colours are read again when it changed
     if let Some(env) = cx.try_global::<Env>()
         && env.accent != rf_win::accent::color()
     {
@@ -3730,7 +3730,7 @@ pub fn run(messages: Option<UnboundedReceiver<String>>, cx: &mut App) {
     }
     // (one line per start, for reading a slow sign-in from the log: see `dock::control::start_early`)
     log::info!(
-        target: "rustyfiles::start",
+        target: "Omar Afandi::start",
         "dock: its islands were opened {} ms after its process was created{}",
         rf_win::process_age_ms(),
         rf_win::explorer_age_ms().map_or(String::new(), |ms| format!(", {ms} ms after Explorer's"))
@@ -3763,7 +3763,7 @@ pub fn run(messages: Option<UnboundedReceiver<String>>, cx: &mut App) {
     // is told where it is in its window now, before it starts: it never covers the whole window, not even for a frame.
     let setup = setup_jobs(host.home(), &geo);
     cx.set_global(host);
-    // Sync rustyfiles' chosen app icon off the UI thread (`set_own_app_icon` calls `p.is_file()`).
+    // Sync Omar Afandi' chosen app icon off the UI thread (`set_own_app_icon` calls `p.is_file()`).
     if let Some(wanted) = prefs.app_icon.clone() {
         cx.spawn(async move |cx| {
             cx.background_executor()
@@ -3884,7 +3884,7 @@ pub fn run(messages: Option<UnboundedReceiver<String>>, cx: &mut App) {
     })
     .detach();
 
-    // messages from the main rustyfiles (and from a second `--dock`): stop, reload
+    // messages from the main Omar Afandi (and from a second `--dock`): stop, reload
     if let Some(mut messages) = messages {
         cx.spawn(async move |cx| {
             while let Some(line) = messages.next().await {
@@ -3950,7 +3950,7 @@ pub fn run(messages: Option<UnboundedReceiver<String>>, cx: &mut App) {
     })
     .detach();
 
-    // the settings file, for edits made by hand or by a rustyfiles that could not reach us
+    // the settings file, for edits made by hand or by a Omar Afandi that could not reach us
     cx.spawn(async move |cx| {
         loop {
             cx.background_executor().timer(Duration::from_secs(5)).await;

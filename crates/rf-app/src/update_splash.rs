@@ -96,7 +96,7 @@ fn play(send: impl Fn(Arc<RenderImage>) -> bool) {
 /// installed place was looked at; a portable copy lives in a folder of its own, so its new window was never seen, and the splash
 /// stayed until its two minutes were up.
 fn installed_exe() -> Option<PathBuf> {
-    exe_from_args(std::env::args()).or_else(|| Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("rustyfiles").join("current").join("rustyfiles.exe")))
+    exe_from_args(std::env::args()).or_else(|| Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("OmarAfandi").join("current").join("OmarAfandi.exe")))
 }
 
 /// The `--exe=<path>` among the arguments.
@@ -104,13 +104,13 @@ fn exe_from_args(args: impl IntoIterator<Item = String>) -> Option<PathBuf> {
     args.into_iter().find_map(|a| a.strip_prefix("--exe=").map(PathBuf::from)).filter(|p| !p.as_os_str().is_empty())
 }
 
-/// The processes of the installed rustyfiles that show a taskbar window (a check that waits on no window: issue 1711).
+/// The processes of the installed Omar Afandi that show a taskbar window (a check that waits on no window: issue 1711).
 fn installed_windows() -> Vec<u32> {
     let Some(exe) = installed_exe() else { return Vec::new() };
     rf_win::tasklist::processes_with_task_windows(&exe)
 }
 
-/// Shows the window until the updated rustyfiles has one of its own.
+/// Shows the window until the updated Omar Afandi has one of its own.
 pub fn run() {
     let before = installed_windows();
     // Only decoded frames and a progress bar. No icon source, controls or shortcuts.
@@ -220,8 +220,8 @@ pub fn launch() -> Option<std::process::Child> {
 mod tests {
     #[test]
     fn the_splash_waits_for_the_exe_it_was_started_for() {
-        let args = ["x.exe", "--update-splash", r"--exe=D:\Tools\rustyfiles\current\rustyfiles.exe"].map(String::from);
-        assert_eq!(super::exe_from_args(args), Some(std::path::PathBuf::from(r"D:\Tools\rustyfiles\current\rustyfiles.exe")));
+        let args = ["x.exe", "--update-splash", r"--exe=D:\Tools\Omar Afandi\current\rustyfiles.exe"].map(String::from);
+        assert_eq!(super::exe_from_args(args), Some(std::path::PathBuf::from(r"D:\Tools\Omar Afandi\current\rustyfiles.exe")));
         assert_eq!(super::exe_from_args(["x.exe", "--update-splash"].map(String::from)), None);
     }
 

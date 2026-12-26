@@ -1,12 +1,12 @@
-//! rustyfiles' helper for the jobs that need administrator rights.
+//! Omar Afandi' helper for the jobs that need administrator rights.
 //!
 //! WHY ONE HELPER BEHIND ONE SWITCH: some features need administrator rights (reading a drive's file table for fast scans, the
 //! Open/Save window in elevated programs, the shortcuts shared by all users...). The user decided on one switch in Settings, off by
-//! default: off, rustyfiles never asks for administrator rights; on, Windows asks once and every such feature works from then on
+//! default: off, Omar Afandi never asks for administrator rights; on, Windows asks once and every such feature works from then on
 //! (design: notes/design/2026-12-05-yonetici-anahtari.md).
 //!
 //! HOW "ONCE" STAYS SAFE: "once" means a scheduled task that runs this helper with the highest rights whenever the app asks, without
-//! asking again. rustyfiles itself lies in the user's own folder (`%LOCALAPPDATA%\rustyfiles`), where every program of the user can
+//! asking again. Omar Afandi itself lies in the user's own folder (`%LOCALAPPDATA%\Omar Afandi`), where every program of the user can
 //! write: a task that ran a file from there would let any of them become administrator by replacing that file. So
 //! 1. the switch's one prompt copies this helper into Program Files, where only administrators write, and the task runs that copy only;
 //! 2. the helper does named, narrow jobs only, each checked here ([`Request::parse`]), never a command line or a path of the caller's
@@ -75,7 +75,7 @@ pub mod exit {
 
 /// The scheduled task's name: one per user (another user of the machine turns the switch on for themselves).
 pub fn task_name(sid: &str) -> String {
-    format!("rustyfiles helper {sid}")
+    format!("Omar Afandi helper {sid}")
 }
 
 /// The pipe the helper listens on, one per user.
@@ -115,7 +115,7 @@ pub fn task_xml(sid: &str, exe: &str) -> String {
         r#"<?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
-    <Description>rustyfiles: does the jobs that need administrator rights when the app asks for one (Settings, Advanced). Turning the switch off there removes this task.</Description>
+    <Description>Omar Afandi: does the jobs that need administrator rights when the app asks for one (Settings, Advanced). Turning the switch off there removes this task.</Description>
   </RegistrationInfo>
   <Principals>
     <Principal id="Author">

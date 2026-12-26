@@ -1,6 +1,6 @@
 //! "Set as default file manager" (Files' Advanced setting), per-user (HKCU only, no admin):
-//! folders and Win+E and the Recycle Bin and This PC open in rustyfiles. Same keys as Files' SetFilesAsDefault.reg. Archives
-//! are offered as an app registration (see `register_app`): the user picks rustyfiles for them
+//! folders and Win+E and the Recycle Bin and This PC open in Omar Afandi. Same keys as Files' SetFilesAsDefault.reg. Archives
+//! are offered as an app registration (see `register_app`): the user picks Omar Afandi for them
 //! in Windows' Default apps.
 //!
 //! The app must hand non-folder arguments (e.g. `::{CLSID}` shell namespaces like Control Panel)
@@ -75,7 +75,7 @@ pub fn enable(exe: &str, classes_root: &str) -> anyhow::Result<()> {
 
 
 
-/// Registers rustyfiles as an app that opens archives (Default Programs capabilities): it
+/// Registers Omar Afandi as an app that opens archives (Default Programs capabilities): it
 /// can then be picked in Settings → Default apps or "Open with → Always". Changes no default.
 pub fn register_app(exe: &str, classes_root: &str) -> anyhow::Result<()> {
     let base = CURRENT_USER.create(classes_root)?;
@@ -93,18 +93,18 @@ pub fn register_app(exe: &str, classes_root: &str) -> anyhow::Result<()> {
     base.create(format!(r"{PROGID}\shell\open\command"))?.set_string("", format!("\"{exe}\" \"%1\""))?;
     // the name and icon "Open with" / Default apps show for this handler
     let app = base.create(format!(r"{PROGID}\Application"))?;
-    app.set_string("ApplicationName", "rustyfiles")?;
+    app.set_string("ApplicationName", "Omar Afandi")?;
     // (an update registers again: the icon chosen in Settings stays, as long as its file is there)
     let chosen = app.get_string("ApplicationIcon").ok().filter(|v| is_chosen_icon(v));
     app.set_string("ApplicationIcon", chosen.unwrap_or_else(|| app_icon_value(exe)))?;
-    app.set_string("ApplicationCompany", "rustyfiles")?;
+    app.set_string("ApplicationCompany", "Omar Afandi")?;
     for e in ARCHIVE_EXTS {
         base.create(format!(r"{e}\OpenWithProgids"))?.set_string(PROGID, "")?;
     }
     let root = software_root(classes_root);
-    let caps_path = format!(r"{root}\rustyfiles\Capabilities");
+    let caps_path = format!(r"{root}\Omar Afandi\Capabilities");
     let caps = CURRENT_USER.create(&caps_path)?;
-    caps.set_string("ApplicationName", "rustyfiles")?;
+    caps.set_string("ApplicationName", "Omar Afandi")?;
     caps.set_string("ApplicationDescription", crate::tr::tr("Hızlı dosya yöneticisi"))?;
     let fa = caps.create("FileAssociations")?;
     for e in ARCHIVE_EXTS {
@@ -169,7 +169,7 @@ fn app_registered(exe: &str, classes_root: &str) -> bool {
         && CURRENT_USER.open(format!(r"{classes_root}\{PROGID}")).and_then(|k| k.get_string("")).is_ok_and(|d| d == type_name())
         // written before a type was added to `ARCHIVE_EXTS`: written again
         && CURRENT_USER
-            .open(format!(r"{}\rustyfiles\Capabilities\FileAssociations", software_root(classes_root)))
+            .open(format!(r"{}\Omar Afandi\Capabilities\FileAssociations", software_root(classes_root)))
             .is_ok_and(|k| ARCHIVE_EXTS.iter().all(|e| k.get_string(e).is_ok_and(|p| p == PROGID)))
 }
 
@@ -221,7 +221,7 @@ fn other_handler_of(classes_root: &str, class: &str) -> Option<OtherHandler> {
         .filter(|v| !v.trim().is_empty())
         .unwrap_or_else(|| "open".into());
     let command = verb_command(classes_root, &format!(r"{class}\shell\{verb}"))?;
-    if command.to_lowercase().contains("rustyfiles") {
+    if command.to_lowercase().contains("Omar Afandi") {
         return None;
     }
     let program = program_of(&command);
@@ -236,7 +236,7 @@ pub fn other_folder_handler(classes_root: &str) -> Option<OtherHandler> {
 
 
 /// Puts our command in the place of another program's folder handler (`Directory\shell`), keeping its values to be put back by
-/// [`disable`]. This is what the "use rustyfiles anyway" choice does.
+/// [`disable`]. This is what the "use Omar Afandi anyway" choice does.
 pub fn take_over_folders(exe: &str, classes_root: &str) -> anyhow::Result<()> {
     let base = CURRENT_USER.create(classes_root)?;
     let backup = CURRENT_USER.create(backup_key(classes_root))?;
@@ -276,7 +276,7 @@ pub fn registered_exe(classes_root: &str) -> Option<std::path::PathBuf> {
         Some(rest) => rest.split('"').next()?,
         None => v.split(' ').next()?,
     };
-    exe.to_lowercase().contains("rustyfiles").then(|| exe.into())
+    exe.to_lowercase().contains("Omar Afandi").then(|| exe.into())
 }
 
 /// While we are the default, a registered exe that no longer exists (moved, rebuilt elsewhere,
@@ -293,7 +293,7 @@ pub fn heal(current: &str, classes_root: &str) -> bool {
     match registered_exe(classes_root) {
         Some(old) if !old.exists() => enable(current, classes_root).is_ok(),
         Some(_) => false,
-        None if verb_command(classes_root, r"Folder\shell\explore").is_some_and(|c| c.to_lowercase().contains("rustyfiles")) => {
+        None if verb_command(classes_root, r"Folder\shell\explore").is_some_and(|c| c.to_lowercase().contains("Omar Afandi")) => {
             enable(current, classes_root).is_ok()
         }
         None => false,
@@ -309,10 +309,10 @@ pub fn should_forward_to_explorer(arg: &str) -> bool {
 /// Opens a place of the shell (`::{CLSID}`, `shell:...`: Control Panel, Fonts, Credential Manager) in File Explorer through
 /// Explorer's own "open in new window" verb, whose handler is Explorer's and never ours. True when Windows took it.
 ///
-/// WHY (issue 2273: with rustyfiles as the default file manager, Control Panel and its pages opened only every other time). They
+/// WHY (issue 2273: with Omar Afandi as the default file manager, Control Panel and its pages opened only every other time). They
 /// were handed back as `explorer.exe ::{CLSID}`; with Explorer as the shell that comes back through `Folder\shell\open`, which
 /// is ours, and the loop guard then dropped it. Measured here: three opens of Control Panel through this verb, three windows, and
-/// rustyfiles never called.
+/// Omar Afandi never called.
 pub fn open_place_in_explorer(arg: &str) -> bool {
     use windows::Win32::UI::Shell::{SEE_MASK_FLAG_NO_UI, SEE_MASK_NOASYNC, SHELLEXECUTEINFOW, ShellExecuteExW};
     use windows::core::{PCWSTR, w};
@@ -385,7 +385,7 @@ mod tests {
         assert_eq!(other_folder_handler(&root), None, "nothing there");
         base.create(r"Directory\shell").unwrap().set_string("", "open").unwrap();
         // (a program that is on the disk; one that is gone is not given back, see the test after these)
-        // (not this test's own exe: its path holds "rustyfiles", which counts as ours)
+        // (not this test's own exe: its path holds "Omar Afandi", which counts as ours)
         let exe = std::path::PathBuf::from(std::env::var("WINDIR").unwrap()).join(r"System32\cmd.exe");
         let theirs = format!(r#""{}" "%1""#, exe.display());
         base.create(r"Directory\shell\open\command").unwrap().set_string("", &theirs).unwrap();
@@ -411,7 +411,7 @@ mod tests {
         disable(&root).unwrap();
         // the leftover: Directory is ours already, Drive still names the other program
         base.create(r"Drive\shell").unwrap().set_string("", "open").unwrap();
-        // (not this test's own exe: its path holds "rustyfiles", which counts as ours)
+        // (not this test's own exe: its path holds "Omar Afandi", which counts as ours)
         let exe = std::path::PathBuf::from(std::env::var("WINDIR").unwrap()).join(r"System32\cmd.exe");
         let theirs = format!(r#""{}" "%1""#, exe.display());
         base.create(r"Drive\shell\open\command").unwrap().set_string("", &theirs).unwrap();
@@ -519,7 +519,7 @@ mod tests {
         // Windows' own archive handlers stay Explorer's
         assert!(!ARCHIVE_VERBS.iter().any(|v| ours(&root, v)));
         assert!(app_registered(r"C:\x\rustyfiles.exe", &root));
-        let fa = CURRENT_USER.open(format!(r"Software\rustyfiles-test-{}\rustyfiles\Capabilities\FileAssociations", std::process::id())).unwrap();
+        let fa = CURRENT_USER.open(format!(r"Software\rustyfiles-test-{}\Omar Afandi\Capabilities\FileAssociations", std::process::id())).unwrap();
         assert_eq!(fa.get_string(".zip").unwrap(), PROGID);
         // an older registration: its archive verb overrides go
         let base = CURRENT_USER.create(&root).unwrap();
@@ -629,7 +629,7 @@ mod tests {
     #[test]
     fn a_registration_from_before_an_archive_type_was_added_gains_it() {
         let root = format!(r"Software\rustyfiles-types-{}\Classes", std::process::id());
-        let fa = format!(r"Software\rustyfiles-types-{}\rustyfiles\Capabilities\FileAssociations", std::process::id());
+        let fa = format!(r"Software\rustyfiles-types-{}\Omar Afandi\Capabilities\FileAssociations", std::process::id());
         let progids = format!(r"{root}\.gz\OpenWithProgids");
         enable(r"C:\x\rustyfiles.exe", &root).unwrap();
         assert_eq!(CURRENT_USER.open(&fa).unwrap().get_string(".gz").unwrap(), PROGID);

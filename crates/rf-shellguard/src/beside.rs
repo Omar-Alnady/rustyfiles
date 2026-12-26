@@ -115,14 +115,14 @@ fn restore_now(sys: &mut Sys, rec: &tbmodel::HideRecord, log: &mut dyn FnMut(&st
 fn release_taskbar_autohide(log: &mut dyn FnMut(&str)) {
     let Ok(me) = std::env::current_exe() else { return };
     let Some(dir) = me.parent() else { return };
-    let exe = dir.join("rustyfiles.exe");
+    let exe = dir.join("OmarAfandi.exe");
     if !exe.is_file() {
         return;
     }
     match std::process::Command::new(&exe).arg("--release-taskbar-autohide").status() {
-        Ok(s) if s.success() => log("beside-guard: asked rustyfiles to restore taskbar auto-hide"),
-        Ok(s) => log(&format!("beside-guard: rustyfiles --release-taskbar-autohide exited with {s}")),
-        Err(e) => log(&format!("beside-guard: could not start rustyfiles to restore taskbar auto-hide: {e}")),
+        Ok(s) if s.success() => log("beside-guard: asked Omar Afandi to restore taskbar auto-hide"),
+        Ok(s) => log(&format!("beside-guard: Omar Afandi --release-taskbar-autohide exited with {s}")),
+        Err(e) => log(&format!("beside-guard: could not start Omar Afandi to restore taskbar auto-hide: {e}")),
     }
 }
 

@@ -644,7 +644,7 @@ fn run_thread(ctx: Box<Ctx>, tx: Sender<Result<isize, String>>) {
                 return;
             }
         };
-        let class = w!("RustyfilesTaskbarHideWatch");
+        let class = w!("Omar AfandiTaskbarHideWatch");
         let wc = WNDCLASSEXW { cbSize: size_of::<WNDCLASSEXW>() as u32, lpfnWndProc: Some(wndproc), hInstance: hinst.into(), lpszClassName: class, ..Default::default() };
         RegisterClassExW(&wc);
         let raw = Box::into_raw(ctx);

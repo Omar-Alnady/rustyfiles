@@ -879,7 +879,7 @@ pub fn stopped_answering(path: &Path) -> bool {
 /// put in the host is asked to answer. One that does not within [`ANSWER_WITHIN_MS`] (it hangs) has the host taken off the app
 /// window and hidden at once, without waiting on any thread, the handler let go, and the type is not previewed again this session.
 ///
-/// WHY (issue 748: right-clicking an .epub froze rustyfiles with the preview pane open; with it closed it never did; the machine has
+/// WHY (issue 748: right-clicking an .epub froze Omar Afandi with the preview pane open; with it closed it never did; the machine has
 /// Readest, calibre and SumatraPDF, one of which previews .epub). A preview handler is someone else's code running in Windows'
 /// `prevhost.exe`; its window sits in ours, so when it hangs, the window it sits in stops answering too. Whatever the handler does,
 /// it must not take the file manager with it (modular isolation).
@@ -898,7 +898,7 @@ fn watch_shown(epoch: u64, host: HWND, handler: usize, path: &Path) {
             if GEN.load(Ordering::SeqCst) != epoch {
                 return;
             }
-            log::warn!("preview: the handler for {kind} files stopped answering; its preview is put away and {kind} files are not previewed again until rustyfiles restarts");
+            log::warn!("preview: the handler for {kind} files stopped answering; its preview is put away and {kind} files are not previewed again until Omar Afandi restarts");
             HUNG_TYPES.lock().unwrap_or_else(|e| e.into_inner()).push(kind.clone());
             ABANDONED.store(handler, Ordering::SeqCst);
             GEN.fetch_add(1, Ordering::SeqCst);

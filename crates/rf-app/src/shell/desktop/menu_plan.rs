@@ -38,7 +38,7 @@ pub struct ItemCtx {
     pub bin_locked: bool,
     /// The Compress row is switched on in Settings (issue 2094: the desktop menu had none of its own).
     pub compress: bool,
-    /// Every selected item has the name of an archive rustyfiles can read.
+    /// Every selected item has the name of an archive Omar Afandi can read.
     pub archives: bool,
     /// Offering "Pin to dock" is supported for the single selected item in the live shell host.
     pub dock_pin: bool,
@@ -230,7 +230,7 @@ pub enum BgCmd {
 /// Daha fazla seçenek göster >
 /// ```
 ///
-/// Nothing else is at the top level: size, arrangement and the icons' switch are in Görünüm, "open in rustyfiles" is the first entry of
+/// Nothing else is at the top level: size, arrangement and the icons' switch are in Görünüm, "open in Omar Afandi" is the first entry of
 /// "more options".
 pub fn background_menu(ctx: &BgCtx) -> Vec<Row<BgCmd>> {
     use BgCmd::*;

@@ -27,24 +27,24 @@ pub fn window_app_id() -> &'static str {
 }
 
 /// Whether a process started with this first argument may apply a waiting update as it starts. Velopack does that before any code
-/// of ours runs, and it ends every running rustyfiles process to do it.
+/// of ours runs, and it ends every running Omar Afandi process to do it.
 ///
 /// WHY NOT EVERY PROCESS (the updater's log: an update from 0.7.0 to 0.7.2 was applied by a process
 /// started with `--pick`, that is by another program's Open dialog; the dock, the picker, the quick search and the main app in the
-/// background are all started without the user asking for rustyfiles). Only a start the user means as "open rustyfiles" applies it:
+/// background are all started without the user asking for Omar Afandi). Only a start the user means as "open Omar Afandi" applies it:
 /// no argument, a folder or file to open, or a Settings page. Everything that begins with `--` otherwise is a side process (and
 /// the updater's own hooks, which never apply anything). The update is not lost: the next such start applies it, and so does the
 /// button in Settings and in the status bar.
 ///
-/// WHY NOT A SHELL PLACE (issue 6154, this PC, 2026-12-24, beside Explorer with the dock on): rustyfiles is the default folder handler, so
+/// WHY NOT A SHELL PLACE (issue 6154, this PC, 2026-12-24, beside Explorer with the dock on): Omar Afandi is the default folder handler, so
 /// opening Fonts starts it with `::{CLSID}\1\Fonts`. That start applied the waiting 1.3.4 update, Velopack ended the dock and the
-/// guard, then restarted rustyfiles with the same Fonts argument. The new process handed Fonts to Explorer and exited, and the
+/// guard, then restarted Omar Afandi with the same Fonts argument. The new process handed Fonts to Explorer and exited, and the
 /// dock did not come back. A shell place is handed to Explorer and this process ends, so it must not apply an update.
 ///
 /// WHY NOT A `packaged` ONE (the update of issue 1711): started by a program inside an MSIX package, we can run inside that package too
-/// (an Open/Save dialog there starts us with `--pick`, and with no rustyfiles running yet that process stays as the main app). Windows
+/// (an Open/Save dialog there starts us with `--pick`, and with no Omar Afandi running yet that process stays as the main app). Windows
 /// can send what it writes under %LOCALAPPDATA% to the package's private folder while what it deletes there is really deleted: the
-/// update from 1.1.5 to 1.1.6 removed the installed `current` and put the new one where only that package sees it, and rustyfiles was
+/// update from 1.1.5 to 1.1.6 removed the installed `current` and put the new one where only that package sees it, and Omar Afandi was
 /// gone after the next restart.
 pub fn applies_update_at_start(first_arg: Option<&str>, packaged: bool, pending: Option<&str>, dismissed: Option<&str>) -> bool {
     if packaged {
@@ -96,14 +96,14 @@ fn after_install_or_update() {
         let _ = rf_win::dialogs::set_start_with_windows_as("DirectLook", &me.with_file_name("directlook.exe"), &["--background"], true);
     }
     let _ = crate::dialog_registration(crate::DialogReg::Follow);
-    // the icon the user chose for rustyfiles' shortcuts (the update wrote them with the default)
+    // the icon the user chose for Omar Afandi' shortcuts (the update wrote them with the default)
     if let Some(icon) = crate::settings::Settings::load().app_icon {
         rf_win::shell::ensure_com();
         rf_win::app_icon::apply(Some(&icon));
     }
 }
 
-/// Whether the first start's question has rustyfiles' Open/Save dialogs ticked: when they are off and it was not the user who
+/// Whether the first start's question has Omar Afandi' Open/Save dialogs ticked: when they are off and it was not the user who
 /// turned them off (the mark of `crate::set_file_dialogs`, issue 3007). Until 1.3.0 an install turned them on by itself in these
 /// cases; see [`ask_first_start`] for why it asks now.
 fn ticks_dialogs(already_on: bool, turned_off_by_hand: bool) -> bool {
@@ -118,14 +118,14 @@ fn remember_dialogs_turned_off() {
     }
 }
 
-/// Everything rustyfiles changed in Windows goes back (settings in %APPDATA% stay).
+/// Everything Omar Afandi changed in Windows goes back (settings in %APPDATA% stay).
 fn before_uninstall() {
     let classes = rf_win::default_fm::CLASSES;
     if rf_win::default_fm::is_enabled(classes) {
         let _ = rf_win::default_fm::disable(classes);
     }
     let _ = rf_win::dialog_reg::disable(rf_win::dialog_reg::CLASSES);
-    // "rustyfiles as the Windows shell": the next sign-in starts Explorer again, and so does this session when we were its shell
+    // "Omar Afandi as the Windows shell": the next sign-in starts Explorer again, and so does this session when we were its shell
     // (issue 1086: the value stayed and named a file the uninstall had deleted)
     if rf_win::shell_switch::undo_for_uninstall() {
         log::info!("uninstall: the Windows shell was given back to Explorer");
@@ -140,9 +140,9 @@ fn before_uninstall() {
     // DirectLook holds its exe open
     rf_win::single_instance::send_to(&crate::look::ipc::app_name(), &crate::look::ipc::Msg::Quit.encode());
     std::thread::sleep(Duration::from_millis(500));
-    // and so does a running dock (a process of its own that outlives rustyfiles' window)
+    // and so does a running dock (a process of its own that outlives Omar Afandi' window)
     crate::dock::control::stop_for_update();
-    // The add-ons live beside rustyfiles' folder, so the uninstall would leave them (see `addons::root`): HyperDownload's browser
+    // The add-ons live beside Omar Afandi' folder, so the uninstall would leave them (see `addons::root`): HyperDownload's browser
     // and "Open with" entries go first, while its program is there, then the folder (what a running add-on holds stays).
     crate::hyperdownload::unregister_host();
     if let Some(root) = crate::addons::root().filter(|r| !r.starts_with(crate::settings::local_data_dir().unwrap_or_default())) {
@@ -183,7 +183,7 @@ static IMPORTANT: Mutex<Option<String>> = Mutex::new(None);
 /// The mark that makes a release an important one: a line in its release notes on GitHub, an HTML comment, so nobody reading the
 /// notes sees it. WHY (0.8.6 left the dock empty): an update was always
 /// announced the same quiet way, "ready, restart", which a fix for a broken dock should not be.
-pub const IMPORTANT_MARK: &str = "<!-- rustyfiles: important -->";
+pub const IMPORTANT_MARK: &str = "<!-- Omar Afandi: important -->";
 
 /// Whether the downloaded `version` brings an important fix.
 pub fn is_important(version: &str) -> bool {
@@ -836,7 +836,7 @@ pub fn donate_answered(s: &mut crate::settings::Settings, donated: bool) {
 }
 
 /// Counted at each start of the app that opens a window (not for test copies or a dialog-only start). The very first start of a
-/// new install also asks whether folders open in rustyfiles (`ask_first_start`).
+/// new install also asks whether folders open in Omar Afandi (`ask_first_start`).
 pub fn count_start(cx: &mut gpui::App) {
     if std::env::var_os("RUSTYFILES_CONFIG_DIR").is_some() {
         return;
@@ -886,9 +886,9 @@ fn asks_at_first_start(portable: bool, other_handler: bool, packaged: bool) -> b
 /// Set by the first start of a new install ([`count_start`]) and taken when its first window is up ([`ask_first_start`]).
 static FIRST_START_ASK: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
-/// A new install asks once, in its first window, whether folders open in rustyfiles: the default file manager (Win+E, folders on
+/// A new install asks once, in its first window, whether folders open in Omar Afandi: the default file manager (Win+E, folders on
 /// the desktop, the Recycle Bin, other programs' "Show in folder"), the catch of the Explorer windows other programs open, and, as
-/// a tick in the question, rustyfiles in other programs' Open / Save dialogs. "Not now" leaves all of it to Quick setup on Home
+/// a tick in the question, Omar Afandi in other programs' Open / Save dialogs. "Not now" leaves all of it to Quick setup on Home
 /// and to Settings. Existing installs are not asked and keep what they have.
 ///
 /// Up to 1.3.0 both were done with no question: the default file manager at the first start (the user, 2026-12-07: "otherwise why
@@ -926,9 +926,9 @@ pub fn ask_first_start(cx: &mut gpui::App) {
 /// The first question's text. While Smart App Control is on it ends with a line about the Open / Save dialogs: it blocks their
 /// unsigned DLL inside browsers (issue 4165). The tick is left as it is; the user decides.
 fn first_start_message() -> String {
-    let base = crate::t!("Evet derseniz rustyfiles varsayılan dosya yöneticiniz olur: masaüstündeki klasörler, Win+E, Geri Dönüşüm Kutusu ve başka programların \"Klasörde göster\" komutu rustyfiles'ta açılır. İstediğiniz zaman Ayarlar'dan ya da Ana Sayfa'daki Hızlı kurulum'dan değiştirebilirsiniz.").to_string();
+    let base = crate::t!("Evet derseniz Omar Afandi varsayılan dosya yöneticiniz olur: masaüstündeki klasörler, Win+E, Geri Dönüşüm Kutusu ve başka programların \"Klasörde göster\" komutu Omar Afandi'ta açılır. İstediğiniz zaman Ayarlar'dan ya da Ana Sayfa'daki Hızlı kurulum'dan değiştirebilirsiniz.").to_string();
     if rf_win::smart_app_control::is_on() {
-        format!("{base}\n\n{}", crate::t!("Akıllı Uygulama Denetimi açık: \"Aç / Kaydet pencerelerinde rustyfiles\" işaretliyken tarayıcılarda indirmeler engellenebilir (rustyfiles imzalanana kadar)."))
+        format!("{base}\n\n{}", crate::t!("Akıllı Uygulama Denetimi açık: \"Aç / Kaydet pencerelerinde Omar Afandi\" işaretliyken tarayıcılarda indirmeler engellenebilir (Omar Afandi imzalanana kadar)."))
     } else {
         base
     }
@@ -938,14 +938,14 @@ fn first_start_question(dialogs: bool, window: &mut gpui::Window, cx: &mut gpui:
     let tick = std::rc::Rc::new(std::cell::Cell::new(dialogs));
     let picked = tick.clone();
     let yes = Button::new(crate::t!("Evet"), Kind::Primary, move |_, window, cx| {
-        log::warn!("first start: the user chose rustyfiles as the file manager (Open / Save dialogs: {})", picked.get());
+        log::warn!("first start: the user chose Omar Afandi as the file manager (Open / Save dialogs: {})", picked.get());
         crate::suggest::open_folders_in_rustyfiles(picked.get(), window, cx);
         Ok(())
     });
     let later = Button::new(crate::t!("Şimdi değil"), Kind::Normal, |_, _, _| Ok(()));
-    let check = Check { label: crate::t!("Aç / Kaydet pencerelerinde rustyfiles").into(), note: "".into(), on: tick };
+    let check = Check { label: crate::t!("Aç / Kaydet pencerelerinde Omar Afandi").into(), note: "".into(), on: tick };
     crate::prompt::show_with_checks(
-        crate::t!("Klasörler rustyfiles'ta açılsın mı?"),
+        crate::t!("Klasörler Omar Afandi'ta açılsın mı?"),
         Some(first_start_message()),
         Vec::new(),
         vec![check],
@@ -982,7 +982,7 @@ mod tests {
         assert!(!ticks_dialogs(true, true));
     }
 
-    /// Nothing registers rustyfiles in the shell's or COM's classes without a click: not the install hook and not the first start
+    /// Nothing registers Omar Afandi in the shell's or COM's classes without a click: not the install hook and not the first start
     /// (issue 3698: done silently by an unsigned installer, that is what antivirus programs call a trojan).
     #[test]
     fn an_install_and_a_first_start_register_nothing_by_themselves() {
@@ -1220,7 +1220,7 @@ mod delta_tests {
 mod start_apply_tests {
     use super::applies_update_at_start;
 
-    /// A waiting update is applied when the user opens rustyfiles, and never by a process started behind the user's back.
+    /// A waiting update is applied when the user opens Omar Afandi, and never by a process started behind the user's back.
     #[test]
     fn only_a_start_the_user_means_applies_a_waiting_update() {
         for open in [None, Some(r"C:\Users\x\Documents"), Some("D:\\"), Some("report.pdf"), Some("--settings=dock/dock"), Some("--settings=system/diagnostics#action:speed_test")] {

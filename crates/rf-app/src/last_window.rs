@@ -61,7 +61,7 @@ pub(crate) fn next(main_window_open: bool, desktop_preview_open: bool, run_in_ba
 pub(crate) fn settle(cx: &mut App, switcher_preview: bool) {
     // HyperSearch can be the only window. Replacing or dismissing its menu
     // closes a popup, not the last window of the app.
-    // The same for a screen snip taken here for `rustyfiles --snip` (issue 2810): its notice comes after its overlay has closed.
+    // The same for a screen snip taken here for `Omar Afandi --snip` (issue 2810): its notice comes after its overlay has closed.
     // And on Linux for a Properties window another program asked for over FileManager1 (issue 5412).
     #[cfg(target_os = "linux")]
     let properties = crate::properties_view::window_open(cx);

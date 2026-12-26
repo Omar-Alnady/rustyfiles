@@ -1,6 +1,6 @@
-//! Windowless probe: what it costs to hand a place to a RUNNING rustyfiles, by the two ways the desktop can do it.
+//! Windowless probe: what it costs to hand a place to a RUNNING Omar Afandi, by the two ways the desktop can do it.
 //!
-//! It plays the running rustyfiles itself: it takes the single-instance mutex of a test instance and serves its pipe, so that no window
+//! It plays the running Omar Afandi itself: it takes the single-instance mutex of a test instance and serves its pipe, so that no window
 //! of any program is made and nothing of the user's is reached. Then, `RUNS` times each:
 //!
 //! * PIPE: writes the line to the pipe from this process (what the shell host does now). Timed to the line arriving.
@@ -36,7 +36,7 @@ fn main() {
         std::process::exit(2);
     };
     if std::env::var_os("RUSTYFILES_INSTANCE").is_none() || std::env::var_os("RUSTYFILES_CONFIG_DIR").is_none() {
-        eprintln!("refusing to run: RUSTYFILES_INSTANCE and RUSTYFILES_CONFIG_DIR must be set, so that the user's own rustyfiles is never reached");
+        eprintln!("refusing to run: RUSTYFILES_INSTANCE and RUSTYFILES_CONFIG_DIR must be set, so that the user's own Omar Afandi is never reached");
         std::process::exit(2);
     }
     let runs: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(10);

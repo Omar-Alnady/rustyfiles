@@ -111,6 +111,6 @@ pub fn peer_fingerprint(conn: &quinn::Connection) -> Option<String> {
 /// which has two different sessions, can't make the two screens agree.
 pub fn pairing_code(conn: &quinn::Connection) -> Option<String> {
     let mut out = [0u8; 8];
-    conn.export_keying_material(&mut out, b"rustyfiles nearby pairing", b"").ok()?;
+    conn.export_keying_material(&mut out, b"Omar Afandi nearby pairing", b"").ok()?;
     Some(format!("{:06}", u64::from_be_bytes(out) % 1_000_000))
 }

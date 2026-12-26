@@ -1,4 +1,4 @@
-//! THE "WHAT'S NEW" PAGE (`Location::WhatsNew`): after rustyfiles was updated, the first main window opens one tab that tells what the
+//! THE "WHAT'S NEW" PAGE (`Location::WhatsNew`): after Omar Afandi was updated, the first main window opens one tab that tells what the
 //! new version brings, once, as Chrome's page after an update does. It is a page of our own (not the release notes, not a browser):
 //! a hero with the version, then a card for each of a few highlights, drawn in the app's own look and entering calmly.
 //!
@@ -384,7 +384,7 @@ fn hero(p: &Palette, release: &Release, turkish: bool) -> AnyElement {
                 .gap_2()
                 .items_center()
                 .child(Icon::new(L::Sparkles).size(icon::MD).text_color(p.accent))
-                .child(div().text_sm().font_weight(FontWeight::MEDIUM).text_color(p.accent).child(format!("rustyfiles {}", release.version))),
+                .child(div().text_sm().font_weight(FontWeight::MEDIUM).text_color(p.accent).child(format!("Omar Afandi {}", release.version))),
         )
         .child(div().text_3xl().font_weight(FontWeight::BOLD).whitespace_normal().child(release.title.shown(turkish).to_string()))
         .child(div().text_base().text_color(p.text_secondary).whitespace_normal().child(release.subtitle.shown(turkish).to_string()))

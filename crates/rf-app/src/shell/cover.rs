@@ -446,7 +446,7 @@ fn explorer_icons_record() -> Option<std::path::PathBuf> {
 
 /// Issue 2782: beside Explorer, a see-through desktop (a live wallpaper behind it) showed Explorer's icons under ours, two sets of
 /// icons of which only ours could be clicked. Explorer's icon window is hidden while some monitor's desktop is see-through and given
-/// back when none is. An opaque desktop hides Explorer's icons by itself. With rustyfiles as the shell there is no Explorer window to
+/// back when none is. An opaque desktop hides Explorer's icons by itself. With Omar Afandi as the shell there is no Explorer window to
 /// hide and nothing happens.
 fn follow_explorer_icons(see_through: bool) {
     let record = explorer_icons_record();
@@ -528,7 +528,7 @@ fn app_watch_wait(looks: u32) -> Duration {
 /// Turns live wallpaper support on by itself, once, when Wallpaper Engine or Lively runs beside the desktop cover.
 ///
 /// WHY (Discord, 2026-12-12: "the Dock shuts Wallpaper Engine down", "Lively is closing because of the dock"; tried here with
-/// Wallpaper Engine and rustyfiles as the shell). With the switch off there is no `Progman` / `WorkerW` for the program to draw in:
+/// Wallpaper Engine and Omar Afandi as the shell). With the switch off there is no `Progman` / `WorkerW` for the program to draw in:
 /// Wallpaper Engine went looking for one, sending messages to other programs' windows (NVIDIA's hidden OpenGL windows of Chrome,
 /// Steam and iCUE answered slowly), and hung; turned on, our host was there, it attached at once and drew behind the icons (78 MB,
 /// about 1% of one core). Beside Explorer the switch makes the cover transparent over Explorer's live wallpaper, which it hid
@@ -883,7 +883,7 @@ fn reconcile(cx: &mut App) {
 fn sync_corner_patches(cx: &mut App) {
     let radius = cx.try_global::<Settings>().map_or(0, |s| i32::from(s.desktop_corner_radius));
     // with no Explorer's desktop under the covers the left-out row shows Windows' bare dark grey: the whole row is patched then.
-    // The same when the shell window is not Explorer's: with rustyfiles as the shell, ShellAppRuntime (which rf-shellguard starts for
+    // The same when the shell window is not Explorer's: with Omar Afandi as the shell, ShellAppRuntime (which rf-shellguard starts for
     // the Store apps, issue 771) owns a `Progman` that draws no wallpaper, only the solid "Background" colour of Control Panel, and the
     // row was a pink line along every monitor's bottom edge (the user's PC, 2026-12-11: 195 0 82).
     let shell = rf_win::shellhost::mode::detect() == rf_win::shellhost::ShellMode::Shell;
@@ -910,10 +910,10 @@ enum RowPatch {
     Corners,
 }
 
-/// Which patch a cover gets, pure. `live`: a live wallpaper app draws behind this cover. `shell`: rustyfiles is the shell.
-/// `bare`: no Explorer's wallpaper is under the cover (always so with rustyfiles as the shell).
+/// Which patch a cover gets, pure. `live`: a live wallpaper app draws behind this cover. `shell`: Omar Afandi is the shell.
+/// `bare`: no Explorer's wallpaper is under the cover (always so with Omar Afandi as the shell).
 fn row_patch(live: bool, shell: bool, bare: bool) -> RowPatch {
-    // With rustyfiles as the shell the work area is the monitor less at least this row (`shell::live`, also with the dock hidden
+    // With Omar Afandi as the shell the work area is the monitor less at least this row (`shell::live`, also with the dock hidden
     // automatically), so a maximised window ends above it and the row shows under every maximised window. Beside Explorer a live
     // wallpaper fills the row and is left alone; as the shell it was a line of the moving wallpaper under the window (the user's PC,
     // 2026-12-17, Wallpaper Engine), so the row is patched as it is with a still picture.

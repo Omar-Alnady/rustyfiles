@@ -539,9 +539,9 @@ impl TrayWindow for Win32Window {
     fn mirror(&mut self, explorer_tray: Option<isize>) {
         let Some(me) = self.hwnd else { return };
         let Some(t) = explorer_tray else {
-            // No Explorer (rustyfiles as the Windows shell): there is no taskbar to copy the facts from, and the one programs need
+            // No Explorer (Omar Afandi as the Windows shell): there is no taskbar to copy the facts from, and the one programs need
             // most was never set at all: `TaskbandHWND`, the window their taskbar calls go to. So no badge ever reached the dock
-            // in shell mode (reported on the rustyfiles Discord for Discord and Teams; measured on Windows 11 26300 as the shell
+            // in shell mode (reported on the Omar Afandi Discord for Discord and Teams; measured on Windows 11 26300 as the shell
             // with the setting on: our `Shell_TrayWnd` had no such property). Our own taskband window is named whether or not the
             // dock wants the badges: with nothing named, a program's `ITaskbarList` could not start at all, and HiBit Uninstaller
             // showed "Could not initialize taskbar" (E_NOTIMPL) on every scan (issue 5741). The window reads a badge only while
@@ -619,7 +619,7 @@ impl TrayWindow for Win32Window {
 }
 
 const CHILD_CLASS_W: PCWSTR = w!("TrayNotifyWnd");
-const BAND_CLASS_W: PCWSTR = w!("RustyfilesTaskband");
+const BAND_CLASS_W: PCWSTR = w!("Omar AfandiTaskband");
 /// "TaskbandHWND" in UTF-16, without its NUL.
 const TASKBAND_W: &[u16] = &[84, 97, 115, 107, 98, 97, 110, 100, 72, 87, 78, 68];
 
@@ -954,7 +954,7 @@ fn host_thread(cfg: &TrayHostConfig, shared: Arc<Shared>, hs: &Handshake, ready:
     let tc = unsafe { RegisterWindowMessageW(w!("TaskbarCreated")) };
     TASKBAR_CREATED.with(|c| c.set(tc));
     ALLOW_VISIBLE.with(|v| v.set(cfg.visible));
-    let exe = std::env::current_exe().ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_else(|| "rustyfiles.exe".into());
+    let exe = std::env::current_exe().ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_else(|| "OmarAfandi.exe".into());
     let relay = RelayCore::new(Win32Finder, Win32Sender { timeout_ms: FORWARD_TIMEOUT_MS }, SelfIdentity { hwnd: 0, pid: std::process::id(), exe });
     let core_cfg = CoreConfig {
         log_only: cfg.log_only,

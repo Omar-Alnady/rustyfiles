@@ -7,7 +7,7 @@
 //!
 //! So a menu that is still being built after [`SLOW`] has its extensions asked one by one, each on a thread of its own. The one that
 //! does not answer within [`ANSWER`] is named in the log and left out of the menus from then on, until it answers after all or
-//! rustyfiles is started again (nothing is kept on disk: a slow disk once must not hide a program's commands for good). Leaving one
+//! Omar Afandi is started again (nothing is kept on disk: a slow disk once must not hide a program's commands for good). Leaving one
 //! out takes no setting of Windows and touches no other program: a thread of ours that builds menus registers a class object of its
 //! own for that extension (`CoRegisterClassObject`), COM gives the shell that one, it makes nothing, and the shell goes on with the
 //! next extension.
@@ -182,7 +182,7 @@ fn watcher() -> Sender<Say> {
                         }
                         Err(RecvTimeoutError::Timeout) => match open.remove(0) {
                             (id, _, What::Command(clsid, package)) => {
-                                log::warn!("menus: the packaged command {{{clsid:?}}} of {package} does not answer and is left out of the menus until rustyfiles is started again");
+                                log::warn!("menus: the packaged command {{{clsid:?}}} of {package} does not answer and is left out of the menus until Omar Afandi is started again");
                                 let mut out = LEFT_OUT.lock();
                                 if !out.contains(&clsid) {
                                     out.push(clsid);
@@ -250,7 +250,7 @@ fn silent(asked: &[Extension], limit: Duration, ask: impl Fn(&GUID) + Send + Syn
         if answers(x.clsid, late.clone(), x.name.clone()) {
             continue;
         }
-        log::warn!("menus: {} ({}, {{{:?}}}) does not answer and is left out of the menus until rustyfiles is started again", x.name, x.dll, x.clsid);
+        log::warn!("menus: {} ({}, {{{:?}}}) does not answer and is left out of the menus until Omar Afandi is started again", x.name, x.dll, x.clsid);
         LEFT_OUT.lock().push(x.clsid);
         late.store(true, Ordering::SeqCst);
         hung.push(x.clone());

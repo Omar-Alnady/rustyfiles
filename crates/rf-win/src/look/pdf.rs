@@ -345,7 +345,7 @@ mod tests {
     }
 
     /// The process of the test below: it has a device on the graphics card, as a program with windows has, draws a page unless told
-    /// not to, and ends the way rustyfiles does.
+    /// not to, and ends the way Omar Afandi does.
     #[test]
     fn ending_child() {
         use windows::Win32::Graphics::{Direct3D::D3D_DRIVER_TYPE_HARDWARE, Direct3D11::*};

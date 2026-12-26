@@ -1,4 +1,4 @@
-//! Persistent user settings (%APPDATA%\rustyfiles\settings.toml) as a GPUI global: the values, their defaults, reading, migrating
+//! Persistent user settings (%APPDATA%\Omar Afandi\settings.toml) as a GPUI global: the values, their defaults, reading, migrating
 //! and writing the file. What a change DOES in the program (`apply_side_effects`, `update`) stays in rf-app's `settings.rs`.
 
 #[cfg(target_os = "linux")]
@@ -952,10 +952,10 @@ pub struct MenuPrefs {
     /// A right click opens Windows' classic menu (the one Shift+right-click gives) instead of ours: for those who set Windows 11 to
     /// the classic menu everywhere (Discord, 2026-11-29).
     pub always_classic: bool,
-    /// Shift+right-click opens Windows' classic menu, as it did until issue 833 (off: rustyfiles' menu with every command, which the
+    /// Shift+right-click opens Windows' classic menu, as it did until issue 833 (off: Omar Afandi' menu with every command, which the
     /// settings and tips had promised).
     pub shift_classic: bool,
-    /// A right click on Home's recent items opens rustyfiles' own menu, as on any file, instead of Windows' (issue 594).
+    /// A right click on Home's recent items opens Omar Afandi' own menu, as on any file, instead of Windows' (issue 594).
     pub home_recent_own_menu: bool,
     /// An item's menu is built in the background once the pointer rests on it, so that a right click on it opens at once (the
     /// shell's handlers then run for items never right-clicked too).
@@ -1272,7 +1272,7 @@ pub struct Settings {
     /// Where the Open/Save window of other apps opens (issue 1022): centered on the monitor of the app that asked, or at the
     /// top-left of that monitor's work area.
     pub dialog_placement: DialogPlacement,
-    /// Open / Save dialogs start in the active rustyfiles window's folder ahead of the folder sent by the calling app,
+    /// Open / Save dialogs start in the active Omar Afandi window's folder ahead of the folder sent by the calling app,
     /// while still respecting per-app pinned folders (issue 5544).
     /// Off by default to preserve per-app remembered folders.
     pub dialog_auto_jump: bool,
@@ -1397,7 +1397,7 @@ pub struct Settings {
     /// The Properties window's size (logical px) as the user last left it; `None`: the default size (`properties_view::DEFAULT_SIZE`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub props_size: Option<[f32; 2]>,
-    /// The icon file of rustyfiles' own shortcuts (Start menu, desktop, taskbar pin); `None`: the program's own (`rf_win::app_icon`).
+    /// The icon file of Omar Afandi' own shortcuts (Start menu, desktop, taskbar pin); `None`: the program's own (`rf_win::app_icon`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub app_icon: Option<String>,
     /// The pane's height at the bottom (drag its top edge). Written only once the user has moved it.
@@ -1407,7 +1407,7 @@ pub struct Settings {
     /// only once the user has moved it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub preview_picture_height: Option<f32>,
-    /// The file's details under its preview (type, size, dates, location, the hash button). Asked for on the rustyfiles Discord: "Hope
+    /// The file's details under its preview (type, size, dates, location, the hash button). Asked for on the Omar Afandi Discord: "Hope
     /// the Properties can have an option to hide".
     pub preview_details: bool,
     /// The preview pane lists what is in the selected folder (issue 4163). Off.
@@ -1444,7 +1444,7 @@ pub struct Settings {
     /// (right click > Hide), like "Hidden drives"".
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub hidden_places: Vec<String>,
-    /// The accent colour of rustyfiles as "#RRGGBB"; empty: Windows' own accent (Settings > Appearance).
+    /// The accent colour of Omar Afandi as "#RRGGBB"; empty: Windows' own accent (Settings > Appearance).
     pub accent_color: String,
     /// A light wash of the accent colour over parts of the window's top, each on its own switch (Settings › Appearance › Theme): the
     /// selected tab, the address bar and the command bar. All off. A user asked on 2026-12-14 for "accent colour in the header or a
@@ -1453,7 +1453,7 @@ pub struct Settings {
     pub accent_address_bar: bool,
     pub accent_commandbar: bool,
     /// The user's own programs for kinds of files (Settings > File types; `rf_core::openrules`): the first program of a list opens
-    /// such a file on a double click, all of them stand first under "Open with". Only rustyfiles follows them.
+    /// such a file on a double click, all of them stand first under "Open with". Only Omar Afandi follows them.
     pub open_rules: Vec<rf_core::openrules::OpenRule>,
     /// Whether a file Windows opens in one of its own packaged apps (Photos, Media Player) goes to that app on its own, without its
     /// folder (Settings › File types; issues 936 and 1449). Off: the app is told about the folder's other pictures, so Previous and
@@ -1461,7 +1461,7 @@ pub struct Settings {
     /// a download mark, because that way of opening it ends before the app looks. On: the file goes to the app through the shell,
     /// as "Open with" does, and Windows does not ask; Previous and Next stay inside that one picture.
     pub open_packaged_alone: bool,
-    /// Closing the last window keeps rustyfiles in the notification area (Files' "leave app
+    /// Closing the last window keeps Omar Afandi in the notification area (Files' "leave app
     /// running in the background"): the next window opens instantly. On for a new install since 2026-12-10 (a folder opened from
     /// scratch took several times as long, and the speed tests people ran showed that start); a settings file keeps its own value.
     pub run_in_background: bool,
@@ -1471,7 +1471,7 @@ pub struct Settings {
     pub hide_tray_icon: bool,
     /// Status bar: listing time and the GPU/CPU renderer badge (developer info).
     pub show_perf_info: bool,
-    /// A notification when a long operation finishes while rustyfiles is not in front.
+    /// A notification when a long operation finishes while Omar Afandi is not in front.
     pub notify_long_ops: bool,
     /// A sound when a copy, move or other long operation ends (off; discussion 929, "like in TeraCopy"): Windows' own sounds.
     pub sound_long_ops: bool,
@@ -1541,7 +1541,7 @@ pub struct Settings {
     /// A new shortcut is named after its target alone, "qwe" and not "qwe.exe - Shortcut" (issue 3058). Off: the names Explorer gives.
     pub short_shortcut_names: bool,
     /// Custom shortcuts: keystroke → action, e.g. `"ctrl-k" = "NewFolder"` (names as in the
-    /// command palette's actions; `rustyfiles::` prefix optional). Applied at startup.
+    /// command palette's actions; `Omar Afandi::` prefix optional). Applied at startup.
     /// Several commands may hold the same keys, written as a list ([`keybindings`]).
     pub keybindings: keybindings::Keybindings,
     /// The folder an app's Open / Save window always starts in, whatever folder the app asks for: the app's program name in lower
@@ -1555,7 +1555,7 @@ pub struct Settings {
     /// own button, removed in Settings › Advanced; mirrored to the file the dialog DLL reads (`rf_dialog::proto::windows_apps_path`).
     pub dialog_windows_apps: Vec<String>,
     /// Built-in programs turned off again (lower-case names, issue 3325): the ones in
-    /// `rf_dialog::proto::BUILT_IN_WINDOWS_APPS` that keep Windows' dialog by default, but that this user asked to get the rustyfiles
+    /// `rf_dialog::proto::BUILT_IN_WINDOWS_APPS` that keep Windows' dialog by default, but that this user asked to get the Omar Afandi
     /// picker back anyway. Empty by default, so every built-in starts on Windows' dialog (`picker::windows_app_lines`).
     pub dialog_windows_off: Vec<String>,
 
@@ -1634,7 +1634,7 @@ pub struct Settings {
     /// A folder opened from outside (Win+E, the desktop, another program) gets a window of its own instead of a tab in the newest
     /// window (issue 77). Off by default.
     pub launch_in_new_window: bool,
-    /// Starting rustyfiles again with no folder to open (the Start menu, a shortcut, rustyfiles.exe) only brings the window that is
+    /// Starting Omar Afandi again with no folder to open (the Start menu, a shortcut, rustyfiles.exe) only brings the window that is
     /// already open to the front, restored if it was minimised, instead of adding a Home tab to it. A new window is made by New
     /// window (Ctrl+N, the menu, the tray). Off by default.
     pub reuse_window_on_launch: bool,
@@ -1679,7 +1679,7 @@ pub struct Settings {
     pub scrollbar_always: bool,
     /// Generic file icons. `Windows` uses the shell, as before.
     pub icon_theme: IconThemePref,
-    /// Folder name of a freedesktop pack under `%APPDATA%\rustyfiles\icon-themes` (empty = none).
+    /// Folder name of a freedesktop pack under `%APPDATA%\Omar Afandi\icon-themes` (empty = none).
     pub icon_theme_pack: String,
     pub animations: AnimPref,
     /// How long the desktop selection rectangle fades after the button comes up, in ms (0 = gone at once).
@@ -1853,7 +1853,7 @@ pub struct Settings {
     pub seasonal_reset_done: bool,
     pub show_toolbar: bool,
     pub show_statusbar: bool,
-    /// Leave the " - rustyfiles" ending off the window title, so the taskbar and Alt+Tab show only the
+    /// Leave the " - Omar Afandi" ending off the window title, so the taskbar and Alt+Tab show only the
     /// folder (or custom tab) name, the way File Explorer does (issue 5661). Off by default.
     pub hide_app_name_in_title: bool,
     /// Show the combined duration of selected video/audio files in the status bar. Off by default.
@@ -1920,7 +1920,7 @@ pub struct Settings {
     /// over ours. A user on Discord, 2026-11-20.
     pub show_overlays: bool,
     pub show_checkboxes: bool,
-    /// Settings › Advanced › "Let scripts read the open folders": `rustyfiles --state` answers with the open windows' tabs, folders
+    /// Settings › Advanced › "Let scripts read the open folders": `Omar Afandi --state` answers with the open windows' tabs, folders
     /// and selection (issue 690). Off by default.
     pub state_api: bool,
     pub single_click: ClickPref,
@@ -2131,7 +2131,7 @@ pub struct Settings {
     /// A torrent that starts or finishes says so in a Windows notification, with Watch for a video and Show in folder when it is
     /// done (on: the owner asked for it, 2026-12-24, "torrent indirmesi başlayınca bir de bildirim versin, bitince vs.").
     pub hd_torrent_notices: bool,
-    /// With a hyperdownload that has a window of its own: its sidebar row opens rustyfiles' Downloads page instead (off: the owner
+    /// With a hyperdownload that has a window of its own: its sidebar row opens Omar Afandi' Downloads page instead (off: the owner
     /// chose hyperdownload's own window, 2026-12-24; the page stays for whoever prefers it).
     pub hd_downloads_in_tab: bool,
     /// Only an installed hyperdrive may start, and only after the user opts in.
@@ -2152,7 +2152,7 @@ pub struct Settings {
     /// 2026-12-08). Off: the status bar says it is there and one click installs it.
     pub addons_auto_update: bool,
     /// The add-ons with a window of their own get a shortcut in the Start menu, kept on the installed version (hypertask issue 42 asks
-    /// for a way to turn it off). Off: the ones rustyfiles made there are taken out; the user's own stay.
+    /// for a way to turn it off). Off: the ones Omar Afandi made there are taken out; the user's own stay.
     pub addons_in_start: bool,
     /// Each drive in the sidebar says how much of it is used, in numbers ("238 GB / 500 GB"), under its bar. Issue 167.
     pub sidebar_drive_space: bool,
@@ -2259,7 +2259,7 @@ pub struct Settings {
     pub show_flatten: bool,
 
     // ---- DirectLook (Hızlı Bakış, ayrı program): ayarları kendi dosyasında (`look::config`)
-    /// DirectLook kullanılsın mı (kapalıyken rustyfiles onu başlatmaz, Boşluk bir şey yapmaz).
+    /// DirectLook kullanılsın mı (kapalıyken Omar Afandi onu başlatmaz, Boşluk bir şey yapmaz).
     pub directlook_enabled: bool,
     /// Space hands the file to QuickLook (QL-Win) instead of DirectLook (`quicklook`).
     pub space_quicklook: bool,
@@ -2312,8 +2312,8 @@ pub struct Settings {
     /// Its shortcut, in GPUI's syntax ("ctrl-alt-u"). Empty while the shortcut was never chosen.
     pub usb_stop_hotkey_keys: String,
 
-    // ---- Dock (dock/: `rustyfiles --dock`, a separate process; experimental)
-    /// The dock runs: started with rustyfiles and when this is switched on, stopped when it is switched off.
+    // ---- Dock (dock/: `Omar Afandi --dock`, a separate process; experimental)
+    /// The dock runs: started with Omar Afandi and when this is switched on, stopped when it is switched off.
     pub dock_enabled: bool,
     /// The dock keeps other windows from going under it (it registers as an application desktop toolbar).
     pub dock_reserve: bool,
@@ -2327,7 +2327,7 @@ pub struct Settings {
     /// Over the desktop only the islands show (translucent); while a window is maximised the full-width bar is there and the islands
     /// turn opaque (the taskbar behaviour of TranslucentTB's dynamic modes, on the dock's band).
     pub dock_backdrop_hide_maximized: bool,
-    /// In the One bar style the bar, its islands and the dock's panels take RustyFiles' theme (Light, Dark, OLED black, a theme folder,
+    /// In the One bar style the bar, its islands and the dock's panels take Omar Afandi' theme (Light, Dark, OLED black, a theme folder,
     /// the accent and the material) instead of the system's glass tones. Off: the dock looks as it always did.
     pub dock_bar_app_theme: bool,
     /// Place the dock on the bottom or right edge.
@@ -2517,7 +2517,7 @@ pub struct Settings {
     /// Alt+` (the key above Tab) is left to the program in front and to other shortcuts instead of opening our switcher with only
     /// the front app's windows (off: Alt+` stays the switcher's, as it always was; issue 4712). Alt+Tab is not changed.
     pub dock_switcher_leave_grave: bool,
-    /// With rustyfiles in Explorer's place: Win+Shift+S is left to another screenshot program instead of starting our snip (off: it
+    /// With Omar Afandi in Explorer's place: Win+Shift+S is left to another screenshot program instead of starting our snip (off: it
     /// goes with the other Windows-key chords, as it always did; issue 4296).
     pub dock_leave_win_shift_s: bool,
     /// The same for Win+V and a clipboard manager. Our own clipboard history (`shell_clip_panel`) still takes the key while it is on.
@@ -2678,7 +2678,7 @@ pub struct Settings {
     /// window's desktop. Off by default: only the desktop the user is on.
     pub dock_all_desktops: bool,
 
-    // ---- The dock's parts (shell/: `rustyfiles --shell`, the dock's process). ONE switch starts them all: `dock_enabled` (Settings ->
+    // ---- The dock's parts (shell/: `Omar Afandi --shell`, the dock's process). ONE switch starts them all: `dock_enabled` (Settings ->
     // Dock). These are the parts' own values, kept in the file under their old names: a part runs when `dock_enabled` is on AND its own
     // value is not false (`dock/parts.rs` is the rule). Their default is true. Since the settings redesign's M28 each has its own
     // switch on the page of what it replaces, mirrored under the Dock switch. Files written before the one switch hold `false` here
@@ -2686,10 +2686,10 @@ pub struct Settings {
     /// Our desktop (the wallpaper, the icons) is drawn over Explorer's, one window per monitor, while the shell host runs. Explorer's
     /// desktop stays underneath and is visible again when the host stops.
     pub shell_desktop_cover: bool,
-    /// A tap of the Windows key alone opens rustyfiles' Start panel instead of Windows' (the shell host listens to the keyboard with a
+    /// A tap of the Windows key alone opens Omar Afandi' Start panel instead of Windows' (the shell host listens to the keyboard with a
     /// system-wide hook while this or `shell_own_switcher` runs; see `shell/keylayer.rs`).
     pub shell_win_key: bool,
-    /// Alt+Tab opens rustyfiles' window switcher instead of Windows' (same hook).
+    /// Alt+Tab opens Omar Afandi' window switcher instead of Windows' (same hook).
     pub shell_own_switcher: bool,
     /// The shell host owns a window of class `Shell_TrayWnd` in front of Explorer's, takes the icons programs send to the notification
     /// area, and passes every message on to Explorer's own window unchanged (see `shell/trayhost.rs`, `docs/design/tray-host.md`).
@@ -2737,7 +2737,7 @@ pub struct Settings {
     /// All four corners of every monitor, black behind them (`rf_core::desktop::corners` for the bottom pixel row). An experiment
     /// to go with the dock's round islands.
     pub desktop_corner_radius: u8,
-    /// Leaves rustyfiles' desktop cover transparent so live wallpaper / widget apps (Wallpaper Engine, Lively, Rainmeter) show
+    /// Leaves Omar Afandi' desktop cover transparent so live wallpaper / widget apps (Wallpaper Engine, Lively, Rainmeter) show
     /// behind the icons, and starts the shell-mode `Progman` / `WorkerW` host when Explorer is not running (issues #1310, #961, #332).
     pub desktop_live_wallpaper: bool,
     /// Hide desktop badges without changing the folder view preference.
@@ -2747,11 +2747,11 @@ pub struct Settings {
     pub live_wallpaper_offered: bool,
     /// That turn happened and its notice (`notices`) is still to be shown.
     pub live_wallpaper_notice_due: bool,
-    /// A request, taken once: the next time rustyfiles' own desktop starts, it takes the icon positions of Windows' desktop again (as the
+    /// A request, taken once: the next time Omar Afandi' own desktop starts, it takes the icon positions of Windows' desktop again (as the
     /// first start does) and clears this. Off by itself afterwards; a copy that fails leaves it on for the start after.
     pub desktop_copy_windows: bool,
 
-    // ---- Ferry (sending files to rustyfiles on the network's other devices; Settings -> "Ferry"; crates/rf-nearby and ferry.rs)
+    // ---- Ferry (sending files to Omar Afandi on the network's other devices; Settings -> "Ferry"; crates/rf-nearby and ferry.rs)
     /// Ferry runs in the main process (off by default: it listens on a network port, and Windows' firewall may ask about that).
     pub ferry_enabled: bool,
     /// Who sees this PC: nobody, its trusted devices (the default), or everyone. "Everyone" lasts ten minutes and a start reads it as
@@ -3602,7 +3602,7 @@ pub fn folder_animations() -> FolderAnimPref {
 
 /// "Solid" background material: the palette paints an opaque window background. Also on a Windows without materials, whatever the
 /// setting says and in every process (a side process that never loads these settings asks too).
-/// Settings › Right-click menu › "rustyfiles' menu on Recent items", read by the list's selection (where there is no `App`).
+/// Settings › Right-click menu › "Omar Afandi' menu on Recent items", read by the list's selection (where there is no `App`).
 pub fn home_recent_own_menu() -> bool {
     HOME_RECENT_OWN_MENU.load(Ordering::Relaxed)
 }
@@ -3659,7 +3659,7 @@ pub fn solid_backdrop() -> bool {
 }
 
 /// The materials a Windows without Windows 11's materials (Windows 10) still gives the MAIN window: Acrylic, as the old blur behind
-/// it, and HyperGlass, which rustyfiles draws itself. Menus and popups stay plain there, since the blur-behind of a popup covered its
+/// it, and HyperGlass, which Omar Afandi draws itself. Menus and popups stay plain there, since the blur-behind of a popup covered its
 /// whole frame (issue 24). Mica is not among them: there it left the window see-through. Issue 78: a Windows 10 user found Acrylic
 /// right on their PC and asked for it and HyperGlass back.
 pub fn main_window_only(b: BackdropPref) -> bool {
@@ -3674,7 +3674,7 @@ pub fn materials_available() -> bool {
     *V.get_or_init(|| std::env::var_os("RUSTYFILES_NO_BACKDROP").is_none() && rf_win::osver::system_backdrops())
 }
 
-/// Whether rustyfiles's own HyperGlass (D3D11 + DirectComposition) may attach to the dock and glass popups.
+/// Whether Omar Afandi's own HyperGlass (D3D11 + DirectComposition) may attach to the dock and glass popups.
 /// Unlike Windows's Mica and Acrylic (`materials_available`, Windows 11 22H2+), HyperGlass does not use
 /// `DWMWA_SYSTEMBACKDROP_TYPE` and runs on Windows 10 via Desktop Duplication (as the main window already
 /// does, issue 78). `RUSTYFILES_NO_BACKDROP=1` still turns it off for testing the plain fallback.
@@ -4231,7 +4231,7 @@ pub fn flight_off_is_old_default(first_start_ms: i64) -> bool {
 /// What this process last knew the settings file to hold (see [`Settings::save`]); `None` before the first `load`.
 pub static BASELINE: crate::merge::BaselineCell = parking_lot::Mutex::new(None);
 
-/// Where data that can be rebuilt lives (remembered folder sizes): `%LOCALAPPDATA%\rustyfiles`,
+/// Where data that can be rebuilt lives (remembered folder sizes): `%LOCALAPPDATA%\Omar Afandi`,
 /// or `RUSTYFILES_CONFIG_DIR` when set, so test copies keep their data apart.
 pub fn local_data_dir() -> Option<std::path::PathBuf> {
     if let Some(d) = std::env::var_os("RUSTYFILES_CONFIG_DIR").filter(|d| !d.is_empty()) {
@@ -4241,10 +4241,10 @@ pub fn local_data_dir() -> Option<std::path::PathBuf> {
     if let Some(d) = rf_win::portable::data_dir() {
         return Some(d);
     }
-    dirs::data_local_dir().map(|d| d.join("rustyfiles"))
+    dirs::data_local_dir().map(|d| d.join("OmarAfandi"))
 }
 
-/// `%APPDATA%\rustyfiles`, or `RUSTYFILES_CONFIG_DIR` when set (portable use, tests).
+/// `%APPDATA%\Omar Afandi`, or `RUSTYFILES_CONFIG_DIR` when set (portable use, tests).
 pub fn app_dir() -> Option<std::path::PathBuf> {
     if let Some(d) = std::env::var_os("RUSTYFILES_CONFIG_DIR").filter(|d| !d.is_empty()) {
         return Some(std::path::PathBuf::from(d));
@@ -4253,7 +4253,7 @@ pub fn app_dir() -> Option<std::path::PathBuf> {
     if let Some(d) = rf_win::portable::data_dir() {
         return Some(d);
     }
-    dirs::config_dir().map(|d| d.join("rustyfiles"))
+    dirs::config_dir().map(|d| d.join("OmarAfandi"))
 }
 
 #[cfg(all(test, windows))]

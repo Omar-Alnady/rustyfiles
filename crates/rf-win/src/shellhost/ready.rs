@@ -1,6 +1,6 @@
 //! The shell host tells the guard that started it that the desktop is usable.
 //!
-//! The guard (`rustyfiles-shellguard`, rustyfiles as the Windows shell) makes a named event, starts the host with its name in
+//! The guard (`rustyfiles-shellguard`, Omar Afandi as the Windows shell) makes a named event, starts the host with its name in
 //! `RUSTYFILES_SHELL_READY_EVENT`, and waits for it: a host that has not signalled within its deadline counts as crashed, and a few
 //! of those in a row give the session back to Explorer.
 //!

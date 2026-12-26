@@ -1,16 +1,16 @@
-//! The command line of `rustyfiles --desktop-preview`. Pure.
+//! The command line of `Omar Afandi --desktop-preview`. Pure.
 //!
 //! ```text
-//! rustyfiles --desktop-preview                       the real Desktop, READ-ONLY (selecting, opening and menus work; no file of the
+//! Omar Afandi --desktop-preview                       the real Desktop, READ-ONLY (selecting, opening and menus work; no file of the
 //!                                                    Desktop changes. The only thing written is our own layout file, and only after
 //!                                                    an icon was moved or the size / sort / alignment was changed)
-//! rustyfiles --desktop-preview --writable            the real Desktop, operations enabled (NOT when a --folder was given and could
+//! Omar Afandi --desktop-preview --writable            the real Desktop, operations enabled (NOT when a --folder was given and could
 //!                                                    not be used: then the real Desktop is shown and stays read-only)
-//! rustyfiles --desktop-preview --folder <path>       SCRATCH: that folder pretends to be the Desktop (only its contents, no Public
+//! Omar Afandi --desktop-preview --folder <path>       SCRATCH: that folder pretends to be the Desktop (only its contents, no Public
 //!                                                    Desktop, no system icons unless Settings -> Masaüstü says "Göster" for them), its own
 //!                                                    layout file, every operation acts on it
 //! RUSTYFILES_DESKTOP_DIR=<path>                      the same as --folder (the argument wins)
-//! rustyfiles --desktop-preview ... --monitor <n>     show the n-th monitor (1 = primary, the default)
+//! Omar Afandi --desktop-preview ... --monitor <n>     show the n-th monitor (1 = primary, the default)
 //! ```
 
 use std::path::PathBuf;

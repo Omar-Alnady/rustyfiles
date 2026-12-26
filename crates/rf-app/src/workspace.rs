@@ -158,7 +158,7 @@ impl Render for TabDragPopupView {
     }
 }
 
-/// Live tab temporarily snapped into another RustyFiles window's tab bar mid-drag.
+/// Live tab temporarily snapped into another Omar Afandi window's tab bar mid-drag.
 struct SnappedTab {
     hwnd: isize,
     handle: AnyWindowHandle,
@@ -310,7 +310,7 @@ struct TabDragPopupHost {
     last_cursor: Option<(i32, i32)>,
     last_move: Option<std::time::Instant>,
     snapped: Option<SnappedTab>,
-    /// Another RustyFiles window currently hovered by the floating pill (below its tab bar), highlighted as a drop target.
+    /// Another Omar Afandi window currently hovered by the floating pill (below its tab bar), highlighted as a drop target.
     hovered_target: Option<WeakEntity<Workspace>>,
     _tracker: Option<Task<()>>,
 }
@@ -547,7 +547,7 @@ fn show_tab_drag_popup(
                     h.last_move = Some(now);
                     return (TabDragStep::ShowPill(tab_drag_popup_rect(c, h.cursor_offset, h.pill, mon_scale)), 0);
                 }
-                // 2. Floating pill over another RustyFiles window: snap into its tab bar, or highlight its body as a drop target.
+                // 2. Floating pill over another Omar Afandi window: snap into its tab bar, or highlight its body as a drop target.
                 let mut hovered_ws: Option<WeakEntity<Workspace>> = None;
                 if under != 0
                     && under != owner_hwnd
@@ -656,7 +656,7 @@ fn show_tab_drag_popup(
 static TAB_DRAGGED: std::sync::atomic::AtomicIsize = std::sync::atomic::AtomicIsize::new(-1);
 
 /// Whether a tab let go of over the rectangle of its own window (`own`) is let go of over another window all the same: the one it shows
-/// snapped into, or another rustyfiles window (one of `others`) lying on top of its own there (`on_top`, the window under the pointer).
+/// snapped into, or another Omar Afandi window (one of `others`) lying on top of its own there (`on_top`, the window under the pointer).
 /// The window a tab is dragged from holds the mouse until the button comes up, so the release comes to it, and its own drop targets under
 /// the pointer took it though that window hid them: a snapped tab stayed in both windows (issue 4266). Another program's window on top is
 /// left out: it can be see-through where nothing is drawn, and this window's drop targets take the release there as before.
@@ -1048,7 +1048,7 @@ pub struct Workspace {
     tabs_vertical: bool,
     /// Last rendered width (logical px) of each tab in `self.tabs`, used for accurate cross-window tab-bar snapping.
     tab_widths: Vec<f32>,
-    /// True while a tab dragged from another RustyFiles window is hovering over this window's body.
+    /// True while a tab dragged from another Omar Afandi window is hovering over this window's body.
     ext_tab_drag_over: bool,
     /// The split a tab dragged over the folder's edge would make (discussion 3230).
     tab_split: Option<tab_split::TabSplit>,
@@ -1205,7 +1205,7 @@ impl MainPlacement {
     }
 }
 
-/// Where the lists of the session's tabs stood when their window closed. rustyfiles goes on in the background then, and the window
+/// Where the lists of the session's tabs stood when their window closed. Omar Afandi goes on in the background then, and the window
 /// that opens with the same tabs again starts where one was (issue 6233: it started at the top). Only for this run: after a start of
 /// the program the lists begin at the top.
 #[derive(Default)]
@@ -1553,7 +1553,7 @@ pub(crate) fn browser_windows(cx: &App) -> Vec<AnyWindowHandle> {
         .unwrap_or_default()
 }
 
-/// The folder shown in the active tab/pane of the most recently active non-picker rustyfiles window (issue 5544).
+/// The folder shown in the active tab/pane of the most recently active non-picker Omar Afandi window (issue 5544).
 /// Returns `None` when no main window is open or its active tab is not a filesystem folder (e.g. Home, Recycle Bin, cloud).
 #[cfg(windows)]
 pub(crate) fn active_folder(cx: &App) -> Option<PathBuf> {
@@ -1579,7 +1579,7 @@ pub(crate) fn active_folder(cx: &App) -> Option<PathBuf> {
     None
 }
 
-/// The folders open in the tabs of rustyfiles' windows (not an Open / Save dialog's), each once, in the order of the windows and their
+/// The folders open in the tabs of Omar Afandi' windows (not an Open / Save dialog's), each once, in the order of the windows and their
 /// tabs. Issue 226: the dialog offers them as tabs of its own, one click away.
 #[cfg(windows)]
 pub(crate) fn open_folders(cx: &App) -> Vec<PathBuf> {
@@ -1677,14 +1677,14 @@ fn win_e_place_for(launch_to: Option<u32>) -> &'static str {
 }
 
 /// A second launch's message that asks for a file to be shown selected in its folder
-/// (`rustyfiles /select,<file>`, like Explorer).
+/// (`Omar Afandi /select,<file>`, like Explorer).
 pub const SELECT_PREFIX: &str = "\u{1}select:";
 
 /// A file to select in the window that just opened its folder ("Show in folder" from another app,
 /// see rf_win::shell_window): selected in place, or its folder opened when no window shows it.
 pub const SELECT_HERE_PREFIX: &str = "\u{1}select-here:";
 
-/// A file to show selected from inside rustyfiles itself (the Downloads page's "Show in folder"): a new tab of the last window,
+/// A file to show selected from inside Omar Afandi itself (the Downloads page's "Show in folder"): a new tab of the last window,
 /// even with "open folders from other programs in a new window" on, which is about other programs (HyperDownload issue 1).
 pub const SELECT_TAB_PREFIX: &str = "\u{1}select-tab:";
 
@@ -1707,9 +1707,9 @@ fn session_text(loc: &Location) -> String {
         Location::Path(p) => rf_core::history::redact_credentials(&p.to_string_lossy()),
         Location::Search { root, .. } => root.to_string_lossy().into_owned(),
         Location::RecycleBin => "shell:RecycleBinFolder".into(),
-        Location::Downloads => "rustyfiles:downloads".into(),
+        Location::Downloads => "Omar Afandi:downloads".into(),
         // (a Settings tab came back as Home after a restart, Discord 2026-12-20)
-        Location::Settings => "rustyfiles:settings".into(),
+        Location::Settings => "Omar Afandi:settings".into(),
         Location::Shell { parsing, name } => format!("{SHELL_PREFIX}{parsing}\t{name}"),
         _ => String::new(),
     }
@@ -2349,7 +2349,7 @@ pub(crate) enum WindowStart {
     Default,
     At(Location),
     RestoreAndAdd(Location),
-    /// A window that was open when rustyfiles restarted itself, as it was.
+    /// A window that was open when Omar Afandi restarted itself, as it was.
     Saved(crate::restart_windows::SavedWindow),
 }
 
@@ -2420,7 +2420,7 @@ fn startup_folder_candidate(prefs: &crate::settings::Settings) -> Option<PathBuf
     use crate::settings::{NewTabOpens, StartupPref};
     let raw = match prefs.startup {
         StartupPref::NewTab if prefs.new_tab_opens == NewTabOpens::Folder => prefs.new_tab_folder.as_str(),
-        // "Open specific pages" with one folder is the place rustyfiles starts in too: Win+E opened Home with Downloads as the only
+        // "Open specific pages" with one folder is the place Omar Afandi starts in too: Win+E opened Home with Downloads as the only
         // page (Discord, 2026-12-23: "tabs and startup, both are set to downloads folder ... but Win+E still takes me to homepage").
         // With several pages Win+E has no one folder to open, and keeps Explorer's Home/This PC.
         StartupPref::Pages if prefs.startup_pages.len() == 1 => prefs.startup_pages[0].as_str(),
@@ -2632,7 +2632,7 @@ fn route_ipc_step(msg: String, cx: &mut App) -> RouteStep {
         }
         None => {}
     }
-    // `rustyfiles --settings=<page>` while rustyfiles runs (the Dock's "Dock settings", its control centre)
+    // `Omar Afandi --settings=<page>` while Omar Afandi runs (the Dock's "Dock settings", its control centre)
     if let Some(page) = msg.strip_prefix(crate::settings_view::OPEN_PAGE_PREFIX) {
         crate::settings_view::open_link(page.trim(), cx);
         return RouteStep::Done(show_settings(cx));
@@ -2659,7 +2659,7 @@ fn route_ipc_step(msg: String, cx: &mut App) -> RouteStep {
         let start = untargeted_launch_tab(cx.global::<crate::settings::Settings>());
         return RouteStep::Done(crate::open_main_window_made(Some(start), None, None, cx));
     }
-    // `rustyfiles --snip` while this one runs and no dock does (issue 2810): no window of ours comes forward for it
+    // `Omar Afandi --snip` while this one runs and no dock does (issue 2810): no window of ours comes forward for it
     if crate::snip::is_arg(Some(msg.trim())) {
         crate::snip::start(cx);
         return RouteStep::Done(true);
@@ -2731,7 +2731,7 @@ fn route_ipc_with_startup_folder(msg: String, ours: bool, startup_dir: Option<Pa
             continue;
         }
         // an Open/Save picker is another app's dialog: a launch never becomes one of its tabs
-        // (with only a picker open, rustyfiles started from the Start menu opened in it)
+        // (with only a picker open, Omar Afandi started from the Start menu opened in it)
         if ws.read(cx).picker.is_some() {
             continue;
         }
@@ -3439,7 +3439,7 @@ impl Workspace {
                 this.recent_keys_let_go(cx);
                 crate::sound_tiles::stop(cx);
             }
-            // (a drag picture left on the screen after a drag goes when rustyfiles comes to the front: issue 80)
+            // (a drag picture left on the screen after a drag goes when Omar Afandi comes to the front: issue 80)
             if window.is_window_active() {
                 rf_win::dnd::sweep_drag_images();
                 if this.picker.is_none() {
@@ -3919,7 +3919,7 @@ impl Workspace {
         pk.filter_ix.set(ix);
         let patterns = pk.patterns();
         // Save: the name's extension follows the chosen type, as in Windows' own dialog (issue 424)
-        if pk.req.mode == rustyfiles_dialog::proto::Mode::Save {
+        if pk.req.mode == OmarAfandi_dialog::proto::Mode::Save {
             let typed = pk.name.read(cx).value().to_string();
             if let Some(name) = crate::picker::renamed_for_type(&typed, &before, &patterns) {
                 pk.name.update(cx, |st, cx| st.set_value(name, window, cx));
@@ -5304,7 +5304,7 @@ impl Workspace {
             items.insert(5, Item::action(t!("Terminalde aç"), MenuIcon::Lucide(L::SquareTerminal), open));
             // the tab's folder in Windows' own File Explorer, for what only Explorer's menus carry, such as an encryption
             // program's right-click entries (issue 2845). Explorer's own "open in new window" verb, so it is not handed back to us
-            // when rustyfiles is the default; its window is left alone by the catch of Explorer windows
+            // when Omar Afandi is the default; its window is left alone by the catch of Explorer windows
             #[cfg(windows)]
             items.insert(
                 6,
@@ -5844,7 +5844,7 @@ impl Workspace {
         }
     }
 
-    /// Opens or closes Quick Jump (`Ctrl+G`): switch to open rustyfiles / Explorer folders,
+    /// Opens or closes Quick Jump (`Ctrl+G`): switch to open Omar Afandi / Explorer folders,
     /// bookmarks, recent folders, or fuzzy-search every indexed drive.
     pub(crate) fn toggle_quick_jump(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         use crate::quick_jump::{JumpMode, QuickJump, QuickJumpEvent};
@@ -5866,7 +5866,7 @@ impl Workspace {
         }
         let (mode, return_to_name) = match self.picker() {
             Some(s) => {
-                use rustyfiles_dialog::proto::Mode;
+                use OmarAfandi_dialog::proto::Mode;
                 let m = match s.req.mode {
                     Mode::Open => JumpMode::PickerOpen,
                     Mode::Save => JumpMode::PickerSave,
@@ -5902,7 +5902,7 @@ impl Workspace {
             this.quick_jump = None;
             this._quick_jump_sub = None;
             let to_name = std::mem::take(&mut this.quick_jump_return_to_name);
-            let is_save_picker = this.picker().is_some_and(|s| s.req.mode == rustyfiles_dialog::proto::Mode::Save);
+            let is_save_picker = this.picker().is_some_and(|s| s.req.mode == OmarAfandi_dialog::proto::Mode::Save);
             let restore_focus = |this: &mut Self, window: &mut Window, cx: &mut Context<Self>, prefer_name: bool| {
                 if prefer_name && let Some(s) = this.picker() {
                     s.name.update(cx, |st, cx| st.focus(window, cx));
@@ -8775,9 +8775,9 @@ impl Workspace {
     }
 
     /// The button came up while a tab was dragged. Inside the window the drop targets take it as before; outside, the tab moves into the
-    /// rustyfiles window under the pointer (it becomes that window's last tab, and a window left with no tab closes), or, over anything
+    /// Omar Afandi window under the pointer (it becomes that window's last tab, and a window left with no tab closes), or, over anything
     /// else, into a new window where it was let go of (issue 305: "dragging a tab into another existing window does not snap"). Over the
-    /// window, a release where another rustyfiles window lies on top of it, or while the tab shows snapped into one, counts as outside.
+    /// window, a release where another Omar Afandi window lies on top of it, or while the tab shows snapped into one, counts as outside.
     fn tab_released_outside(&mut self, ev: &MouseUpEvent, window: &mut Window, cx: &mut Context<Self>) {
         let (popup_hwnd, snapped) = take_tab_drag_state(cx);
         let ix = TAB_DRAGGED.swap(-1, std::sync::atomic::Ordering::Relaxed);
@@ -8863,7 +8863,7 @@ impl Workspace {
                     return;
                 }
                 let loc = this.tabs[ix].left.read(cx).location().clone();
-                // the rustyfiles window under the pointer, if it is one (an Open / Save dialog's is not)
+                // the Omar Afandi window under the pointer, if it is one (an Open / Save dialog's is not)
                 let me = cx.entity();
                 let list = cx.try_global::<OpenWorkspaces>().map(|g| g.0.clone()).unwrap_or_default();
                 let target = list.into_iter().find_map(|(handle, ws)| {
@@ -13393,7 +13393,7 @@ pub(crate) fn sweep_old_drops(temp: &Path) {
 
 /// Archivers hand a drop the files they extracted into a folder of their own under TEMP (7-Zip `7zE…`, WinRAR `Rar$DRa…`) and delete
 /// that folder as soon as the drop returns. Our transfer starts after it (and after a "replace?" question) and found nothing: "The
-/// system cannot find the file specified" (issue 139, 131). So while the drop is still going on such files are kept in rustyfiles'
+/// system cannot find the file specified" (issue 139, 131). So while the drop is still going on such files are kept in Omar Afandi'
 /// own folder under TEMP, hard-linked (instant on the same volume, and the file lives on when the archiver deletes its name) or else
 /// copied, and the transfer takes them from there. Anything else is returned as it was: a user's own files are never touched.
 /// Returns the items to transfer and the folder they were kept in (to remove once they have arrived), if any.
@@ -14380,12 +14380,12 @@ impl Render for Workspace {
                 .text_xs()
                 .text_color(p.text_secondary)
                 .child(Icon::new(L::Star).size(icon::XS).text_color(p.accent))
-                .child(div().flex_1().child(t!("rustyfiles işinize yarıyor mu? GitHub'da bir yıldız, başkalarının da bulmasına yardım eder.")))
+                .child(div().flex_1().child(t!("Omar Afandi işinize yarıyor mu? GitHub'da bir yıldız, başkalarının da bulmasına yardım eder.")))
                 .child(action("star-yes", t!("Yıldız ver"), true))
                 .child(action("star-no", t!("Bir daha gösterme"), false))
         });
         // one suggestion at a time, when something on screen showed it would help (suggest.rs); never while a copy runs
-        // (something rustyfiles turned on by itself is said first, once, in place of a tip: notices.rs)
+        // (something Omar Afandi turned on by itself is said first, once, in place of a tip: notices.rs)
         let tip_strip = if self.picker.is_none() {
             crate::notices::strip(&p, cx).or_else(|| {
                 let busy = self.ops.read(cx).running() > 0;
@@ -14886,7 +14886,7 @@ impl Render for Workspace {
             // a tab let go of outside the window goes into the window under the pointer, or into a new one (issue 305; the capture
             // phase's listeners run only for a pointer over the element, this one for a pointer outside it)
             .on_mouse_up_out(MouseButton::Left, cx.listener(|this, ev: &MouseUpEvent, window, cx| this.tab_released_outside(ev, window, cx)))
-            // and so does one let go of over the window where another rustyfiles window lies on top of it, or while it shows snapped into
+            // and so does one let go of over the window where another Omar Afandi window lies on top of it, or while it shows snapped into
             // one: this runs before the drop targets under the pointer, which leaves the release to them otherwise (issue 4266)
             .capture_any_mouse_up(cx.listener(|this, ev: &MouseUpEvent, window, cx| {
                 if ev.button == MouseButton::Left && TAB_DRAGGED.load(std::sync::atomic::Ordering::Relaxed) >= 0 {
@@ -15216,7 +15216,7 @@ impl Render for Workspace {
                             .children(donate_strip)
                             .when(show_statusbar, |d| d.child(status))
                             .children(picker_footer)
-                            // Windows' own Open / Save keys in rustyfiles' dialog (issue 389): Alt+S saves, Alt+O opens (a folder dialog
+                            // Windows' own Open / Save keys in Omar Afandi' dialog (issue 389): Alt+S saves, Alt+O opens (a folder dialog
                             // takes either), Alt+N goes to the name box; from the list or from the box
                             .when(self.picker.is_some(), |d| {
                                 // the list's arrow keys pick as a click does (PickSession::touched); Escape, when nothing in the
@@ -15244,7 +15244,7 @@ impl Render for Workspace {
                                         return;
                                     }
                                     let Some(s) = this.picker() else { return };
-                                    use rustyfiles_dialog::proto::Mode;
+                                    use OmarAfandi_dialog::proto::Mode;
                                     match (k.key.as_str(), s.req.mode) {
                                         ("s", Mode::Save | Mode::Folder) | ("o", Mode::Open | Mode::Folder) => {
                                             cx.stop_propagation();
@@ -16763,7 +16763,7 @@ fn window_title_for(custom_name: Option<&str>, active_folder_title: &str, hide_a
     let label = custom_name.map(str::trim).filter(|n| !n.is_empty()).unwrap_or(active_folder_title);
     // The ending takes taskbar and Alt+Tab space and the icon already says which program it is, so it
     // can be left off entirely (issue 5661).
-    if hide_app_name { label.to_string() } else { format!("{label} - rustyfiles") }
+    if hide_app_name { label.to_string() } else { format!("{label} - Omar Afandi") }
 }
 
 #[cfg(test)]
@@ -16785,11 +16785,11 @@ mod named_session_tests {
 
     #[test]
     fn window_title_keeps_custom_tab_name_across_dual_pane_switches() {
-        assert_eq!(window_title_for(Some("test1"), "Downloads", false), "test1 - rustyfiles");
-        assert_eq!(window_title_for(Some("test1"), "Documents", false), "test1 - rustyfiles");
-        assert_eq!(window_title_for(Some("  test1  "), "Documents", false), "test1 - rustyfiles");
-        assert_eq!(window_title_for(None, "Downloads", false), "Downloads - rustyfiles");
-        assert_eq!(window_title_for(Some("   "), "Downloads", false), "Downloads - rustyfiles");
+        assert_eq!(window_title_for(Some("test1"), "Downloads", false), "test1 - Omar Afandi");
+        assert_eq!(window_title_for(Some("test1"), "Documents", false), "test1 - Omar Afandi");
+        assert_eq!(window_title_for(Some("  test1  "), "Documents", false), "test1 - Omar Afandi");
+        assert_eq!(window_title_for(None, "Downloads", false), "Downloads - Omar Afandi");
+        assert_eq!(window_title_for(Some("   "), "Downloads", false), "Downloads - Omar Afandi");
         // With the ending hidden (issue 5661) only the label is left, custom name or folder alike.
         assert_eq!(window_title_for(Some("test1"), "Downloads", true), "test1");
         assert_eq!(window_title_for(None, "Downloads", true), "Downloads");
@@ -17030,7 +17030,7 @@ mod picker_single_pane_tests {
         let (own, other, foreign) = (10, 20, 30);
         // its own window is on top there: its drop targets take the tab
         assert!(!tab_release_goes_elsewhere(false, own, own, &[other]));
-        // another rustyfiles window lies on top there: that window takes it
+        // another Omar Afandi window lies on top there: that window takes it
         assert!(tab_release_goes_elsewhere(false, other, own, &[other]));
         // it shows snapped into another window: it stays there, whichever window is under the pointer
         assert!(tab_release_goes_elsewhere(true, own, own, &[other]));

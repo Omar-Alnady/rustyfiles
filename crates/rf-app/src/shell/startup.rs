@@ -1,5 +1,5 @@
-//! The start-up programs, when rustyfiles is the Windows shell. Explorer starts at every sign-in what the user has set to start with
-//! Windows (the Run keys, RunOnce, the Startup folders), skipping what Task Manager's Startup tab switched off. With rustyfiles as
+//! The start-up programs, when Omar Afandi is the Windows shell. Explorer starts at every sign-in what the user has set to start with
+//! Windows (the Run keys, RunOnce, the Startup folders), skipping what Task Manager's Startup tab switched off. With Omar Afandi as
 //! the shell nobody did: enabled programs never started (graphics driver helpers among them, issue 812), and what did start, started
 //! itself through a task or a service of its own (issue 1285: "some apps I disabled open, some enabled ones don't").
 //!
@@ -27,7 +27,7 @@ pub fn run_once_per_sign_in(ready: Option<std::sync::mpsc::Receiver<()>>) {
         let token = match ShellModeToken::detect() {
             Ok(t) => t,
             Err(why) => {
-                log::info!("shell: the start-up programs are not started by rustyfiles: {why:?}");
+                log::info!("shell: the start-up programs are not started by Omar Afandi: {why:?}");
                 return;
             }
         };
@@ -35,8 +35,8 @@ pub fn run_once_per_sign_in(ready: Option<std::sync::mpsc::Receiver<()>>) {
             log::warn!("shell: the start-up programs were not started: no data folder to remember this sign-in in");
             return;
         };
-        // The memory of the sign-in lives with the settings, not in the install folder: installing over rustyfiles with its Setup
-        // empties %LOCALAPPDATA%\rustyfiles, and the next host started every start-up program again (the user, 2026-12-25, after a
+        // The memory of the sign-in lives with the settings, not in the install folder: installing over Omar Afandi with its Setup
+        // empties %LOCALAPPDATA%\Omar Afandi, and the next host started every start-up program again (the user, 2026-12-25, after a
         // local package). A memory left there by an older version is carried over once.
         let keep = crate::settings::app_dir().unwrap_or_else(|| dir.clone());
         let file = FileSessionMarker::FILE_NAME;
