@@ -69,14 +69,15 @@ jobs:
           dotnet tool install -g vpk --version 1.2.161
           $env:PATH = "$env:USERPROFILE\.dotnet\tools;$env:PATH"
           vpk pack -u OmarAfandi -v 0.4.0 -p out -e rustyfiles.exe --packTitle "Omar Afandi" --packAuthors "Omar Al-Nady" -i crates/rf-app/assets/rustyfiles.ico -o Releases
-          if (-not (Test-Path Releases\Setup.exe)) { throw "vpk produced no Setup.exe" }
+          # (vpk names the setup <packId>-win-Setup.exe, not Setup.exe)
+          if (-not (Get-ChildItem Releases -Filter *Setup.exe)) { throw "vpk produced no Setup.exe" }
 
       - uses: actions/upload-artifact@v4
         with:
           name: OmarAfandi-win64
           path: |
             OmarAfandi-win64.zip
-            Releases/Setup.exe
+            Releases/*Setup.exe
           if-no-files-found: error
 
       - name: Release
