@@ -14,7 +14,7 @@ use rf_ui::input::{InputEvent, InputState};
 use gpui::*;
 use rf_core::Location;
 use rf_ui::{FluentBuilder as _, h_flex, v_flex};
-use rustyfiles_dialog::proto::{Mode, Request, Response, first_ext, read_msg, write_msg};
+use OmarAfandi_dialog::proto::{Mode, Request, Response, first_ext, read_msg, write_msg};
 
 use crate::folder_view::FolderView;
 use crate::settings::DialogPlacement;
@@ -140,7 +140,7 @@ pub fn begin(pipe: String, cx: &mut App) {
     .detach();
 }
 
-/// Whether the app that asked takes a folder from its Open dialog too (`rustyfiles_dialog::proto::folder_label_from`).
+/// Whether the app that asked takes a folder from its Open dialog too (`OmarAfandi_dialog::proto::folder_label_from`).
 fn takes_folders(req: &Request) -> bool {
     req.mode == Mode::Open && !req.folder_label.trim().is_empty()
 }
@@ -170,7 +170,7 @@ pub(crate) fn windows_app_lines(apps: &[String], off: &[String]) -> Vec<String> 
 /// Writes [`windows_app_lines`] to the file the dialog DLL reads (issue 371). Off the interface's thread.
 pub(crate) fn mirror_windows_apps(apps: Vec<String>, off: Vec<String>) {
     std::thread::spawn(move || {
-        let Some(path) = rustyfiles_dialog::proto::windows_apps_path() else { return };
+        let Some(path) = OmarAfandi_dialog::proto::windows_apps_path() else { return };
         let apps = windows_app_lines(&apps, &off);
         if apps.is_empty() && !path.exists() {
             return;
@@ -178,7 +178,7 @@ pub(crate) fn mirror_windows_apps(apps: Vec<String>, off: Vec<String>) {
         if let Some(dir) = path.parent() {
             let _ = std::fs::create_dir_all(dir);
         }
-        if let Err(e) = std::fs::write(&path, rustyfiles_dialog::proto::windows_apps_text(&apps)) {
+        if let Err(e) = std::fs::write(&path, OmarAfandi_dialog::proto::windows_apps_text(&apps)) {
             log::warn!("dialog app list: {e}");
         }
     });
@@ -435,7 +435,7 @@ mod size_tests {
     /// Issue 3325: what is written, read back as the DLL reads it.
     #[test]
     fn a_built_in_program_can_be_switched_off_and_an_own_one_added() {
-        use rustyfiles_dialog::proto::{keeps_windows_dialog, windows_apps_text};
+        use OmarAfandi_dialog::proto::{keeps_windows_dialog, windows_apps_text};
         let file = |apps: &[&str], off: &[&str]| {
             let own = |v: &[&str]| v.iter().map(|a| a.to_string()).collect::<Vec<_>>();
             windows_apps_text(&super::windows_app_lines(&own(apps), &own(off)))
@@ -1630,7 +1630,7 @@ mod tests {
 
     #[test]
     fn the_button_of_an_open_dialog_selects_unless_the_app_names_it() {
-        use rustyfiles_dialog::proto::{Mode, Request};
+        use OmarAfandi_dialog::proto::{Mode, Request};
         let open = Request { mode: Mode::Open, ..Default::default() };
         assert_eq!(super::ok_label(&open), crate::t!("Seç"));
         assert_eq!(super::ok_label(&Request { ok_label: "&Open".into(), ..open }), "Open", "the app's own words stay");
@@ -1638,7 +1638,7 @@ mod tests {
 
     #[test]
     fn a_folder_typed_as_the_name_gives_the_save_name_back() {
-        use rustyfiles_dialog::proto::{Filter, Mode, Request};
+        use OmarAfandi_dialog::proto::{Filter, Mode, Request};
         let filter = |name: &str, spec: &str| Filter { name: name.into(), spec: spec.into() };
         let save = Request {
             mode: Mode::Save,
@@ -1690,7 +1690,7 @@ mod tests {
     #[test]
     fn address_file_action_handles_open_save_and_folder_modes() {
         use super::{AddressFileAction, address_file_action};
-        use rustyfiles_dialog::proto::Mode;
+        use OmarAfandi_dialog::proto::Mode;
 
         let xpi = PathBuf::from(r"C:\Users\tb\Documents\firefox-extensions\Picket Domain Router-2.0.3.xpi");
         let zip = PathBuf::from(r"C:\Users\tb\archive.zip");
@@ -1727,7 +1727,7 @@ fn dialog_log(line: &str) {
 mod start_folder_tests {
     use super::{StartCandidate, finished_folder, is_usable_active_folder, resolve_start_folder, start_folders};
     use rf_core::history::Location;
-    use rustyfiles_dialog::proto::{Mode, Request};
+    use OmarAfandi_dialog::proto::{Mode, Request};
     use std::path::{Path, PathBuf};
 
     fn req(folder: Option<&str>, from_app: Option<bool>) -> Request {

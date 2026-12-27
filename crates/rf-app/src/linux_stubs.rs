@@ -350,7 +350,7 @@ pub mod picker {
     use std::rc::Rc;
     use rf_ui::input::InputState;
     use gpui::*;
-    use rustyfiles_dialog::proto::{Mode, Request};
+    use OmarAfandi_dialog::proto::{Mode, Request};
     use crate::folder_view::FolderView;
     use crate::theme::Palette;
     use crate::workspace::Workspace;
